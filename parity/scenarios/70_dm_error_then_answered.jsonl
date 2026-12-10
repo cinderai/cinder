@@ -1,0 +1,7 @@
+{"kind":"meta","name":"dm_error_then_answered","seed":60,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"event","type":"verify","user_id":21,"name":"kai","dm":"error"}
+{"kind":"event","type":"verify","user_id":21,"name":"kai","dm":"closed"}
+{"kind":"event","type":"consent","user_id":21,"yes":true}
+{"kind":"event","type":"verify","user_id":21,"name":"kai","dm":"error"}
+{"kind":"event","type":"tick","seconds":30}
+{"kind":"event","type":"verify","user_id":21,"name":"kai","dm":"open","has_role":true}

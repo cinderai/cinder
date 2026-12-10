@@ -1,0 +1,13 @@
+{"kind":"meta","name":"reaction_rejects","seed":13,"self_id":99,"persona":"You are Cinder.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"memory","call":"log_message","args":[10,7,"mia","cinder whats for dinner"],"kwargs":{"message_id":150}}
+{"kind":"memory","call":"log_message","args":[10,99,"Cinder","cereal, obviously"],"kwargs":{"message_id":151,"is_bot":true}}
+{"kind":"event","type":"reaction","channel_id":10,"message_id":151,"user_id":7,"emoji":"👍","added":true}
+{"kind":"event","type":"reaction","channel_id":10,"message_id":151,"user_id":99,"emoji":"👍","added":true}
+{"kind":"event","type":"reaction","channel_id":10,"message_id":151,"user_id":42,"emoji":"🍕","added":true}
+{"kind":"event","type":"reaction","channel_id":10,"message_id":150,"user_id":42,"emoji":"👍","added":true}
+{"kind":"event","type":"reaction","channel_id":10,"message_id":999,"user_id":42,"emoji":"👍","added":true}
+{"kind":"event","type":"reaction","channel_id":10,"message_id":151,"user_id":42,"emoji":"👎","added":false}
+{"kind":"event","type":"reaction","channel_id":10,"message_id":151,"user_id":42,"emoji":"👎🏿","added":true}
+{"kind":"event","type":"reaction","channel_id":10,"message_id":151,"user_id":42,"emoji":"❤️","added":true}
+{"kind":"event","type":"reaction","channel_id":10,"message_id":151,"user_id":42,"emoji":"👎","added":false}
+{"kind":"event","type":"reaction","channel_id":10,"message_id":151,"user_id":42,"emoji":"❤","added":false}

@@ -1,0 +1,9 @@
+{"kind":"meta","name":"reaction_feedback","seed":10,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"memory","call":"log_message","args":[10,8,"joe","what should i name my plant"],"kwargs":{"message_id":130}}
+{"kind":"memory","call":"log_message","args":[10,99,"Cinder","call it steve, plants love steve"],"kwargs":{"message_id":131,"is_bot":true}}
+{"kind":"memory","call":"set_optin","args":[8,true]}
+{"kind":"event","type":"reaction","message_id":131,"channel_id":10,"user_id":42,"emoji":"👍","added":true}
+{"kind":"event","type":"reaction","message_id":131,"channel_id":10,"user_id":8,"emoji":"❤️","added":true}
+{"kind":"event","type":"reaction","message_id":131,"channel_id":10,"user_id":9,"emoji":"👍","added":true}
+{"kind":"event","type":"reaction","message_id":130,"channel_id":10,"user_id":42,"emoji":"💀","added":true}
+{"kind":"event","type":"reaction","message_id":131,"channel_id":10,"user_id":42,"emoji":"👍","added":false}

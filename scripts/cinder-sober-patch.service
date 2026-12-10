@@ -1,0 +1,21 @@
+[Unit]
+Description=Stop Roblox in Sober from crashing on a missing battery object
+After=cinder-session.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I /usr/local/bin/cinder-sober-patch.py
+Restart=always
+RestartSec=2
+User=root
+CapabilityBoundingSet=CAP_SYS_PTRACE CAP_DAC_OVERRIDE
+AmbientCapabilities=CAP_SYS_PTRACE CAP_DAC_OVERRIDE
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateNetwork=yes
+PrivateTmp=yes
+MemoryMax=100M
+
+[Install]
+WantedBy=multi-user.target

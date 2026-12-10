@@ -1,0 +1,7 @@
+{"kind":"meta","name":"llm_error_midrun","seed":52,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"react","arguments":{"message_id":101,"emoji":"😺"}}}]}}
+{"kind":"llm","error":"LLMError","message":"ollama 500: {'error': 'CUDA error: out of memory'}"}
+{"kind":"event","type":"message","msg":{"id":101,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder look at my cat","mentioned":true}}
+{"kind":"event","type":"tick","seconds":5}
+{"kind":"llm","error":"LLMError","message":"ollama took longer than 90s"}
+{"kind":"event","type":"message","msg":{"id":102,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder??","mentioned":true}}

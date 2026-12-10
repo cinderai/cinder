@@ -1,0 +1,14 @@
+{"kind":"meta","name":"lag_and_vague_memory","seed":62,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"llm","error":"LLMError","message":"ollama unreachable: boom"}
+{"kind":"event","type":"message","msg":{"id":621,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder you there","mentioned":true}}
+{"kind":"llm","error":"LLMError","message":"ollama unreachable: boom"}
+{"kind":"event","type":"message","msg":{"id":622,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder hello??","mentioned":true}}
+{"kind":"event","type":"tick","seconds":61}
+{"kind":"llm","error":"LLMError","message":"ollama unreachable: boom"}
+{"kind":"event","type":"message","msg":{"id":623,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder??? wake up","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"forget what lol"}}
+{"kind":"event","type":"message","msg":{"id":624,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder forget about it pls","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"remember what about your cat"}}
+{"kind":"event","type":"message","msg":{"id":625,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder remember my cat","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"noted, joe owes you five bucks"}}
+{"kind":"event","type":"message","msg":{"id":626,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder remember that joe owes me five bucks","mentioned":true}}

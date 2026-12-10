@@ -1,0 +1,9 @@
+{"kind":"meta","name":"watch_note_tool","seed":86,"self_id":99,"persona":"You are Cinder.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"web_key":"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk","base_path":"/cinder"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/session","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/watch/allow","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"action":"add","name":"mia"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/watch/api/start","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf","Remote-User":"mia"},"json":{"kind":"screen","consent":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"watch_screen","arguments":{"who":"mia"}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"reply_to","arguments":{"message_id":861,"text":"i can't see it yet, give it a sec"}}}]}}
+{"kind":"event","type":"message","msg":{"id":861,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder can you watch my screen","mentioned":true}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/watch/toggle","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"on":false}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/watch","headers":{"X-Cinder-Key":"$key"}}

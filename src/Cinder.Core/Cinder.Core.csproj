@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Cinder.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Cinder.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Train/toolcalls.json" LogicalName="toolcalls.json" />
+    <EmbeddedResource Include="../../data/filter/presets.json" LogicalName="filter-presets.json" />
+    <EmbeddedResource Include="../../data/filter/slurs.txt" LogicalName="filter-slurs.txt" />
+  </ItemGroup>
+</Project>

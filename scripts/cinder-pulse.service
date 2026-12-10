@@ -1,0 +1,20 @@
+[Unit]
+Description=Silent PulseAudio for her desktop so Roblox audio has a server
+After=cinder-session.service
+PartOf=cinder-session.service
+
+[Service]
+User=cinder
+Group=cinder
+Slice=cinder.slice
+Environment=HOME=/srv/cinder/home/cinder
+Environment=XDG_RUNTIME_DIR=/run/user/1001
+ExecStart=/usr/bin/pulseaudio -n --exit-idle-time=-1 --log-target=journal -L "module-native-protocol-unix auth-anonymous=1" -L "module-null-sink sink_name=cinder_out sink_properties=device.description=cinder_out" -L "module-always-sink"
+ExecStartPost=/bin/sh -c 'sleep 1; /usr/bin/pactl set-default-sink cinder_out || true'
+Restart=on-failure
+RestartSec=3
+MemoryMax=200M
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=cinder-session.service

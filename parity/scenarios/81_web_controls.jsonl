@@ -1,0 +1,15 @@
+{"kind":"meta","name":"web_controls","seed":81,"self_id":99,"persona":"You are Cinder.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"web_key":"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk","base_path":"/cinder"}}
+{"kind":"memory","call":"log_message","args":[10,7,"mia","hey there"],"kwargs":{"message_id":181}}
+{"kind":"memory","call":"log_message","args":[10,99,"Cinder","yo mia"],"kwargs":{"message_id":182,"is_bot":true}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/session","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/switch","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"name":"web","on":false}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/switch","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"name":"web","on":"yes"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/switch","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"name":"zap","on":true}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/screen","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"on":true}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/send","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"channel":"10","text":"hi"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/send","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"channel":"123456789012345678","text":"  hello everyone  "}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/react","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"channel":"123456789012345678","message":"123456789012345679","emoji":"a b"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/typing","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"channel":"123456789012345678"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/chat","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/tools","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/logs","headers":{"X-Cinder-Key":"$key"}}

@@ -1,0 +1,10 @@
+{"kind":"meta","name":"voice_turns","seed":63,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"surface","voice_channel":55}
+{"kind":"llm","reply":{"role":"assistant","content":"NO"}}
+{"kind":"event","type":"message","msg":{"id":631,"channel_id":55,"guild_id":1,"author_id":8,"author_name":"joe","text":"wait which level are you on","via_voice":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"YES"}}
+{"kind":"llm","reply":{"role":"assistant","content":"try turning it off and on again"}}
+{"kind":"event","type":"message","msg":{"id":632,"channel_id":55,"guild_id":1,"author_id":7,"author_name":"mia","text":"does anyone know how to fix this","via_voice":true,"small_call":true}}
+{"kind":"event","type":"message","msg":{"id":633,"channel_id":55,"guild_id":1,"author_id":7,"author_name":"mia","text":"just mumbling to myself","via_voice":true,"listen_only":true}}
+{"kind":"llm","reply":{"role":"assistant","content":""}}
+{"kind":"event","type":"message","msg":{"id":634,"channel_id":55,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder join vc and tell me the time","via_voice":true}}

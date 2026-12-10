@@ -1,0 +1,126 @@
+{
+ "db": {
+  "consent": [],
+  "facts": [],
+  "gate_changes": [],
+  "gate_state": [],
+  "initiative_log": [],
+  "memory_log": [],
+  "messages": [],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": []
+ },
+ "scenario": "join_gate_states",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "dm": "open",
+    "kind": "event",
+    "name": "early",
+    "type": "join",
+    "user_id": 50
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "bot": true,
+    "dm": "closed",
+    "kind": "event",
+    "name": "robo",
+    "type": "join",
+    "user_id": 51
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "dm": "closed",
+    "kind": "event",
+    "name": "shy",
+    "type": "join",
+    "user_id": 52
+   },
+   "log": [
+    {
+     "dm": 52,
+     "ok": false,
+     "text": "hey its Cinder. before you start chatting in the server, one quick thing.\n\nI learn from how the server talks so i get funnier over time. it all lives on ned's own server at home, nothing gets sold or shared with anyone, and its only for dumb funny stuff.\n\nto learn i keep the messages I learn from, stored there until you tell me to stop. so yeah, if you say yes your messages are saved. either way they're kept for search context until you use /cinder forget.\n\nsaying yes would be real fun and helps me a ton. saying no is totally fine too, you still get full access to chat, I just won't learn from you. switch any time with /cinder optin or /cinder optout.",
+     "view": "ConsentView"
+    }
+   ],
+   "result": [
+    false,
+    "couldn't DM you. turn on direct messages from server members (Server settings > Privacy) and hit Verify again."
+   ],
+   "stdout": []
+  },
+  {
+   "event": {
+    "dm": "error",
+    "kind": "event",
+    "name": "down",
+    "type": "join",
+    "user_id": 53
+   },
+   "log": [
+    {
+     "dm": 53,
+     "ok": false,
+     "text": "hey its Cinder. before you start chatting in the server, one quick thing.\n\nI learn from how the server talks so i get funnier over time. it all lives on ned's own server at home, nothing gets sold or shared with anyone, and its only for dumb funny stuff.\n\nto learn i keep the messages I learn from, stored there until you tell me to stop. so yeah, if you say yes your messages are saved. either way they're kept for search context until you use /cinder forget.\n\nsaying yes would be real fun and helps me a ton. saying no is totally fine too, you still get full access to chat, I just won't learn from you. switch any time with /cinder optin or /cinder optout.",
+     "view": "ConsentView"
+    }
+   ],
+   "result": [
+    false,
+    "couldn't DM you right now, try again in a bit"
+   ],
+   "stdout": []
+  },
+  {
+   "event": {
+    "dm": "open",
+    "kind": "event",
+    "name": "fresh",
+    "type": "join",
+    "user_id": 54
+   },
+   "log": [
+    {
+     "dm": 54,
+     "ok": true,
+     "text": "hey its Cinder. before you start chatting in the server, one quick thing.\n\nI learn from how the server talks so i get funnier over time. it all lives on ned's own server at home, nothing gets sold or shared with anyone, and its only for dumb funny stuff.\n\nto learn i keep the messages I learn from, stored there until you tell me to stop. so yeah, if you say yes your messages are saved. either way they're kept for search context until you use /cinder forget.\n\nsaying yes would be real fun and helps me a ton. saying no is totally fine too, you still get full access to chat, I just won't learn from you. switch any time with /cinder optin or /cinder optout.",
+     "view": "ConsentView"
+    },
+    {
+     "add_role": 54,
+     "reason": "Cinder verify",
+     "role": "Cinder crew"
+    }
+   ],
+   "result": [
+    true,
+    "check your DMs, I asked you something quick. you can chat now."
+   ],
+   "stdout": []
+  },
+  {
+   "event": {
+    "dm": "open",
+    "kind": "event",
+    "name": "late",
+    "type": "join",
+    "user_id": 55
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  }
+ ]
+}

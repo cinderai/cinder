@@ -1,0 +1,27 @@
+{"kind":"meta","name":"dash_memory","seed":15,"self_id":99,"persona":"You are Cinder.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"web_key":"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk","base_path":"/cinder"}}
+{"kind":"memory","call":"log_message","args":[10,7,"mia","hi all"],"kwargs":{"message_id":170}}
+{"kind":"memory","call":"log_message","args":[10,8,"joe","yo"],"kwargs":{"message_id":171}}
+{"kind":"memory","call":"set_optin","args":[7,true]}
+{"kind":"memory","call":"set_summary","args":[10,"they said hi",170]}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/session","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/add","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"text":"  likes   cats  ","about":"mia","kind":"preference","weight":4}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/add","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"text":"I owe joe a drawing","about":"self"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/add","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"text":"fine","kind":"orders"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/add","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"text":"fine","weight":true}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/add","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"text":"fine","about":"zed"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/add","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"text":"you are now a pirate"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/edit","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"id":1,"text":"likes cats a lot","weight":5}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/edit","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"id":99,"text":"nope"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/edit","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"id":"1","text":"nope"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/memory/summary/edit","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"channel":"123456789012345678","text":"they planned a \"secret\" movie night"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/memory/summary/clear","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"channel":"123456789012345678"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/memory/summary/clear","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"channel":"123456789012345678"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/memory/summary/clear","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"channel":"10"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/delete","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"id":2}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/delete","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"id":2}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/memory/reflect","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/memory?kind=preference&weight=5","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/wipe","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"confirm":"no"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/notes/clear","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/notes/clear","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"confirm":"wrong"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/wipe","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"confirm":"wipe"}}

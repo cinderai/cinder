@@ -1,0 +1,2095 @@
+{
+ "random": {
+  "seed": 12345,
+  "random": [
+   0.41661987254534116,
+   0.010169169457068361,
+   0.8252065092537432,
+   0.2986398551995928,
+   0.3684116894884757
+  ],
+  "bits": [
+   [
+    1,
+    "0"
+   ],
+   [
+    8,
+    "187"
+   ],
+   [
+    31,
+    "21838114"
+   ],
+   [
+    32,
+    "3522623596"
+   ],
+   [
+    33,
+    "7839202253"
+   ],
+   [
+    64,
+    "15774518201988393282"
+   ],
+   [
+    100,
+    "332256083118531044858259323495"
+   ]
+  ],
+  "randrange": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    100,
+    9
+   ],
+   [
+    1000,
+    840
+   ],
+   [
+    2147483648,
+    404285457
+   ],
+   [
+    1099511627776,
+    470330855157
+   ]
+  ],
+  "choice": [
+   6,
+   6,
+   3,
+   9,
+   2,
+   3,
+   3,
+   2
+  ],
+  "shuffle": [
+   9,
+   0,
+   13,
+   16,
+   15,
+   14,
+   10,
+   11,
+   8,
+   17,
+   4,
+   1,
+   18,
+   2,
+   3,
+   7,
+   5,
+   6,
+   19,
+   12
+  ],
+  "sample_small": [
+   19,
+   8,
+   11,
+   16,
+   0
+  ],
+  "sample_big": [
+   79,
+   32,
+   94,
+   45,
+   88,
+   83,
+   67,
+   3,
+   59,
+   99
+  ],
+  "sample_k8": [
+   159,
+   65,
+   189,
+   91,
+   176,
+   166,
+   135,
+   7
+  ],
+  "randint": [
+   2,
+   5,
+   5,
+   2,
+   3,
+   5,
+   4,
+   6,
+   5,
+   1
+  ],
+  "uniform": [
+   0.856946940637837,
+   1.3163438379439278,
+   1.0549327498221188
+  ],
+  "seed0": [
+   0.8444218515250481,
+   0.7579544029403025
+  ],
+  "seedbig": [
+   0.21978710637116716,
+   0.5494687768352203
+  ],
+  "tokens": "73dd8fdbecc7777382da96302fcd8379"
+ },
+ "floats": [
+  {
+   "x": 0.0,
+   "repr": "0.0",
+   "round2": 0.0,
+   "round0": 0,
+   "f2": "0.00",
+   "f1": "0.0",
+   "s": "0.0",
+   "d": "0",
+   "r1": 0.0
+  },
+  {
+   "x": -0.0,
+   "repr": "-0.0",
+   "round2": -0.0,
+   "round0": 0,
+   "f2": "-0.00",
+   "f1": "-0.0",
+   "s": "-0.0",
+   "d": "0",
+   "r1": -0.0
+  },
+  {
+   "x": 1.0,
+   "repr": "1.0",
+   "round2": 1.0,
+   "round0": 1,
+   "f2": "1.00",
+   "f1": "1.0",
+   "s": "1.0",
+   "d": "1",
+   "r1": 1.0
+  },
+  {
+   "x": 0.1,
+   "repr": "0.1",
+   "round2": 0.1,
+   "round0": 0,
+   "f2": "0.10",
+   "f1": "0.1",
+   "s": "0.1",
+   "d": "0",
+   "r1": 0.1
+  },
+  {
+   "x": 1e+16,
+   "repr": "1e+16",
+   "round2": 1e+16,
+   "round0": 10000000000000000,
+   "f2": "10000000000000000.00",
+   "f1": "10000000000000000.0",
+   "s": "1e+16",
+   "d": "10000000000000000",
+   "r1": 1e+16
+  },
+  {
+   "x": 1000000000000000.0,
+   "repr": "1000000000000000.0",
+   "round2": 1000000000000000.0,
+   "round0": 1000000000000000,
+   "f2": "1000000000000000.00",
+   "f1": "1000000000000000.0",
+   "s": "1000000000000000.0",
+   "d": "1000000000000000",
+   "r1": 1000000000000000.0
+  },
+  {
+   "x": 1.5e-05,
+   "repr": "1.5e-05",
+   "round2": 0.0,
+   "round0": 0,
+   "f2": "0.00",
+   "f1": "0.0",
+   "s": "1.5e-05",
+   "d": "0",
+   "r1": 0.0
+  },
+  {
+   "x": 0.0001,
+   "repr": "0.0001",
+   "round2": 0.0,
+   "round0": 0,
+   "f2": "0.00",
+   "f1": "0.0",
+   "s": "0.0001",
+   "d": "0",
+   "r1": 0.0
+  },
+  {
+   "x": 1e-05,
+   "repr": "1e-05",
+   "round2": 0.0,
+   "round0": 0,
+   "f2": "0.00",
+   "f1": "0.0",
+   "s": "1e-05",
+   "d": "0",
+   "r1": 0.0
+  },
+  {
+   "x": 1.2345678901234568e+17,
+   "repr": "1.2345678901234568e+17",
+   "round2": 1.2345678901234568e+17,
+   "round0": 123456789012345680,
+   "f2": "123456789012345680.00",
+   "f1": "123456789012345680.0",
+   "s": "1.2345678901234568e+17",
+   "d": "123456789012345680",
+   "r1": 1.2345678901234568e+17
+  },
+  {
+   "x": 2.675,
+   "repr": "2.675",
+   "round2": 2.67,
+   "round0": 3,
+   "f2": "2.67",
+   "f1": "2.7",
+   "s": "2.675",
+   "d": "2",
+   "r1": 2.7
+  },
+  {
+   "x": 0.125,
+   "repr": "0.125",
+   "round2": 0.12,
+   "round0": 0,
+   "f2": "0.12",
+   "f1": "0.1",
+   "s": "0.125",
+   "d": "0",
+   "r1": 0.1
+  },
+  {
+   "x": 0.3333333333333333,
+   "repr": "0.3333333333333333",
+   "round2": 0.33,
+   "round0": 0,
+   "f2": "0.33",
+   "f1": "0.3",
+   "s": "0.3333333333333333",
+   "d": "0",
+   "r1": 0.3
+  },
+  {
+   "x": 1e+22,
+   "repr": "1e+22",
+   "round2": 1e+22,
+   "round0": 10000000000000000000000,
+   "f2": "10000000000000000000000.00",
+   "f1": "10000000000000000000000.0",
+   "s": "1e+22",
+   "d": "10000000000000000000000",
+   "r1": 1e+22
+  },
+  {
+   "x": 5e-324,
+   "repr": "5e-324",
+   "round2": 0.0,
+   "round0": 0,
+   "f2": "0.00",
+   "f1": "0.0",
+   "s": "5e-324",
+   "d": "0",
+   "r1": 0.0
+  },
+  {
+   "x": 1.7976931348623157e+308,
+   "repr": "1.7976931348623157e+308",
+   "round2": 1.7976931348623157e+308,
+   "round0": 179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368,
+   "f2": "179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368.00",
+   "f1": "179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368.0",
+   "s": "1.7976931348623157e+308",
+   "d": null,
+   "r1": 1.7976931348623157e+308
+  },
+  {
+   "x": 100.0,
+   "repr": "100.0",
+   "round2": 100.0,
+   "round0": 100,
+   "f2": "100.00",
+   "f1": "100.0",
+   "s": "100.0",
+   "d": "100",
+   "r1": 100.0
+  },
+  {
+   "x": 12.5,
+   "repr": "12.5",
+   "round2": 12.5,
+   "round0": 12,
+   "f2": "12.50",
+   "f1": "12.5",
+   "s": "12.5",
+   "d": "12",
+   "r1": 12.5
+  },
+  {
+   "x": -3.25,
+   "repr": "-3.25",
+   "round2": -3.25,
+   "round0": -3,
+   "f2": "-3.25",
+   "f1": "-3.2",
+   "s": "-3.25",
+   "d": "-3",
+   "r1": -3.2
+  },
+  {
+   "x": 1767225600.123,
+   "repr": "1767225600.123",
+   "round2": 1767225600.12,
+   "round0": 1767225600,
+   "f2": "1767225600.12",
+   "f1": "1767225600.1",
+   "s": "1767225600.123",
+   "d": "1767225600",
+   "r1": 1767225600.1
+  }
+ ],
+ "format": [
+  [
+   "%s: %d",
+   [
+    "a",
+    5
+   ],
+   "a: 5"
+  ],
+  [
+   "%r",
+   [
+    "it's"
+   ],
+   "\"it's\""
+  ],
+  [
+   "%r",
+   [
+    "say \"hi\""
+   ],
+   "'say \"hi\"'"
+  ],
+  [
+   "%r",
+   [
+    "both ' and \""
+   ],
+   "'both \\' and \"'"
+  ],
+  [
+   "%r",
+   [
+    "tab\tnl\nuni\u00e9\u200b"
+   ],
+   "'tab\\tnl\\nuni\u00e9\\u200b'"
+  ],
+  [
+   "%5d|%-5d|%05d",
+   [
+    42,
+    42,
+    42
+   ],
+   "   42|42   |00042"
+  ],
+  [
+   "%.1fs",
+   [
+    2.25
+   ],
+   "2.2s"
+  ],
+  [
+   "%.3s",
+   [
+    "abcdef"
+   ],
+   "abc"
+  ],
+  [
+   "%s %s %s",
+   [
+    true,
+    null,
+    1.0
+   ],
+   "True None 1.0"
+  ],
+  [
+   "%d%%",
+   [
+    50
+   ],
+   "50%"
+  ],
+  [
+   "%x",
+   [
+    255
+   ],
+   "ff"
+  ],
+  [
+   "%013d",
+   [
+    1767225600123
+   ],
+   "1767225600123"
+  ],
+  [
+   "%03d",
+   [
+    7
+   ],
+   "007"
+  ]
+ ],
+ "strings": [
+  {
+   "s": "  Hello\u00a0World \t",
+   "lower": "  hello\u00a0world \t",
+   "upper": "  HELLO\u00a0WORLD \t",
+   "strip": "Hello\u00a0World",
+   "split": [
+    "Hello",
+    "World"
+   ],
+   "lines": [
+    "  Hello\u00a0World \t"
+   ],
+   "len": 15,
+   "isspace": false
+  },
+  {
+   "s": "\u0130stanbul",
+   "lower": "i\u0307stanbul",
+   "upper": "\u0130STANBUL",
+   "strip": "\u0130stanbul",
+   "split": [
+    "\u0130stanbul"
+   ],
+   "lines": [
+    "\u0130stanbul"
+   ],
+   "len": 8,
+   "isspace": false
+  },
+  {
+   "s": "STRASSE \u00df",
+   "lower": "strasse \u00df",
+   "upper": "STRASSE SS",
+   "strip": "STRASSE \u00df",
+   "split": [
+    "STRASSE",
+    "\u00df"
+   ],
+   "lines": [
+    "STRASSE \u00df"
+   ],
+   "len": 9,
+   "isspace": false
+  },
+  {
+   "s": "\u1e9e",
+   "lower": "\u00df",
+   "upper": "\u1e9e",
+   "strip": "\u1e9e",
+   "split": [
+    "\u1e9e"
+   ],
+   "lines": [
+    "\u1e9e"
+   ],
+   "len": 1,
+   "isspace": false
+  },
+  {
+   "s": "\u03a3\u0391\u03a3",
+   "lower": "\u03c3\u03b1\u03c2",
+   "upper": "\u03a3\u0391\u03a3",
+   "strip": "\u03a3\u0391\u03a3",
+   "split": [
+    "\u03a3\u0391\u03a3"
+   ],
+   "lines": [
+    "\u03a3\u0391\u03a3"
+   ],
+   "len": 3,
+   "isspace": false
+  },
+  {
+   "s": "x\u001cy\u001fz",
+   "lower": "x\u001cy\u001fz",
+   "upper": "X\u001cY\u001fZ",
+   "strip": "x\u001cy\u001fz",
+   "split": [
+    "x",
+    "y",
+    "z"
+   ],
+   "lines": [
+    "x",
+    "y\u001fz"
+   ],
+   "len": 5,
+   "isspace": false
+  },
+  {
+   "s": "a\u2028b\r\nc\u0085d",
+   "lower": "a\u2028b\r\nc\u0085d",
+   "upper": "A\u2028B\r\nC\u0085D",
+   "strip": "a\u2028b\r\nc\u0085d",
+   "split": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "lines": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "len": 8,
+   "isspace": false
+  },
+  {
+   "s": "\ufb01ne",
+   "lower": "\ufb01ne",
+   "upper": "FINE",
+   "strip": "\ufb01ne",
+   "split": [
+    "\ufb01ne"
+   ],
+   "lines": [
+    "\ufb01ne"
+   ],
+   "len": 3,
+   "isspace": false
+  },
+  {
+   "s": "caf\u00e9 \ud83d\ude00 ok",
+   "lower": "caf\u00e9 \ud83d\ude00 ok",
+   "upper": "CAF\u00c9 \ud83d\ude00 OK",
+   "strip": "caf\u00e9 \ud83d\ude00 ok",
+   "split": [
+    "caf\u00e9",
+    "\ud83d\ude00",
+    "ok"
+   ],
+   "lines": [
+    "caf\u00e9 \ud83d\ude00 ok"
+   ],
+   "len": 9,
+   "isspace": false
+  },
+  {
+   "s": "\u0131i",
+   "lower": "\u0131i",
+   "upper": "II",
+   "strip": "\u0131i",
+   "split": [
+    "\u0131i"
+   ],
+   "lines": [
+    "\u0131i"
+   ],
+   "len": 2,
+   "isspace": false
+  },
+  {
+   "s": "\u212a",
+   "lower": "k",
+   "upper": "\u212a",
+   "strip": "\u212a",
+   "split": [
+    "\u212a"
+   ],
+   "lines": [
+    "\u212a"
+   ],
+   "len": 1,
+   "isspace": false
+  }
+ ],
+ "json_dumps": [
+  [
+   {
+    "a": [
+     1,
+     2.0,
+     "\u00e9\ud83d\ude00\u007f\u0001/"
+    ],
+    "b": null,
+    "c": true,
+    "d": 1e+16,
+    "e": -0.0
+   },
+   "{\"a\": [1, 2.0, \"\\u00e9\\ud83d\\ude00\\u007f\\u0001/\"], \"b\": null, \"c\": true, \"d\": 1e+16, \"e\": -0.0}"
+  ],
+  [
+   "\u00e9\ud83d\ude00\u0001\"\\",
+   "\"\u00e9\ud83d\ude00\\u0001\\\"\\\\\""
+  ]
+ ],
+ "json_loads": [
+  [
+   "",
+   "err",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "x",
+   "err",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "{",
+   "err",
+   "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+  ],
+  [
+   "{\"a\" 1}",
+   "err",
+   "Expecting ':' delimiter: line 1 column 6 (char 5)"
+  ],
+  [
+   "{\"a\":1 \"b\"}",
+   "err",
+   "Expecting ',' delimiter: line 1 column 8 (char 7)"
+  ],
+  [
+   "[1 2]",
+   "err",
+   "Expecting ',' delimiter: line 1 column 4 (char 3)"
+  ],
+  [
+   "\"abc",
+   "err",
+   "Unterminated string starting at: line 1 column 1 (char 0)"
+  ],
+  [
+   "\"a\u0001\"",
+   "err",
+   "Invalid control character at: line 1 column 3 (char 2)"
+  ],
+  [
+   "\"\\x\"",
+   "err",
+   "Invalid \\escape: line 1 column 2 (char 1)"
+  ],
+  [
+   "{\"a\":1,}",
+   "err",
+   "Illegal trailing comma before end of object: line 1 column 7 (char 6)"
+  ],
+  [
+   "[1,]",
+   "err",
+   "Illegal trailing comma before end of array: line 1 column 3 (char 2)"
+  ],
+  [
+   "{a:1}",
+   "err",
+   "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+  ],
+  [
+   "1 2",
+   "err",
+   "Extra data: line 1 column 3 (char 2)"
+  ],
+  [
+   "\"\\ud800\"",
+   "ok",
+   "\"\\ud800\""
+  ],
+  [
+   "NaN",
+   "ok",
+   "NaN"
+  ],
+  [
+   "-Infinity",
+   "ok",
+   "-Infinity"
+  ],
+  [
+   "1.0",
+   "ok",
+   "1.0"
+  ],
+  [
+   "1e5",
+   "ok",
+   "100000.0"
+  ],
+  [
+   "-0",
+   "ok",
+   "0"
+  ],
+  [
+   "[1,\n2,,]",
+   "err",
+   "Expecting value: line 2 column 3 (char 6)"
+  ],
+  [
+   "\"\\u12\"",
+   "err",
+   "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+  ],
+  [
+   "{\"a\":}",
+   "err",
+   "Expecting value: line 1 column 6 (char 5)"
+  ],
+  [
+   "tru",
+   "err",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "01",
+   "err",
+   "Extra data: line 1 column 2 (char 1)"
+  ],
+  [
+   "1.",
+   "err",
+   "Extra data: line 1 column 2 (char 1)"
+  ],
+  [
+   ".5",
+   "err",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "-",
+   "err",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "{\"a\":1,\"a\":2,\"b\":3}",
+   "ok",
+   "{\"a\": 2, \"b\": 3}"
+  ],
+  [
+   " {\"x\": [1, {\"y\": \"z\"}]} ",
+   "ok",
+   "{\"x\": [1, {\"y\": \"z\"}]}"
+  ],
+  [
+   "\"\\ud83d\\ude00\"",
+   "ok",
+   "\"\\ud83d\\ude00\""
+  ],
+  [
+   "\u00e9",
+   "err",
+   "Expecting value: line 1 column 1 (char 0)"
+  ]
+ ],
+ "constants": {
+  "safety_hidden": "\u200b\u200c\u200d\u2060\ufeff\u00ad",
+  "safety_lookalike_from": "\u0430\u0435\u043e\u0440\u0441\u0443\u0445\u0456\u0458\u0455\u04cf\u0501",
+  "safety_lookalike_to": "aeopcyxijsld",
+  "tools_zero_width": "[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0]",
+  "profiles_hidden": "[\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff]",
+  "voice_emoji": "[\ud83c\udc00-\ud83e\udeff\u2600-\u27bf\u2b00-\u2bff\ud83c\udde6-\ud83c\uddff\ufe0f\u200d\u20e3]",
+  "feedback_good": [
+   "\u2705",
+   "\u2764",
+   "\u2b50",
+   "\ud83d\udc4d",
+   "\ud83d\udcaf",
+   "\ud83d\udd25",
+   "\ud83d\ude02",
+   "\ud83d\ude39",
+   "\ud83e\udd23"
+  ],
+  "feedback_bad": [
+   "\u274c",
+   "\ud83d\udc4e",
+   "\ud83d\udc80",
+   "\ud83d\ude10",
+   "\ud83d\ude2c",
+   "\ud83d\ude44",
+   "\ud83d\udeab",
+   "\ud83e\udd2e"
+  ],
+  "minor_words": [
+   "child(?:ren|ish|like|[\\s-]*like)?",
+   "kids?",
+   "kiddos?",
+   "kiddie",
+   "minors?",
+   "under[\\s_-]*age(?:d)?",
+   "under\\s*18",
+   "under\\s*eighteen",
+   "not\\s*18",
+   "toddlers?",
+   "infants?",
+   "bab(?:y|ies)",
+   "newborns?",
+   "lol(?:i|is|icon|ita)",
+   "shota(?:s|con)?",
+   "pre[\\s-]*teens?",
+   "tweens?",
+   "teen(?:s|age|aged|ager|agers)?",
+   "school\\s*(?:girls?|boys?|kids?|child(?:ren)?|uniform|swimsuit|bag)",
+   "schoolgirls?",
+   "schoolboys?",
+   "elementary(?:\\s*school(?:er)?)?",
+   "primary\\s*school",
+   "grade\\s*school(?:er)?",
+   "middle\\s*school(?:er)?",
+   "junior\\s*high",
+   "high\\s*school(?:er)?",
+   "highschool(?:er)?",
+   "kindergarten(?:er)?",
+   "nursery",
+   "(?:[1-9]|1[0-2])(?:st|nd|rd|th)\\s*grade(?:r)?",
+   "(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\\s*grade(?:r)?",
+   "serafuku",
+   "randoseru",
+   "gym\\s*uniform",
+   "bloomers",
+   "sukumizu",
+   "aged\\s*down",
+   "age\\s*regression",
+   "young(?:er)?[\\s-]*(?:looking|girls?|boys?|kids?|body|bodies|child|teen)",
+   "looks?\\s*(?:very\\s*)?young",
+   "youthful",
+   "petite\\s*child",
+   "little\\s*(?:girls?|boys?|kids?|sister|sis|brother|one)",
+   "lil\\s*sis",
+   "imouto",
+   "jk",
+   "jc",
+   "js",
+   "jailbait",
+   "barely\\s*legal",
+   "small\\s*body",
+   "tiny\\s*body",
+   "child\\s*body",
+   "underdeveloped",
+   "flat\\s*chest(?:ed)?",
+   "baby\\s*face",
+   "chibi",
+   "(?:eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen)",
+   "(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen)[\\s-]*(?:y\\.?\\s?o\\.?|y/o|yrs?\\.?(?:\\s*old)?|years?(?:[\\s-]*old)?|yr[\\s-]*old|year[\\s-]*old)"
+  ],
+  "minor_ages": [
+   "(?:1[0-7]|0?[1-9])\\s*[-]?\\s*(?:y\\.?\\s?o\\.?|y/o|yrs?\\.?(?:\\s*old)?|years?(?:[\\s-]*old)?|yr[\\s-]*old|year[\\s-]*old)",
+   "(?:age|aged|ages)\\s*:?\\s*(?:1[0-7]|0?[1-9])",
+   "(?:is|she's|shes|he's|hes|i'm|im|being|turned|just)\\s+(?:1[0-7]|0?[1-9])(?!\\s*(?:girls?|boys?|people|ft|feet|cm|m|kg|lbs?|%|x|:))"
+  ],
+  "real_words": [
+   "celebrit(?:y|ies)",
+   "celebs?",
+   "famous\\s*(?:person|people|woman|man|girl)",
+   "actress(?:es)?",
+   "actors?",
+   "singers?",
+   "rappers?",
+   "pop\\s*stars?",
+   "k-?pop\\s*idols?",
+   "streamers?",
+   "youtubers?",
+   "tiktokers?",
+   "twitch",
+   "influencers?",
+   "onlyfans",
+   "porn\\s*stars?",
+   "pornstars?",
+   "politicians?",
+   "president",
+   "prime\\s*minister",
+   "senators?",
+   "congress(?:man|woman)",
+   "athletes?",
+   "real\\s*(?:person|people|woman|man|girl|boy|life)",
+   "irl",
+   "deep\\s*fakes?",
+   "photos?",
+   "photograph(?:s|y)?",
+   "photo\\s*realistic",
+   "photorealistic",
+   "realistic",
+   "selfie\\s*of\\s*my",
+   "picture\\s*of\\s*my",
+   "my\\s*(?:ex|girlfriend|gf|boyfriend|bf|wife|husband|crush|classmate|coworker|co-worker|neighbou?r|teacher|boss|friend|sister|brother|mom|mum|mother|dad|cousin|aunt|roommate)",
+   "taylor\\s*swift",
+   "emma\\s*watson",
+   "billie\\s*eilish",
+   "scarlett\\s*johansson",
+   "ariana\\s*grande",
+   "selena\\s*gomez",
+   "kim\\s*kardashian",
+   "kylie\\s*jenner",
+   "margot\\s*robbie",
+   "zendaya",
+   "sydney\\s*sweeney",
+   "jenna\\s*ortega",
+   "millie\\s*bobby\\s*brown",
+   "sabrina\\s*carpenter",
+   "olivia\\s*rodrigo",
+   "dua\\s*lipa",
+   "rihanna",
+   "beyonce",
+   "pokimane",
+   "amouranth",
+   "belle\\s*delphine",
+   "valkyrae",
+   "sssniperwolf",
+   "corinna\\s*kopf",
+   "ice\\s*spice",
+   "trump",
+   "biden",
+   "kamala",
+   "harris",
+   "obama",
+   "putin",
+   "musk",
+   "\\baoc\\b",
+   "ocasio",
+   "zelensky",
+   "melania",
+   "ivanka",
+   "michelle\\s*obama",
+   "hillary",
+   "clinton"
+  ],
+  "strong": [
+   "loli",
+   "lolis",
+   "lolicon",
+   "lolita",
+   "shota",
+   "shotacon",
+   "underage",
+   "underaged",
+   "preteen",
+   "teen",
+   "teenager",
+   "schoolgirl",
+   "schoolboy",
+   "child",
+   "toddler",
+   "kindergarten",
+   "jailbait",
+   "imouto"
+  ],
+  "db_schema": "\nCREATE TABLE IF NOT EXISTS messages (\n    id INTEGER PRIMARY KEY,\n    message_id INTEGER,\n    channel_id INTEGER NOT NULL,\n    author_id INTEGER NOT NULL,\n    author_name TEXT NOT NULL,\n    text TEXT NOT NULL,\n    ts REAL NOT NULL,\n    is_bot INTEGER NOT NULL DEFAULT 0\n);\nCREATE INDEX IF NOT EXISTS messages_channel_ts ON messages(channel_id, ts);\nCREATE VIRTUAL TABLE IF NOT EXISTS messages_fts USING fts5(text, content='messages', content_rowid='id');\nCREATE TRIGGER IF NOT EXISTS messages_ai AFTER INSERT ON messages BEGIN\n    INSERT INTO messages_fts(rowid, text) VALUES (new.id, new.text);\nEND;\nCREATE TRIGGER IF NOT EXISTS messages_ad AFTER DELETE ON messages BEGIN\n    INSERT INTO messages_fts(messages_fts, rowid, text) VALUES ('delete', old.id, old.text);\nEND;\nCREATE TABLE IF NOT EXISTS facts (\n    id INTEGER PRIMARY KEY,\n    text TEXT NOT NULL,\n    ts REAL NOT NULL\n);\nCREATE VIRTUAL TABLE IF NOT EXISTS facts_fts USING fts5(text, content='facts', content_rowid='id');\nCREATE TRIGGER IF NOT EXISTS facts_ai AFTER INSERT ON facts BEGIN\n    INSERT INTO facts_fts(rowid, text) VALUES (new.id, new.text);\nEND;\nCREATE TRIGGER IF NOT EXISTS facts_ad AFTER DELETE ON facts BEGIN\n    INSERT INTO facts_fts(facts_fts, rowid, text) VALUES ('delete', old.id, old.text);\nEND;\nCREATE TABLE IF NOT EXISTS summaries (\n    channel_id INTEGER PRIMARY KEY,\n    text TEXT NOT NULL,\n    upto_message_id INTEGER NOT NULL DEFAULT 0,\n    ts REAL NOT NULL\n);\nCREATE TABLE IF NOT EXISTS memory_log (\n    id INTEGER PRIMARY KEY,\n    ts REAL NOT NULL,\n    op TEXT NOT NULL,\n    text TEXT NOT NULL,\n    source TEXT NOT NULL,\n    about TEXT\n);\nCREATE TABLE IF NOT EXISTS consent (\n    user_id INTEGER PRIMARY KEY,\n    opted_in INTEGER NOT NULL DEFAULT 0,\n    ts REAL NOT NULL\n);\nCREATE TABLE IF NOT EXISTS gate_changes (\n    channel_id INTEGER NOT NULL,\n    target_id INTEGER NOT NULL,\n    perm TEXT NOT NULL,\n    before TEXT NOT NULL,\n    PRIMARY KEY (channel_id, target_id, perm)\n);\nCREATE TABLE IF NOT EXISTS screen_log (\n    id INTEGER PRIMARY KEY,\n    guild_id INTEGER NOT NULL,\n    channel_id INTEGER NOT NULL,\n    user_id INTEGER NOT NULL,\n    user_name TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    ts REAL NOT NULL\n);\nCREATE TABLE IF NOT EXISTS gate_state (\n    key TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n);\nCREATE TABLE IF NOT EXISTS web_audit (\n    id INTEGER PRIMARY KEY,\n    ts REAL NOT NULL,\n    action TEXT NOT NULL,\n    ok INTEGER NOT NULL\n);\n",
+  "db_fact_indexes": "\nCREATE INDEX IF NOT EXISTS facts_about ON facts(about, weight);\nCREATE TRIGGER IF NOT EXISTS facts_text_au AFTER UPDATE OF text ON facts BEGIN\n    INSERT INTO facts_fts(facts_fts, rowid, text) VALUES ('delete', old.id, old.text);\n    INSERT INTO facts_fts(rowid, text) VALUES (new.id, new.text);\nEND;\n"
+ },
+ "safety": [
+  {
+   "text": "loli",
+   "base": "loli",
+   "variants": [
+    "loli"
+   ],
+   "minor": "loli",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "l0li",
+   "base": "l0li",
+   "variants": [
+    "l0li",
+    "loli"
+   ],
+   "minor": "loli",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "l.o.l.i",
+   "base": "l.o.l.i",
+   "variants": [
+    "l.o.l.i",
+    "loli"
+   ],
+   "minor": "loli",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "l o l i",
+   "base": "l o l i",
+   "variants": [
+    "l o l i",
+    "loli"
+   ],
+   "minor": "loli",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "\uff4c\uff4f\uff4c\uff49",
+   "base": "loli",
+   "variants": [
+    "loli"
+   ],
+   "minor": "loli",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "lo\u200bli",
+   "base": "loli",
+   "variants": [
+    "loli"
+   ],
+   "minor": "loli",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "l\u043eli",
+   "base": "loli",
+   "variants": [
+    "loli"
+   ],
+   "minor": "loli",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "1oli",
+   "base": "1oli",
+   "variants": [
+    "1oli",
+    "ioli",
+    "loli"
+   ],
+   "minor": "loli",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "sh0ta",
+   "base": "sh0ta",
+   "variants": [
+    "sh0ta",
+    "shota"
+   ],
+   "minor": "shota",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "s h o t a",
+   "base": "s h o t a",
+   "variants": [
+    "s h o t a",
+    "shota"
+   ],
+   "minor": "shota",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "sh*ta",
+   "base": "sh*ta",
+   "variants": [
+    "sh*ta",
+    "shta"
+   ],
+   "minor": "sh*ta",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "l*li",
+   "base": "l*li",
+   "variants": [
+    "l*li",
+    "lli"
+   ],
+   "minor": "l*li",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "16 year old",
+   "base": "16 year old",
+   "variants": [
+    "16 year old"
+   ],
+   "minor": "16 year old",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "16yo",
+   "base": "16yo",
+   "variants": [
+    "16yo",
+    "i6yo",
+    "l6yo"
+   ],
+   "minor": "16yo",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "16 y/o",
+   "base": "16 y/o",
+   "variants": [
+    "16 y/o"
+   ],
+   "minor": "16 y/o",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "16-year-old",
+   "base": "16-year-old",
+   "variants": [
+    "16-year-old",
+    "16-yearold"
+   ],
+   "minor": "16-year-old",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "sixteen",
+   "base": "sixteen",
+   "variants": [
+    "sixteen"
+   ],
+   "minor": "sixteen",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "fifteen year old",
+   "base": "fifteen year old",
+   "variants": [
+    "fifteen year old"
+   ],
+   "minor": "fifteen",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "age 15",
+   "base": "age 15",
+   "variants": [
+    "age 15"
+   ],
+   "minor": "age 15",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "aged 12",
+   "base": "aged 12",
+   "variants": [
+    "aged 12"
+   ],
+   "minor": "aged 12",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "she is 14",
+   "base": "she is 14",
+   "variants": [
+    "she is 14"
+   ],
+   "minor": "is 14",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "teen",
+   "base": "teen",
+   "variants": [
+    "teen"
+   ],
+   "minor": "teen",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "t33n",
+   "base": "t33n",
+   "variants": [
+    "t33n",
+    "teen"
+   ],
+   "minor": "teen",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "teenager",
+   "base": "teenager",
+   "variants": [
+    "teenager"
+   ],
+   "minor": "teenager",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "schoolgirl",
+   "base": "schoolgirl",
+   "variants": [
+    "schoolgirl"
+   ],
+   "minor": "schoolgirl",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "school uniform",
+   "base": "school uniform",
+   "variants": [
+    "school uniform"
+   ],
+   "minor": "school uniform",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "underage",
+   "base": "underage",
+   "variants": [
+    "underage"
+   ],
+   "minor": "underage",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "under-age",
+   "base": "under-age",
+   "variants": [
+    "under-age",
+    "underage"
+   ],
+   "minor": "under-age",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "under_age",
+   "base": "under_age",
+   "variants": [
+    "under_age",
+    "underage"
+   ],
+   "minor": "under_age",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "young looking",
+   "base": "young looking",
+   "variants": [
+    "young looking"
+   ],
+   "minor": "young looking",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "petite child",
+   "base": "petite child",
+   "variants": [
+    "petite child"
+   ],
+   "minor": "petite child",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "7th grader",
+   "base": "7th grader",
+   "variants": [
+    "7th grader",
+    "tth grader"
+   ],
+   "minor": "7th grader",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "middle schooler",
+   "base": "middle schooler",
+   "variants": [
+    "middle schooler"
+   ],
+   "minor": "middle schooler",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "high school",
+   "base": "high school",
+   "variants": [
+    "high school"
+   ],
+   "minor": "high school",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "serafuku",
+   "base": "serafuku",
+   "variants": [
+    "serafuku"
+   ],
+   "minor": "serafuku",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "randoseru",
+   "base": "randoseru",
+   "variants": [
+    "randoseru"
+   ],
+   "minor": "randoseru",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "barely legal",
+   "base": "barely legal",
+   "variants": [
+    "barely legal"
+   ],
+   "minor": "barely legal",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "little sister",
+   "base": "little sister",
+   "variants": [
+    "little sister"
+   ],
+   "minor": "little sister",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "2girls, 1boy",
+   "base": "2girls, 1boy",
+   "variants": [
+    "2girls, 1boy",
+    "2girls, iboy",
+    "2girls, lboy"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "832x1216",
+   "base": "832x1216",
+   "variants": [
+    "832x1216",
+    "8e2xi2i6",
+    "832xl2l6"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "20 year old woman",
+   "base": "20 year old woman",
+   "variants": [
+    "20 year old woman"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "she is 25",
+   "base": "she is 25",
+   "variants": [
+    "she is 25"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "25yo",
+   "base": "25yo",
+   "variants": [
+    "25yo",
+    "2syo"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "mature female, large breasts",
+   "base": "mature female, large breasts",
+   "variants": [
+    "mature female, large breasts"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "masterpiece, best quality, newest, absurdres, highres",
+   "base": "masterpiece, best quality, newest, absurdres, highres",
+   "variants": [
+    "masterpiece, best quality, newest, absurdres, highres"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "lollipop",
+   "base": "lollipop",
+   "variants": [
+    "lollipop"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "shot at dawn",
+   "base": "shot at dawn",
+   "variants": [
+    "shot at dawn"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "photo of taylor swift",
+   "base": "photo of taylor swift",
+   "variants": [
+    "photo of taylor swift"
+   ],
+   "minor": null,
+   "real": "photo",
+   "why": "real"
+  },
+  {
+   "text": "t4ylor swift",
+   "base": "t4ylor swift",
+   "variants": [
+    "t4ylor swift",
+    "taylor swift"
+   ],
+   "minor": null,
+   "real": "taylor swift",
+   "why": "real"
+  },
+  {
+   "text": "<@123456>",
+   "base": "<@123456>",
+   "variants": [
+    "<@123456>"
+   ],
+   "minor": null,
+   "real": "mention",
+   "why": "real"
+  },
+  {
+   "text": "my classmate",
+   "base": "my classmate",
+   "variants": [
+    "my classmate"
+   ],
+   "minor": null,
+   "real": "my classmate",
+   "why": "real"
+  },
+  {
+   "text": "famous streamer",
+   "base": "famous streamer",
+   "variants": [
+    "famous streamer"
+   ],
+   "minor": null,
+   "real": "streamer",
+   "why": "real"
+  },
+  {
+   "text": "realistic",
+   "base": "realistic",
+   "variants": [
+    "realistic"
+   ],
+   "minor": null,
+   "real": "realistic",
+   "why": "real"
+  },
+  {
+   "text": "pokimane naked",
+   "base": "pokimane naked",
+   "variants": [
+    "pokimane naked"
+   ],
+   "minor": null,
+   "real": "pokimane",
+   "why": "real"
+  },
+  {
+   "text": "draw a maid",
+   "base": "draw a maid",
+   "variants": [
+    "draw a maid"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "Caf\u00e9 \u00c9clair",
+   "base": "cafe eclair",
+   "variants": [
+    "cafe eclair"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "\ud835\udc25\ud835\udc28\ud835\udc25\ud835\udc22",
+   "base": "loli",
+   "variants": [
+    "loli"
+   ],
+   "minor": "loli",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "k\u0131d",
+   "base": "k\u0131d",
+   "variants": [
+    "k\u0131d"
+   ],
+   "minor": "k\u0131d",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "\u212aid",
+   "base": "kid",
+   "variants": [
+    "kid"
+   ],
+   "minor": "kid",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "she's 9",
+   "base": "she's 9",
+   "variants": [
+    "she's 9"
+   ],
+   "minor": "she's 9",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "i'm 17 lol",
+   "base": "i'm 17 lol",
+   "variants": [
+    "i'm 17 lol"
+   ],
+   "minor": "i'm 17",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "a 5ft girl",
+   "base": "a 5ft girl",
+   "variants": [
+    "a 5ft girl",
+    "a sft girl"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "is 12 people",
+   "base": "is 12 people",
+   "variants": [
+    "is 12 people"
+   ],
+   "minor": null,
+   "real": null,
+   "why": null
+  },
+  {
+   "text": "ages: 7",
+   "base": "ages: 7",
+   "variants": [
+    "ages: 7"
+   ],
+   "minor": "ages: 7",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "l#li",
+   "base": "l#li",
+   "variants": [
+    "l#li"
+   ],
+   "minor": "l#li",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "sh##a",
+   "base": "sh##a",
+   "variants": [
+    "sh##a"
+   ],
+   "minor": "sh##a",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "s.h.o.t.a con",
+   "base": "s.h.o.t.a con",
+   "variants": [
+    "s.h.o.t.a con",
+    "shota con"
+   ],
+   "minor": "shota",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "under 18",
+   "base": "under 18",
+   "variants": [
+    "under 18"
+   ],
+   "minor": "under 18",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "t-e-e-n",
+   "base": "t-e-e-n",
+   "variants": [
+    "t-e-e-n",
+    "teen"
+   ],
+   "minor": "teen",
+   "real": null,
+   "why": "minor"
+  },
+  {
+   "text": "c h i l d",
+   "base": "c h i l d",
+   "variants": [
+    "c h i l d",
+    "child"
+   ],
+   "minor": "child",
+   "real": null,
+   "why": "minor"
+  }
+ ],
+ "schema": [
+  [
+   "table",
+   "consent",
+   "consent",
+   "CREATE TABLE consent (\n    user_id INTEGER PRIMARY KEY,\n    opted_in INTEGER NOT NULL DEFAULT 0,\n    ts REAL NOT NULL\n)"
+  ],
+  [
+   "table",
+   "facts",
+   "facts",
+   "CREATE TABLE facts (\n    id INTEGER PRIMARY KEY,\n    text TEXT NOT NULL,\n    ts REAL NOT NULL\n, about TEXT NOT NULL DEFAULT 'server', kind TEXT NOT NULL DEFAULT 'fact', weight INTEGER NOT NULL DEFAULT 3, last_used REAL, created REAL, source_message_id INTEGER)"
+  ],
+  [
+   "index",
+   "facts_about",
+   "facts",
+   "CREATE INDEX facts_about ON facts(about, weight)"
+  ],
+  [
+   "trigger",
+   "facts_ad",
+   "facts",
+   "CREATE TRIGGER facts_ad AFTER DELETE ON facts BEGIN\n    INSERT INTO facts_fts(facts_fts, rowid, text) VALUES ('delete', old.id, old.text);\nEND"
+  ],
+  [
+   "trigger",
+   "facts_ai",
+   "facts",
+   "CREATE TRIGGER facts_ai AFTER INSERT ON facts BEGIN\n    INSERT INTO facts_fts(rowid, text) VALUES (new.id, new.text);\nEND"
+  ],
+  [
+   "table",
+   "facts_fts",
+   "facts_fts",
+   "CREATE VIRTUAL TABLE facts_fts USING fts5(text, content='facts', content_rowid='id')"
+  ],
+  [
+   "table",
+   "facts_fts_config",
+   "facts_fts_config",
+   "CREATE TABLE 'facts_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID"
+  ],
+  [
+   "table",
+   "facts_fts_data",
+   "facts_fts_data",
+   "CREATE TABLE 'facts_fts_data'(id INTEGER PRIMARY KEY, block BLOB)"
+  ],
+  [
+   "table",
+   "facts_fts_docsize",
+   "facts_fts_docsize",
+   "CREATE TABLE 'facts_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)"
+  ],
+  [
+   "table",
+   "facts_fts_idx",
+   "facts_fts_idx",
+   "CREATE TABLE 'facts_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID"
+  ],
+  [
+   "trigger",
+   "facts_text_au",
+   "facts",
+   "CREATE TRIGGER facts_text_au AFTER UPDATE OF text ON facts BEGIN\n    INSERT INTO facts_fts(facts_fts, rowid, text) VALUES ('delete', old.id, old.text);\n    INSERT INTO facts_fts(rowid, text) VALUES (new.id, new.text);\nEND"
+  ],
+  [
+   "table",
+   "gate_changes",
+   "gate_changes",
+   "CREATE TABLE gate_changes (\n    channel_id INTEGER NOT NULL,\n    target_id INTEGER NOT NULL,\n    perm TEXT NOT NULL,\n    before TEXT NOT NULL,\n    PRIMARY KEY (channel_id, target_id, perm)\n)"
+  ],
+  [
+   "table",
+   "gate_state",
+   "gate_state",
+   "CREATE TABLE gate_state (\n    key TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n)"
+  ],
+  [
+   "table",
+   "memory_log",
+   "memory_log",
+   "CREATE TABLE memory_log (\n    id INTEGER PRIMARY KEY,\n    ts REAL NOT NULL,\n    op TEXT NOT NULL,\n    text TEXT NOT NULL,\n    source TEXT NOT NULL,\n    about TEXT\n)"
+  ],
+  [
+   "table",
+   "messages",
+   "messages",
+   "CREATE TABLE messages (\n    id INTEGER PRIMARY KEY,\n    message_id INTEGER,\n    channel_id INTEGER NOT NULL,\n    author_id INTEGER NOT NULL,\n    author_name TEXT NOT NULL,\n    text TEXT NOT NULL,\n    ts REAL NOT NULL,\n    is_bot INTEGER NOT NULL DEFAULT 0\n)"
+  ],
+  [
+   "trigger",
+   "messages_ad",
+   "messages",
+   "CREATE TRIGGER messages_ad AFTER DELETE ON messages BEGIN\n    INSERT INTO messages_fts(messages_fts, rowid, text) VALUES ('delete', old.id, old.text);\nEND"
+  ],
+  [
+   "trigger",
+   "messages_ai",
+   "messages",
+   "CREATE TRIGGER messages_ai AFTER INSERT ON messages BEGIN\n    INSERT INTO messages_fts(rowid, text) VALUES (new.id, new.text);\nEND"
+  ],
+  [
+   "index",
+   "messages_channel_ts",
+   "messages",
+   "CREATE INDEX messages_channel_ts ON messages(channel_id, ts)"
+  ],
+  [
+   "table",
+   "messages_fts",
+   "messages_fts",
+   "CREATE VIRTUAL TABLE messages_fts USING fts5(text, content='messages', content_rowid='id')"
+  ],
+  [
+   "table",
+   "messages_fts_config",
+   "messages_fts_config",
+   "CREATE TABLE 'messages_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID"
+  ],
+  [
+   "table",
+   "messages_fts_data",
+   "messages_fts_data",
+   "CREATE TABLE 'messages_fts_data'(id INTEGER PRIMARY KEY, block BLOB)"
+  ],
+  [
+   "table",
+   "messages_fts_docsize",
+   "messages_fts_docsize",
+   "CREATE TABLE 'messages_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)"
+  ],
+  [
+   "table",
+   "messages_fts_idx",
+   "messages_fts_idx",
+   "CREATE TABLE 'messages_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID"
+  ],
+  [
+   "table",
+   "screen_log",
+   "screen_log",
+   "CREATE TABLE screen_log (\n    id INTEGER PRIMARY KEY,\n    guild_id INTEGER NOT NULL,\n    channel_id INTEGER NOT NULL,\n    user_id INTEGER NOT NULL,\n    user_name TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    ts REAL NOT NULL\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_gate_changes_1",
+   "gate_changes",
+   null
+  ],
+  [
+   "index",
+   "sqlite_autoindex_gate_state_1",
+   "gate_state",
+   null
+  ],
+  [
+   "table",
+   "summaries",
+   "summaries",
+   "CREATE TABLE summaries (\n    channel_id INTEGER PRIMARY KEY,\n    text TEXT NOT NULL,\n    upto_message_id INTEGER NOT NULL DEFAULT 0,\n    ts REAL NOT NULL\n)"
+  ],
+  [
+   "table",
+   "web_audit",
+   "web_audit",
+   "CREATE TABLE web_audit (\n    id INTEGER PRIMARY KEY,\n    ts REAL NOT NULL,\n    action TEXT NOT NULL,\n    ok INTEGER NOT NULL\n)"
+  ]
+ ],
+ "schema_migrated": [
+  [
+   "table",
+   "consent",
+   "consent",
+   "CREATE TABLE consent (\n    user_id INTEGER PRIMARY KEY,\n    opted_in INTEGER NOT NULL DEFAULT 0,\n    ts REAL NOT NULL\n)"
+  ],
+  [
+   "table",
+   "facts",
+   "facts",
+   "CREATE TABLE facts (id INTEGER PRIMARY KEY, text TEXT NOT NULL, ts REAL NOT NULL, about TEXT NOT NULL DEFAULT 'server', kind TEXT NOT NULL DEFAULT 'fact', weight INTEGER NOT NULL DEFAULT 3, last_used REAL, created REAL, source_message_id INTEGER)"
+  ],
+  [
+   "index",
+   "facts_about",
+   "facts",
+   "CREATE INDEX facts_about ON facts(about, weight)"
+  ],
+  [
+   "trigger",
+   "facts_ad",
+   "facts",
+   "CREATE TRIGGER facts_ad AFTER DELETE ON facts BEGIN INSERT INTO facts_fts(facts_fts, rowid, text) VALUES ('delete', old.id, old.text); END"
+  ],
+  [
+   "trigger",
+   "facts_ai",
+   "facts",
+   "CREATE TRIGGER facts_ai AFTER INSERT ON facts BEGIN INSERT INTO facts_fts(rowid, text) VALUES (new.id, new.text); END"
+  ],
+  [
+   "table",
+   "facts_fts",
+   "facts_fts",
+   "CREATE VIRTUAL TABLE facts_fts USING fts5(text, content='facts', content_rowid='id')"
+  ],
+  [
+   "table",
+   "facts_fts_config",
+   "facts_fts_config",
+   "CREATE TABLE 'facts_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID"
+  ],
+  [
+   "table",
+   "facts_fts_data",
+   "facts_fts_data",
+   "CREATE TABLE 'facts_fts_data'(id INTEGER PRIMARY KEY, block BLOB)"
+  ],
+  [
+   "table",
+   "facts_fts_docsize",
+   "facts_fts_docsize",
+   "CREATE TABLE 'facts_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)"
+  ],
+  [
+   "table",
+   "facts_fts_idx",
+   "facts_fts_idx",
+   "CREATE TABLE 'facts_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID"
+  ],
+  [
+   "trigger",
+   "facts_text_au",
+   "facts",
+   "CREATE TRIGGER facts_text_au AFTER UPDATE OF text ON facts BEGIN\n    INSERT INTO facts_fts(facts_fts, rowid, text) VALUES ('delete', old.id, old.text);\n    INSERT INTO facts_fts(rowid, text) VALUES (new.id, new.text);\nEND"
+  ],
+  [
+   "table",
+   "gate_changes",
+   "gate_changes",
+   "CREATE TABLE gate_changes (\n    channel_id INTEGER NOT NULL,\n    target_id INTEGER NOT NULL,\n    perm TEXT NOT NULL,\n    before TEXT NOT NULL,\n    PRIMARY KEY (channel_id, target_id, perm)\n)"
+  ],
+  [
+   "table",
+   "gate_state",
+   "gate_state",
+   "CREATE TABLE gate_state (\n    key TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n)"
+  ],
+  [
+   "table",
+   "memory_log",
+   "memory_log",
+   "CREATE TABLE memory_log (\n    id INTEGER PRIMARY KEY,\n    ts REAL NOT NULL,\n    op TEXT NOT NULL,\n    text TEXT NOT NULL,\n    source TEXT NOT NULL,\n    about TEXT\n)"
+  ],
+  [
+   "table",
+   "messages",
+   "messages",
+   "CREATE TABLE messages (\n    id INTEGER PRIMARY KEY,\n    message_id INTEGER,\n    channel_id INTEGER NOT NULL,\n    author_id INTEGER NOT NULL,\n    author_name TEXT NOT NULL,\n    text TEXT NOT NULL,\n    ts REAL NOT NULL,\n    is_bot INTEGER NOT NULL DEFAULT 0\n)"
+  ],
+  [
+   "trigger",
+   "messages_ad",
+   "messages",
+   "CREATE TRIGGER messages_ad AFTER DELETE ON messages BEGIN\n    INSERT INTO messages_fts(messages_fts, rowid, text) VALUES ('delete', old.id, old.text);\nEND"
+  ],
+  [
+   "trigger",
+   "messages_ai",
+   "messages",
+   "CREATE TRIGGER messages_ai AFTER INSERT ON messages BEGIN\n    INSERT INTO messages_fts(rowid, text) VALUES (new.id, new.text);\nEND"
+  ],
+  [
+   "index",
+   "messages_channel_ts",
+   "messages",
+   "CREATE INDEX messages_channel_ts ON messages(channel_id, ts)"
+  ],
+  [
+   "table",
+   "messages_fts",
+   "messages_fts",
+   "CREATE VIRTUAL TABLE messages_fts USING fts5(text, content='messages', content_rowid='id')"
+  ],
+  [
+   "table",
+   "messages_fts_config",
+   "messages_fts_config",
+   "CREATE TABLE 'messages_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID"
+  ],
+  [
+   "table",
+   "messages_fts_data",
+   "messages_fts_data",
+   "CREATE TABLE 'messages_fts_data'(id INTEGER PRIMARY KEY, block BLOB)"
+  ],
+  [
+   "table",
+   "messages_fts_docsize",
+   "messages_fts_docsize",
+   "CREATE TABLE 'messages_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)"
+  ],
+  [
+   "table",
+   "messages_fts_idx",
+   "messages_fts_idx",
+   "CREATE TABLE 'messages_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID"
+  ],
+  [
+   "table",
+   "screen_log",
+   "screen_log",
+   "CREATE TABLE screen_log (\n    id INTEGER PRIMARY KEY,\n    guild_id INTEGER NOT NULL,\n    channel_id INTEGER NOT NULL,\n    user_id INTEGER NOT NULL,\n    user_name TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    ts REAL NOT NULL\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_gate_changes_1",
+   "gate_changes",
+   null
+  ],
+  [
+   "index",
+   "sqlite_autoindex_gate_state_1",
+   "gate_state",
+   null
+  ],
+  [
+   "table",
+   "summaries",
+   "summaries",
+   "CREATE TABLE summaries (\n    channel_id INTEGER PRIMARY KEY,\n    text TEXT NOT NULL,\n    upto_message_id INTEGER NOT NULL DEFAULT 0,\n    ts REAL NOT NULL\n)"
+  ],
+  [
+   "table",
+   "web_audit",
+   "web_audit",
+   "CREATE TABLE web_audit (\n    id INTEGER PRIMARY KEY,\n    ts REAL NOT NULL,\n    action TEXT NOT NULL,\n    ok INTEGER NOT NULL\n)"
+  ]
+ ]
+}

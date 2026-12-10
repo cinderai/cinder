@@ -1,0 +1,35 @@
+{
+  "name": "fps",
+  "kind": "shooter",
+  "title": "doom|quake|shooter|fps|crossfire|krunker",
+  "notes": "Slow casual single-player shooter. She strafes side to side, turns toward the enemy colour blob and fires when it is near the crosshair. Never competitive, never online.",
+  "hz": 40,
+  "max_actions_per_sec": 16,
+  "stale_ms": 600,
+  "react_ms": [90, 200],
+  "start_mode": "search",
+  "keys": { "left": "a", "right": "d", "forward": "w", "reload": "r" },
+  "triggers": {
+    "enemy": { "type": "blob", "roi": [0.1, 0.2, 0.9, 0.8], "lo": [180, 20, 20], "hi": [255, 90, 90], "min": 0.003 },
+    "enemy_center": { "type": "blob", "roi": [0.1, 0.2, 0.9, 0.8], "lo": [180, 20, 20], "hi": [255, 90, 90], "min": 0.003, "radius": 0.12 },
+    "health": { "type": "bar", "roi": [0.04, 0.92, 0.3, 0.96], "lo": [0, 160, 0], "hi": [90, 255, 90], "dir": "right", "below": 0.3 }
+  },
+  "intents": { "hunt": true, "retreat": false },
+  "modes": {
+    "search": [
+      { "when": ["enemy"], "mode": "fight" },
+      { "when": ["hunt", "!enemy"], "do": [{ "do": "hold", "key": "forward" }, { "do": "mouse", "move": [14, 0], "every_ms": [60, 110] }] }
+    ],
+    "fight": [
+      { "when": ["!enemy"], "mode": "search" },
+      { "when": ["enemy", "!retreat"], "do": [{ "do": "aim", "aim": "enemy", "gain": 0.6, "max_px": 70, "every_ms": [30, 55] }] },
+      { "when": ["enemy"], "do": [{ "do": "repeat", "key": "left", "every_ms": [380, 620], "hold_ms": [140, 260] }] },
+      { "when": ["enemy_center"], "do": [{ "do": "mouse_hold", "button": "left" }] },
+      { "when": ["health", "!enemy_center"], "mode": "safe" }
+    ],
+    "safe": [
+      { "when": [], "do": [{ "do": "hold", "key": "left" }] },
+      { "when": ["!health"], "mode": "search" }
+    ]
+  }
+}

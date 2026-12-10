@@ -1,0 +1,25 @@
+{
+  "name": "roblox_obby",
+  "kind": "platformer",
+  "title": "roblox",
+  "notes": "Roblox obby or simple runner. Walks forward and taps jump on command. The director turns the camera and decides when to jump.",
+  "hz": 20,
+  "capture_fps": 15,
+  "max_actions_per_sec": 10,
+  "stale_ms": 1500,
+  "react_ms": [80, 200],
+  "start_mode": "play",
+  "keys": { "forward": "w", "jump": "space", "left": "a", "right": "d", "back": "s" },
+  "triggers": {},
+  "intents": { "walk": true, "jump": false, "left": false, "right": false, "back": false, "turn": false },
+  "modes": {
+    "play": [
+      { "when": ["walk"], "do": [{ "do": "hold", "key": "forward" }] },
+      { "when": ["left"], "do": [{ "do": "hold", "key": "left" }] },
+      { "when": ["right"], "do": [{ "do": "hold", "key": "right" }] },
+      { "when": ["back"], "do": [{ "do": "hold", "key": "back" }] },
+      { "when": ["jump"], "cooldown_ms": 500, "do": [{ "do": "tap", "key": "jump", "hold_ms": [90, 160] }] },
+      { "when": ["turn"], "do": [{ "do": "mouse", "move": [24, 0], "every_ms": [50, 90] }] }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{"kind":"meta","name":"recall_think","seed":15,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"memory","call":"add_fact","args":["mia hates mushrooms"],"kwargs":{"about":"mia","kind":"preference","weight":3}}
+{"kind":"memory","call":"log_message","args":[10,8,"joe","mushrooms on pizza are a crime"],"kwargs":{"message_id":150}}
+{"kind":"deepseek","answer":"about 3.14 if you round it"}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"recall","arguments":{"query":"mushrooms"}}},{"function":{"name":"think_deeper","arguments":{"question":"why is pi irrational"}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"reply_to","arguments":{"message_id":151,"text":"you hate mushrooms and pi just never ends, deal with it"}}}]}}
+{"kind":"event","type":"message","msg":{"id":151,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder remember what i hate? also why is pi irrational","mentioned":true}}

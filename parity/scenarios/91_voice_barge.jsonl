@@ -1,0 +1,9 @@
+{"kind":"meta","name":"voice_barge","seed":91,"self_id":99,"voice":{"stubborn":0.0,"play_s":3.0}}
+{"kind":"event","type":"voice_join","channel":55}
+{"kind":"event","type":"voice_speak","text":"so here is a long story about my day. it started with a nap. then another nap happened."}
+{"kind":"event","type":"tick","seconds":0.7}
+{"kind":"event","type":"voice_pcm","user_id":8,"name":"joe","frames":60}
+{"kind":"event","type":"voice_state"}
+{"kind":"event","type":"tick","seconds":5}
+{"kind":"event","type":"voice_state"}
+{"kind":"event","type":"voice_leave"}

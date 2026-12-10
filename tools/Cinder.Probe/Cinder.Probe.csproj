@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Cinder.Probe</RootNamespace>
+    <AssemblyName>cinder-probe</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Cinder.Core/Cinder.Core.csproj" />
+    <ProjectReference Include="../../src/Cinder.Discord/Cinder.Discord.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Discord.Net.Core"><HintPath>../../libs/Discord.Net.Core.dll</HintPath></Reference>
+    <Reference Include="Discord.Net.Rest"><HintPath>../../libs/Discord.Net.Rest.dll</HintPath></Reference>
+    <Reference Include="Discord.Net.WebSocket"><HintPath>../../libs/Discord.Net.WebSocket.dll</HintPath></Reference>
+    <Reference Include="Discord.Net.Dave"><HintPath>../../libs/Discord.Net.Dave.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

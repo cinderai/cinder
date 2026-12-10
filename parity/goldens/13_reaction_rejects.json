@@ -1,0 +1,180 @@
+{
+ "db": {
+  "consent": [],
+  "facts": [],
+  "feedback": [],
+  "gate_changes": [],
+  "gate_state": [],
+  "initiative_log": [],
+  "memory_log": [],
+  "messages": [
+   [
+    1,
+    150,
+    10,
+    7,
+    "mia",
+    "cinder whats for dinner",
+    1767225600.0,
+    0
+   ],
+   [
+    2,
+    151,
+    10,
+    99,
+    "Cinder",
+    "cereal, obviously",
+    1767225600.0,
+    1
+   ]
+  ],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": []
+ },
+ "scenario": "reaction_rejects",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "added": true,
+    "channel_id": 10,
+    "emoji": "👍",
+    "kind": "event",
+    "message_id": 151,
+    "type": "reaction",
+    "user_id": 7
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": true,
+    "channel_id": 10,
+    "emoji": "👍",
+    "kind": "event",
+    "message_id": 151,
+    "type": "reaction",
+    "user_id": 99
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": true,
+    "channel_id": 10,
+    "emoji": "🍕",
+    "kind": "event",
+    "message_id": 151,
+    "type": "reaction",
+    "user_id": 42
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": true,
+    "channel_id": 10,
+    "emoji": "👍",
+    "kind": "event",
+    "message_id": 150,
+    "type": "reaction",
+    "user_id": 42
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": true,
+    "channel_id": 10,
+    "emoji": "👍",
+    "kind": "event",
+    "message_id": 999,
+    "type": "reaction",
+    "user_id": 42
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": false,
+    "channel_id": 10,
+    "emoji": "👎",
+    "kind": "event",
+    "message_id": 151,
+    "type": "reaction",
+    "user_id": 42
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": true,
+    "channel_id": 10,
+    "emoji": "👎🏿",
+    "kind": "event",
+    "message_id": 151,
+    "type": "reaction",
+    "user_id": 42
+   },
+   "log": [],
+   "result": -1,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": true,
+    "channel_id": 10,
+    "emoji": "❤️",
+    "kind": "event",
+    "message_id": 151,
+    "type": "reaction",
+    "user_id": 42
+   },
+   "log": [],
+   "result": 1,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": false,
+    "channel_id": 10,
+    "emoji": "👎",
+    "kind": "event",
+    "message_id": 151,
+    "type": "reaction",
+    "user_id": 42
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": false,
+    "channel_id": 10,
+    "emoji": "❤",
+    "kind": "event",
+    "message_id": 151,
+    "type": "reaction",
+    "user_id": 42
+   },
+   "log": [],
+   "result": 0,
+   "stdout": []
+  }
+ ]
+}

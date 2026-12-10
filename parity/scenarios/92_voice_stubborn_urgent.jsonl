@@ -1,0 +1,10 @@
+{"kind":"meta","name":"voice_stubborn_urgent","seed":92,"self_id":99,"voice":{"stubborn":1.0,"play_s":4.0}}
+{"kind":"whisper","text":"cinder stop"}
+{"kind":"event","type":"voice_join","channel":55}
+{"kind":"event","type":"voice_speak","text":"okay listen up. this is going to take a while. there are many parts."}
+{"kind":"event","type":"tick","seconds":0.6}
+{"kind":"event","type":"voice_pcm","user_id":7,"name":"mia","frames":70}
+{"kind":"event","type":"voice_state"}
+{"kind":"event","type":"tick","seconds":4}
+{"kind":"event","type":"voice_state"}
+{"kind":"event","type":"voice_leave"}

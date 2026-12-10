@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, beta, main]
+  push:
+    branches: [dev, beta, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
+      HAS_UI_KEY: ${{ secrets.CINDER_UI_DEPLOY_KEY != '' }}
+    defaults:
+      run:
+        working-directory: cinder
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: cinder
+      - name: Check out cinder-ui next to it
+        if: env.HAS_UI_KEY == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: cinderai/cinder-ui
+          ref: ${{ contains(fromJSON('["dev", "beta", "main"]'), github.base_ref || github.ref_name) && (github.base_ref || github.ref_name) || 'main' }}
+          path: cinder-ui
+          ssh-key: ${{ secrets.CINDER_UI_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('cinder/**/*.csproj', 'cinder/Directory.Packages.props', 'cinder/Directory.Build.props') }}
+          restore-keys: nuget-${{ runner.os }}-
+      - name: Restore
+        run: dotnet restore Cinder.sln
+      - name: Build
+        run: dotnet build Cinder.sln -c Release --no-restore
+      - name: Test
+        run: |
+          if [ "$HAS_UI_KEY" != true ]; then
+            export TEST_SKIP_FILE=scripts/ci-needs-ui.txt
+          fi
+          bash scripts/ci-test.sh
+      - name: Keep test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: cinder/TestResults
+          retention-days: 7
+
+  format-and-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan the diff for secrets and LAN addresses
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: bash scripts/ci-scan.sh secrets "$BASE" HEAD
+      - name: Shellcheck
+        run: shellcheck scripts/ci-scan.sh scripts/protect-main.sh scripts/ci-test.sh deploy/auto-update/*.sh
+      - name: Auto-update tests
+        run: bash deploy/auto-update/test.sh
+
+  large-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No files over 10 MB
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: bash scripts/ci-scan.sh size "$BASE" HEAD

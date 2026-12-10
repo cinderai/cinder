@@ -1,0 +1,6 @@
+{"kind":"meta","name":"retry_hot","seed":53,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"memory","call":"log_message","args":[10,99,"Cinder","lol no way that happened"],"kwargs":{"message_id":5,"is_bot":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"lol no way that happened"}}
+{"kind":"llm","reply":{"role":"assistant","content":"lol no way that happened!!"}}
+{"kind":"llm","reply":{"role":"assistant","content":"wait you actually beat the boss with a spoon?"}}
+{"kind":"event","type":"message","msg":{"id":111,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder i beat the boss with a spoon","mentioned":true}}

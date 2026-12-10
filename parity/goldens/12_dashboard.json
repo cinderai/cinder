@@ -1,0 +1,333 @@
+{
+ "db": {
+  "consent": [
+   [
+    7,
+    1,
+    1767225600.0
+   ]
+  ],
+  "facts": [
+   [
+    1,
+    "likes cats",
+    1767225600.0,
+    "7",
+    "preference",
+    4,
+    null,
+    1767225600.0,
+    null
+   ]
+  ],
+  "gate_changes": [],
+  "gate_state": [],
+  "initiative_log": [],
+  "memory_log": [
+   [
+    1,
+    1767225600.0,
+    "add",
+    "likes cats",
+    "dashboard",
+    "7"
+   ],
+   [
+    2,
+    1767225600.0,
+    "drop",
+    "dashboard note refused: private info like a password, token, address, phone number or email",
+    "dashboard",
+    null
+   ]
+  ],
+  "messages": [
+   [
+    1,
+    140,
+    10,
+    7,
+    "mia",
+    "hi all",
+    1767225600.0,
+    0
+   ]
+  ],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": [
+   [
+    1,
+    1767225600.0,
+    "/api/facts/add",
+    1
+   ],
+   [
+    2,
+    1767225600.0,
+    "/api/facts/add",
+    0
+   ],
+   [
+    3,
+    1767225600.0,
+    "/api/facts/add",
+    0
+   ]
+  ]
+ },
+ "scenario": "dashboard",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "headers": {},
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/api/memory",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "unauthorized"
+    },
+    "status": 401
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/api/nope",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "text/plain; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "status": 404,
+    "text": "404: Not Found"
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/api/session",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "Set-Cookie": "cinder_csrf=p_-ZT6StJr4MmUkm853cQJhq.b51bfad0c77443dfb8d9979b7d48ebfd; HttpOnly; Path=/cinder/; SameSite=Strict",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "csrf": "p_-ZT6StJr4MmUkm853cQJhq.b51bfad0c77443dfb8d9979b7d48ebfd"
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "about": "mia",
+     "kind": "preference",
+     "text": "likes cats",
+     "weight": 4
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/facts/add",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "id": 1,
+     "ok": true
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "about": "mia",
+     "text": "likes dogs"
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/facts/add",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "csrf token missing or wrong, reload the page"
+    },
+    "status": 403
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "text": "my password is hunter2"
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/facts/add",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "not saved: private info like a password, token, address, phone number or email"
+    },
+    "status": 400
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/api/memory?about=mia",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "consent": {
+      "names": [],
+      "opted_in": 1,
+      "opted_out": 0
+     },
+     "facts": [
+      {
+       "about": "mia",
+       "created": 1767225600.0,
+       "id": 1,
+       "kind": "preference",
+       "last_used": null,
+       "text": "likes cats",
+       "ts": 1767225600.0,
+       "weight": 4
+      }
+     ],
+     "kinds": [
+      "preference",
+      "fact",
+      "event",
+      "relationship",
+      "joke",
+      "rule"
+     ],
+     "log": [
+      {
+       "op": "drop",
+       "source": "dashboard",
+       "text": "dashboard note refused: private info like a password, token, address, phone number or email",
+       "ts": 1767225600.0
+      },
+      {
+       "op": "add",
+       "source": "dashboard",
+       "text": "likes cats",
+       "ts": 1767225600.0
+      }
+     ],
+     "people": [
+      {
+       "count": 1,
+       "name": "mia"
+      }
+     ],
+     "reflect": null,
+     "stats": {
+      "chars": 10,
+      "db_bytes": 0,
+      "facts": 1,
+      "messages": 1
+     },
+     "summaries": [],
+     "training": {
+      "active_model": "qwen3:8b",
+      "last_run": null,
+      "new_messages": 1,
+      "threshold": 300,
+      "trained_models": 0
+     }
+    },
+    "status": 200
+   },
+   "stdout": []
+  }
+ ]
+}

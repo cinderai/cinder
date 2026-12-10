@@ -1,0 +1,237 @@
+{
+ "db": {
+  "consent": [],
+  "facts": [],
+  "gate_changes": [],
+  "gate_state": [],
+  "initiative_log": [],
+  "memory_log": [],
+  "messages": [],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": []
+ },
+ "scenario": "voice_nothing_speakable",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "kind": "event",
+    "text": "hello",
+    "type": "voice_speak",
+    "wait": true
+   },
+   "log": [
+    {
+     "error": "VoiceUnavailable('not in a voice channel')",
+     "voice": "speak_failed"
+    }
+   ],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "channel": 55,
+    "kind": "event",
+    "type": "voice_join"
+   },
+   "log": [
+    {
+     "channel": 55,
+     "link": "connect"
+    }
+   ],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "text": "https://example.com :) <@123>",
+    "type": "voice_speak",
+    "wait": true
+   },
+   "log": [
+    {
+     "text": "link:)",
+     "tts": "speak"
+    },
+    {
+     "link": "play",
+     "wav": {
+      "bytes": 10,
+      "sha256": "1fc5803fee9a62b121c0e0f11221f24d847ef74cf4319860faabbeac242e4ab0"
+     }
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: tts start, 6 chars in 1 parts",
+    "voice: tts done, 10 bytes",
+    "voice: playing",
+    "voice: done playing"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "text": "first one here.",
+    "type": "voice_speak",
+    "wait": false
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "text": "second one wins.",
+    "type": "voice_speak",
+    "wait": false
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 8,
+    "type": "tick"
+   },
+   "log": [
+    {
+     "text": "first one here.",
+     "tts": "speak"
+    },
+    {
+     "link": "play",
+     "wav": {
+      "bytes": 19,
+      "sha256": "a9ac50570ebb5d9e290efb5a2871ac17cd3c98a8f1e92919978a840fb9ecc310"
+     }
+    },
+    {
+     "text": "second one wins.",
+     "tts": "speak"
+    },
+    {
+     "link": "play",
+     "wav": {
+      "bytes": 20,
+      "sha256": "44f96aa3a220c15d7e3d4dc6e792d1c6a797bbf7472be61909178f0fa4b81cf9"
+     }
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: tts start, 15 chars in 1 parts",
+    "voice: tts done, 19 bytes",
+    "voice: playing",
+    "voice: done playing",
+    "voice: tts start, 16 chars in 1 parts",
+    "voice: tts done, 20 bytes",
+    "voice: playing",
+    "voice: done playing"
+   ]
+  },
+  {
+   "event": {
+    "frames": 3,
+    "kind": "event",
+    "level": 200,
+    "name": "mia",
+    "pattern": "square",
+    "type": "voice_pcm",
+    "user_id": 7
+   },
+   "log": [
+    {
+     "info": {
+      "counts": {
+       "mia": 1
+      }
+     },
+     "record": "packets",
+     "text": ""
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: packets mia=1"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 6,
+    "type": "tick"
+   },
+   "log": [
+    {
+     "info": {
+      "counts": {
+       "mia": 2
+      }
+     },
+     "record": "packets",
+     "text": ""
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: packets mia=2"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "voice_state"
+   },
+   "log": [],
+   "result": {
+    "connected": true,
+    "counts": {},
+    "latest": 0,
+    "latest_by": {},
+    "replies": 3,
+    "seq": 0,
+    "stubborn_now": false,
+    "talking": false
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "voice_leave"
+   },
+   "log": [
+    {
+     "link": "stop",
+     "playing": false
+    },
+    {
+     "link": "disconnect"
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: leaving 55 (asked)"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "voice_leave"
+   },
+   "log": [],
+   "result": {
+    "raised": "VoiceUnavailable('not in a voice channel')"
+   },
+   "stdout": []
+  }
+ ]
+}

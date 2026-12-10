@@ -1,0 +1,126 @@
+{
+ "db": {
+  "consent": [
+   [
+    21,
+    1,
+    1767225600.0
+   ]
+  ],
+  "facts": [],
+  "gate_changes": [],
+  "gate_state": [],
+  "initiative_log": [],
+  "memory_log": [],
+  "messages": [],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": []
+ },
+ "scenario": "dm_error_then_answered",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "dm": "error",
+    "kind": "event",
+    "name": "kai",
+    "type": "verify",
+    "user_id": 21
+   },
+   "log": [
+    {
+     "dm": 21,
+     "ok": false,
+     "text": "hey its Cinder. before you start chatting in the server, one quick thing.\n\nI learn from how the server talks so i get funnier over time. it all lives on ned's own server at home, nothing gets sold or shared with anyone, and its only for dumb funny stuff.\n\nto learn i keep the messages I learn from, stored there until you tell me to stop. so yeah, if you say yes your messages are saved. either way they're kept for search context until you use /cinder forget.\n\nsaying yes would be real fun and helps me a ton. saying no is totally fine too, you still get full access to chat, I just won't learn from you. switch any time with /cinder optin or /cinder optout.",
+     "view": "ConsentView"
+    }
+   ],
+   "result": [
+    false,
+    "couldn't DM you right now, try again in a bit"
+   ],
+   "stdout": []
+  },
+  {
+   "event": {
+    "dm": "closed",
+    "kind": "event",
+    "name": "kai",
+    "type": "verify",
+    "user_id": 21
+   },
+   "log": [
+    {
+     "dm": 21,
+     "ok": false,
+     "text": "hey its Cinder. before you start chatting in the server, one quick thing.\n\nI learn from how the server talks so i get funnier over time. it all lives on ned's own server at home, nothing gets sold or shared with anyone, and its only for dumb funny stuff.\n\nto learn i keep the messages I learn from, stored there until you tell me to stop. so yeah, if you say yes your messages are saved. either way they're kept for search context until you use /cinder forget.\n\nsaying yes would be real fun and helps me a ton. saying no is totally fine too, you still get full access to chat, I just won't learn from you. switch any time with /cinder optin or /cinder optout.",
+     "view": "ConsentView"
+    }
+   ],
+   "result": [
+    false,
+    "couldn't DM you. turn on direct messages from server members (Server settings > Privacy) and hit Verify again."
+   ],
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "consent",
+    "user_id": 21,
+    "yes": true
+   },
+   "log": [],
+   "result": "nice, thanks. I'll learn from you. change your mind any time with /cinder optout.",
+   "stdout": []
+  },
+  {
+   "event": {
+    "dm": "error",
+    "kind": "event",
+    "name": "kai",
+    "type": "verify",
+    "user_id": 21
+   },
+   "log": [
+    {
+     "add_role": 21,
+     "reason": "Cinder verify",
+     "role": "Cinder crew"
+    }
+   ],
+   "result": [
+    true,
+    "you're all set, your choice is saved. change it with /cinder optin or /cinder optout."
+   ],
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 30,
+    "type": "tick"
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "dm": "open",
+    "has_role": true,
+    "kind": "event",
+    "name": "kai",
+    "type": "verify",
+    "user_id": 21
+   },
+   "log": [],
+   "result": [
+    true,
+    "you're all set, your choice is saved. change it with /cinder optin or /cinder optout."
+   ],
+   "stdout": []
+  }
+ ]
+}

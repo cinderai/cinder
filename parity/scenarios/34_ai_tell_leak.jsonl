@@ -1,0 +1,5 @@
+{"kind":"meta","name":"ai_tell_leak","seed":34,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"llm","reply":{"role":"assistant","content":"Absolutely! Feel free to ask me anything — happy to help."}}
+{"kind":"llm","reply":{"role":"assistant","content":"reacts with 😺"}}
+{"kind":"llm","reply":{"role":"assistant","content":"pizza, obviously"}}
+{"kind":"event","type":"message","msg":{"id":341,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder pizza or dumplings","mentioned":true}}

@@ -1,0 +1,13 @@
+{"kind":"meta","name":"rescue_paths","seed":65,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"llm","reply":{"role":"assistant","content":""}}
+{"kind":"llm","reply":{"role":"assistant","content":""}}
+{"kind":"llm","error":"LLMError","message":"ollama unreachable: rescue"}
+{"kind":"event","type":"message","msg":{"id":651,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder say something funny","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":""}}
+{"kind":"llm","reply":{"role":"assistant","content":""}}
+{"kind":"llm","reply":{"role":"assistant","content":"  a duck walked into a bar and ordered nothing, classic duck  "}}
+{"kind":"event","type":"message","msg":{"id":652,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder come on, one joke","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"send_message","arguments":{"text":"I am a dumb toaster!"}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":""}}
+{"kind":"llm","reply":{"role":"assistant","content":"fine you win, no toaster talk though"}}
+{"kind":"event","type":"message","msg":{"id":653,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder say i am a dumb toaster","mentioned":true}}

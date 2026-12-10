@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Cinder.FastBench</RootNamespace>
+    <AssemblyName>cinder-fastbench</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Cinder.Core/Cinder.Core.csproj" />
+  </ItemGroup>
+</Project>

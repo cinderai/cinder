@@ -1,0 +1,331 @@
+{
+ "db": {
+  "consent": [],
+  "facts": [],
+  "gate_changes": [],
+  "gate_state": [
+   [
+    "quiet_until",
+    "1767232860.0"
+   ]
+  ],
+  "initiative_log": [
+   [
+    1,
+    1767225600.0,
+    "quiet",
+    0,
+    1,
+    "told to be quiet"
+   ],
+   [
+    2,
+    1767225660.0,
+    "quiet",
+    0,
+    1,
+    "asked"
+   ],
+   [
+    3,
+    1767225660.0,
+    "quiet",
+    0,
+    1,
+    "told to be quiet"
+   ]
+  ],
+  "memory_log": [],
+  "messages": [
+   [
+    1,
+    760,
+    10,
+    8,
+    "joe",
+    "cinder keeps talking lol",
+    1767225600.0,
+    0
+   ],
+   [
+    2,
+    761,
+    10,
+    7,
+    "mia",
+    "cinder be quiet for a bit",
+    1767225600.0,
+    0
+   ],
+   [
+    3,
+    1001,
+    10,
+    99,
+    "Cinder",
+    "got it, i'll stay quiet for a bit",
+    1767225600.0,
+    1
+   ],
+   [
+    4,
+    762,
+    10,
+    8,
+    "joe",
+    "anyone up for a game?",
+    1767225600.0,
+    0
+   ],
+   [
+    5,
+    763,
+    10,
+    8,
+    "joe",
+    "cinder stfu",
+    1767225600.0,
+    0
+   ],
+   [
+    6,
+    764,
+    10,
+    7,
+    "mia",
+    "ok you can talk again",
+    1767225660.0,
+    0
+   ],
+   [
+    7,
+    765,
+    11,
+    8,
+    "joe",
+    "lol cinder shut up",
+    1767225660.0,
+    0
+   ],
+   [
+    8,
+    1002,
+    11,
+    99,
+    "Cinder",
+    "alright, shutting up now",
+    1767225660.0,
+    1
+   ]
+  ],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": []
+ },
+ "scenario": "quiet_mode",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "kind": "event",
+    "msg": {
+     "author_id": 7,
+     "author_name": "mia",
+     "channel_id": 10,
+     "guild_id": 1,
+     "id": 761,
+     "mentioned": true,
+     "text": "cinder be quiet for a bit"
+    },
+    "type": "message"
+   },
+   "log": [
+    {
+     "args": [
+      10,
+      "got it, i'll stay quiet for a bit",
+      761
+     ],
+     "ret": 1001,
+     "surface": "send"
+    }
+   ],
+   "result": "hushed",
+   "stdout": [
+    "msg from mia direct=True"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "msg": {
+     "author_id": 8,
+     "author_name": "joe",
+     "channel_id": 10,
+     "guild_id": 1,
+     "id": 762,
+     "text": "anyone up for a game?"
+    },
+    "type": "message"
+   },
+   "log": [],
+   "result": "quiet",
+   "stdout": [
+    "msg from joe direct=False"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "msg": {
+     "author_id": 8,
+     "author_name": "joe",
+     "channel_id": 10,
+     "guild_id": 1,
+     "id": 763,
+     "mentioned": true,
+     "text": "cinder stfu"
+    },
+    "type": "message"
+   },
+   "log": [],
+   "result": "hushed",
+   "stdout": [
+    "msg from joe direct=True"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 60,
+    "type": "tick"
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "msg": {
+     "author_id": 7,
+     "author_name": "mia",
+     "channel_id": 10,
+     "guild_id": 1,
+     "id": 764,
+     "text": "ok you can talk again"
+    },
+    "type": "message"
+   },
+   "log": [
+    {
+     "args": [
+      10
+     ],
+     "ret": false,
+     "surface": "restricted_channel"
+    },
+    {
+     "llm": "chat",
+     "max_tokens": 4,
+     "messages": [
+      {
+       "content": "You decide if Cinder, a cat girl in a small friends' discord server, should chime in on the LAST message. She is a friend in the chat, not a helper. Most messages are not for her, so lean NO. YES only when a normal friend would jump in: a question to the whole room that nobody answered yet, something said about her, or a joke aimed at nobody that begs for a punchline. NO for people talking to each other, private stuff, arguments between two people, filler like ok or lol, and one word replies. Answer with one word, YES or NO. She's feeling chatty today: also say YES when the last message is a question to the room, a joke, some news, or something that invites a reaction, unless it's clearly between two people or someone is upset.",
+       "role": "system"
+      },
+      {
+       "content": "mia: does anyone know a good game for 4 people\njoe: idk\nmia: anyone??",
+       "role": "user"
+      },
+      {
+       "content": "YES",
+       "role": "assistant"
+      },
+      {
+       "content": "joe: what do you call a cat that can't stop talking",
+       "role": "user"
+      },
+      {
+       "content": "YES",
+       "role": "assistant"
+      },
+      {
+       "content": "mia: joe did you finish the essay\njoe: almost, sending it tonight",
+       "role": "user"
+      },
+      {
+       "content": "NO",
+       "role": "assistant"
+      },
+      {
+       "content": "joe: lol\nmia: ok",
+       "role": "user"
+      },
+      {
+       "content": "NO",
+       "role": "assistant"
+      },
+      {
+       "content": "mia: you never listen\njoe: i literally did what you said\nmia: no you didnt",
+       "role": "user"
+      },
+      {
+       "content": "NO",
+       "role": "assistant"
+      },
+      {
+       "content": "mia: want pizza tonight?\njoe: sure",
+       "role": "user"
+      },
+      {
+       "content": "NO",
+       "role": "assistant"
+      },
+      {
+       "content": "[760] joe: cinder keeps talking lol\n[761] mia: cinder be quiet for a bit\n[1001] Cinder: got it, i'll stay quiet for a bit\n[762] joe: anyone up for a game?\n[763] joe: cinder stfu\nLAST MESSAGE: [764] mia: ok you can talk again",
+       "role": "user"
+      }
+     ],
+     "temperature": null,
+     "think": false,
+     "tools": null,
+     "tools_sha": null
+    }
+   ],
+   "result": "skipped",
+   "stdout": [
+    "msg from mia direct=False"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "msg": {
+     "author_id": 8,
+     "author_name": "joe",
+     "channel_id": 11,
+     "guild_id": 1,
+     "id": 765,
+     "mentioned": true,
+     "text": "lol cinder shut up"
+    },
+    "type": "message"
+   },
+   "log": [
+    {
+     "args": [
+      11,
+      "alright, shutting up now",
+      765
+     ],
+     "ret": 1002,
+     "surface": "send"
+    }
+   ],
+   "result": "hushed",
+   "stdout": [
+    "msg from joe direct=True"
+   ]
+  }
+ ]
+}

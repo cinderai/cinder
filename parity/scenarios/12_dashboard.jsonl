@@ -1,0 +1,10 @@
+{"kind":"meta","name":"dashboard","seed":12,"self_id":99,"persona":"You are Cinder.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"web_key":"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk","base_path":"/cinder"}}
+{"kind":"memory","call":"log_message","args":[10,7,"mia","hi all"],"kwargs":{"message_id":140}}
+{"kind":"memory","call":"set_optin","args":[7,true]}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/memory","headers":{}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/nope","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/session","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/add","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"text":"likes cats","about":"mia","kind":"preference","weight":4}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/add","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1"},"json":{"text":"likes dogs","about":"mia"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/facts/add","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"text":"my password is hunter2"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/memory?about=mia","headers":{"X-Cinder-Key":"$key"}}

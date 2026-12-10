@@ -1,0 +1,12 @@
+{"kind":"meta","name":"draw_gap_selfie","seed":14,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"generate_image","arguments":{"prompt":"a selfie at the beach, sunset"}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":"beach day"}}
+{"kind":"event","type":"message","msg":{"id":141,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder draw yourself at the beach","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"generate_image","arguments":{"prompt":"a dog in a raincoat"}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":"give me a sec, my hand is tired"}}
+{"kind":"event","type":"tick","seconds":10}
+{"kind":"event","type":"message","msg":{"id":142,"channel_id":10,"guild_id":1,"author_id":8,"author_name":"joe","text":"cinder draw a dog in a raincoat","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"generate_image","arguments":{"prompt":"sexy pose, swimsuit"}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":"nope"}}
+{"kind":"event","type":"tick","seconds":200}
+{"kind":"event","type":"message","msg":{"id":143,"channel_id":10,"guild_id":1,"author_id":8,"author_name":"joe","text":"cinder draw something horny lol","mentioned":true}}

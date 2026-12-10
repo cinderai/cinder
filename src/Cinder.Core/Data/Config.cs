@@ -1,0 +1,171 @@
+namespace Cinder.Core;
+
+public sealed record Config
+{
+    static string? root;
+
+    public static string Root
+    {
+        get => root ??= Path.TrimEndingDirectorySeparator(System.Environment.GetEnvironmentVariable("CINDER_ROOT") is { Length: > 0 } r ? Path.GetFullPath(r) : AppContext.BaseDirectory);
+        set => root = value;
+    }
+
+    public string DiscordToken { get; init; } = "";
+    public string DeepseekApiKey { get; init; } = "";
+    public string OllamaUrl { get; init; } = "http://127.0.0.1:11434";
+    public string LocalModel { get; init; } = "qwen3:8b";
+    public long AllowedGuildId { get; init; }
+    public long OwnerId { get; init; }
+    public string ImageUrl { get; init; } = "http://127.0.0.1:7870";
+    public string WhisperUrl { get; init; } = "http://127.0.0.1:7871";
+    public string TtsUrl { get; init; } = "http://127.0.0.1:7872";
+    public string DbPath { get; init; } = Path.Join(Root, "data", "cinder.db");
+    public string PersonaPath { get; init; } = Path.Join(Root, "persona.md");
+    public double CooldownSeconds { get; init; } = 45.0;
+    public int MaxRounds { get; init; } = 6;
+    public int ContextMessages { get; init; } = 100;
+    public int ContextTokens { get; init; } = 8192;
+    public int VramBudgetMb { get; init; } = 16000;
+    public double PingHours { get; init; } = 2.0;
+    public string ScreenDisplay { get; init; } = ":2";
+    public string DesktopDisplay { get; init; } = ":2";
+    public string RpcFile { get; init; } = RpcState.DefaultPath;
+    public string DesktopXauth { get; init; } = "";
+    public string DesktopApps { get; init; } = Path.Join(Root, "desktop_apps.json");
+    public string ScreenXauth { get; init; } = "";
+    public int BargeMs { get; init; } = 900;
+    public string WebKey { get; init; } = "";
+    public int WebPort { get; init; } = 8088;
+    public string WebBind { get; init; } = "127.0.0.1";
+    public string BasePath { get; init; } = "/cinder";
+    public string VisionModel { get; init; } = "qwen2.5vl:3b";
+    public string FilterModel { get; init; } = "";
+    public string DiscordClientId { get; init; } = "";
+    public Hidden DiscordClientSecret { get; init; } = new("");
+    public LlmSettings Llm { get; init; } = new("ollama", "ollama", "http://127.0.0.1:11434", new(""), "qwen3:8b");
+    public LlmSettings VisionLlm { get; init; } = new("ollama", "ollama", "http://127.0.0.1:11434", new(""), "qwen2.5vl:3b");
+    public LlmSettings FilterLlm { get; init; } = new("ollama", "ollama", "http://127.0.0.1:11434", new(""), "");
+    public LlmSettings Helper { get; init; } = new("deepseek", "openai", "https://api.deepseek.com", new(""), "deepseek-chat");
+    public bool HelperSet { get; init; }
+    public bool VisionUnnamed { get; init; }
+
+    public string ChatModel => Llm.Remote ? Llm.Label : LocalModel;
+
+    public IEnumerable<string> Keys() => new[] { Llm.ApiKey.Value, VisionLlm.ApiKey.Value, FilterLlm.ApiKey.Value, Helper.ApiKey.Value }.Where(k => k.Length > 0).Distinct();
+
+    public string? Problem() =>
+        Providers.Problem(Llm, "LLM", "LLM_MODEL")
+        ?? (VisionModel.Length > 0 || VisionUnnamed ? Providers.Problem(VisionLlm, "VISION", "VISION_MODEL") : null)
+        ?? (FilterModel.Length > 0 ? Providers.Problem(FilterLlm, "FILTER", "FILTER_MODEL") : null)
+        ?? (HelperSet ? Providers.Problem(Helper, "HELPER", "HELPER_MODEL") : null);
+
+    public static Dictionary<string, string> ReadEnvFile(string path)
+    {
+        var values = new Dictionary<string, string>();
+        if (!File.Exists(path)) return values;
+        foreach (var raw in Py.SplitLines(File.ReadAllText(path)))
+        {
+            var line = Py.Strip(raw);
+            if (line.Length == 0 || line.StartsWith('#') || !line.Contains('=')) continue;
+            var (key, _, val) = Py.Partition(line, "=");
+            values[Py.Strip(key)] = Py.Strip(Py.Strip(Py.Strip(val), "\""), "'");
+        }
+        return values;
+    }
+
+    public static long ToInt(string? val, long fallback = 0)
+    {
+        if (val == null) return fallback;
+        try
+        {
+            return Py.ParseInt(val);
+        }
+        catch (ValueError)
+        {
+            return fallback;
+        }
+    }
+
+    public static double ToHours(string? val, double fallback = 2.0)
+    {
+        if (val == null) return fallback;
+        double hours;
+        try
+        {
+            hours = Py.ParseFloat(val);
+        }
+        catch (ValueError)
+        {
+            return fallback;
+        }
+        return hours > 0 ? hours : fallback;
+    }
+
+    public static Config Load(string? envPath = null, IReadOnlyDictionary<string, string>? environ = null)
+    {
+        var merged = ReadEnvFile(envPath ?? Path.Join(Root, "cinder.env"));
+        foreach (var kv in environ ?? Env.Process().Values) merged[kv.Key] = kv.Value;
+        string Get(string key, string fallback) => merged.TryGetValue(key, out var v) ? v : fallback;
+        string? Maybe(string key) => merged.TryGetValue(key, out var v) ? v : null;
+        string Or(params string[] keys)
+        {
+            foreach (var k in keys)
+                if (merged.TryGetValue(k, out var v) && v.Length > 0) return v;
+            return "";
+        }
+        var ollama = Get("OLLAMA_URL", "http://127.0.0.1:11434").TrimEnd('/');
+        var llm = Providers.Read(merged, "LLM", "ollama", ollama, "");
+        llm = llm with { Model = llm.Remote ? Or("LLM_MODEL") : Or("LLM_MODEL") is { Length: > 0 } lm ? lm : Get("LOCAL_MODEL", "qwen3:8b") };
+        var visionLlm = Providers.Read(merged, "VISION", "ollama", ollama, "", llm);
+        var visionModel = Py.Strip(Get("VISION_MODEL", visionLlm.Remote ? visionLlm.Name == llm.Name ? llm.Model : "" : "qwen2.5vl:3b"));
+        var filterModel = Py.Strip(Get("FILTER_MODEL", ""));
+        var helperSet = new[] { "HELPER_PROVIDER", "HELPER_BASE_URL", "HELPER_API_KEY", "HELPER_MODEL" }.Any(k => Or(k).Length > 0);
+        var helper = helperSet
+            ? Providers.Read(merged, "HELPER", "deepseek", ollama, Or("HELPER_MODEL"), llm)
+            : new LlmSettings("deepseek", "openai", (Or("DEEPSEEK_BASE_URL") is { Length: > 0 } db ? db : "https://api.deepseek.com").TrimEnd('/'), new(Get("DEEPSEEK_API_KEY", "")), Or("DEEPSEEK_MODEL") is { Length: > 0 } dm ? dm : "deepseek-chat");
+        if (helperSet && helper.Model.Length == 0 && helper.Name == "deepseek") helper = helper with { Model = "deepseek-chat" };
+        if (helperSet && helper.Remote && helper.ApiKey.Value.Length == 0 && helper.Name == "deepseek") helper = helper with { ApiKey = new(Get("DEEPSEEK_API_KEY", "")) };
+        return new Config
+        {
+            Llm = llm,
+            VisionLlm = visionLlm with { Model = visionModel },
+            FilterLlm = Providers.Read(merged, "FILTER", "ollama", ollama, filterModel, llm),
+            Helper = helper,
+            HelperSet = helperSet,
+            VisionUnnamed = visionLlm.Remote && visionModel.Length == 0 && !merged.ContainsKey("VISION_MODEL"),
+            DiscordToken = Get("DISCORD_TOKEN", ""),
+            DeepseekApiKey = Get("DEEPSEEK_API_KEY", ""),
+            OllamaUrl = ollama,
+            LocalModel = llm.Remote ? Get("LOCAL_MODEL", "qwen3:8b") : llm.Model,
+            AllowedGuildId = ToInt(Maybe("ALLOWED_GUILD_ID")),
+            OwnerId = ToInt(Maybe("OWNER_ID")),
+            ImageUrl = Get("IMAGE_URL", "http://127.0.0.1:7870").TrimEnd('/'),
+            WhisperUrl = Get("WHISPER_URL", "http://127.0.0.1:7871").TrimEnd('/'),
+            TtsUrl = Get("TTS_URL", "http://127.0.0.1:7872").TrimEnd('/'),
+            PingHours = ToHours(Maybe("PING_HOURS")),
+            ScreenDisplay = Or("SCREEN_DISPLAY", "DESKTOP_DISPLAY") is { Length: > 0 } sd ? sd : ":2",
+            ScreenXauth = Or("SCREEN_XAUTH") is { Length: > 0 } sx ? sx : Get("DESKTOP_XAUTH", ""),
+            DesktopDisplay = Or("DESKTOP_DISPLAY") is { Length: > 0 } dd ? dd : ":2",
+            RpcFile = Or("RPC_STATE") is { Length: > 0 } rs ? rs : RpcState.DefaultPath,
+            DesktopXauth = Get("DESKTOP_XAUTH", ""),
+            DesktopApps = Or("DESKTOP_APPS") is { Length: > 0 } da ? da : Path.Join(Root, "desktop_apps.json"),
+            ContextTokens = (int)ToInt(Maybe("CONTEXT_TOKENS"), 8192) is var ct && ct >= 512 ? ct : 8192,
+            BargeMs = (int)ToInt(Maybe("BARGE_MS"), 900),
+            WebKey = Get("WEB_KEY", ""),
+            WebPort = (int)ToInt(Maybe("WEB_PORT"), 8088),
+            WebBind = Get("WEB_BIND", "127.0.0.1") is { Length: > 0 } wb ? wb : "127.0.0.1",
+            BasePath = Get("BASE_PATH", "/cinder"),
+            VisionModel = visionModel,
+            FilterModel = filterModel,
+            DiscordClientId = Py.Strip(Get("DISCORD_CLIENT_ID", "")),
+            DiscordClientSecret = new(Py.Strip(Get("DISCORD_CLIENT_SECRET", ""))),
+        };
+    }
+}
+
+public sealed class Hidden(string value)
+{
+    public string Value { get; } = value;
+
+    public override string ToString() => Value.Length > 0 ? "[hidden]" : "";
+}

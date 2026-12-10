@@ -1,0 +1,12 @@
+{"kind":"meta","name":"voice_nothing_speakable","seed":94,"self_id":99,"voice":{"play_s":0.3}}
+{"kind":"event","type":"voice_speak","text":"hello","wait":true}
+{"kind":"event","type":"voice_join","channel":55}
+{"kind":"event","type":"voice_speak","text":"https://example.com :) <@123>","wait":true}
+{"kind":"event","type":"voice_speak","text":"first one here.","wait":false}
+{"kind":"event","type":"voice_speak","text":"second one wins.","wait":false}
+{"kind":"event","type":"tick","seconds":8}
+{"kind":"event","type":"voice_pcm","user_id":7,"name":"mia","frames":3,"pattern":"square","level":200}
+{"kind":"event","type":"tick","seconds":6}
+{"kind":"event","type":"voice_state"}
+{"kind":"event","type":"voice_leave"}
+{"kind":"event","type":"voice_leave"}

@@ -1,0 +1,10 @@
+{"kind":"meta","name":"plain_chat","seed":1,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"memory","call":"log_message","args":[10,8,"joe","anyone know a good coop game"],"kwargs":{"message_id":40}}
+{"kind":"llm","reply":{"role":"assistant","content":"YES"}}
+{"kind":"llm","reply":{"role":"assistant","content":"deep rock galactic, rock and stone"}}
+{"kind":"event","type":"message","msg":{"id":41,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"for 4 people? anyone??"}}
+{"kind":"event","type":"message","msg":{"id":42,"channel_id":10,"guild_id":1,"author_id":8,"author_name":"joe","text":"ok that sounds fun"}}
+{"kind":"event","type":"tick","seconds":130}
+{"kind":"llm","reply":{"role":"assistant","content":"NO"}}
+{"kind":"event","type":"message","msg":{"id":43,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"lol"}}
+{"kind":"event","type":"message","msg":{"id":44,"channel_id":10,"guild_id":2,"author_id":8,"author_name":"joe","text":"wrong server"}}

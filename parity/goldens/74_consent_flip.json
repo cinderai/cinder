@@ -1,0 +1,125 @@
+{
+ "db": {
+  "consent": [
+   [
+    70,
+    1,
+    1767225610.0
+   ],
+   [
+    71,
+    0,
+    1767225610.0
+   ]
+  ],
+  "facts": [],
+  "gate_changes": [],
+  "gate_state": [],
+  "initiative_log": [],
+  "memory_log": [],
+  "messages": [
+   [
+    1,
+    700,
+    10,
+    70,
+    "flip",
+    "i like trains",
+    1767225600.0,
+    0
+   ]
+  ],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": []
+ },
+ "scenario": "consent_flip",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "kind": "event",
+    "type": "consent",
+    "user_id": 70,
+    "yes": true
+   },
+   "log": [],
+   "result": "nice, thanks. I'll learn from you. change your mind any time with /cinder optout.",
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 5,
+    "type": "tick"
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "consent",
+    "user_id": 70,
+    "yes": false
+   },
+   "log": [],
+   "result": "no prob, you're all set and i won't learn from you. change it any time with /cinder optin.",
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 5,
+    "type": "tick"
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "consent",
+    "user_id": 70,
+    "yes": true
+   },
+   "log": [],
+   "result": "nice, thanks. I'll learn from you. change your mind any time with /cinder optout.",
+   "stdout": []
+  },
+  {
+   "event": {
+    "dm": "closed",
+    "kind": "event",
+    "name": "flip",
+    "type": "verify",
+    "user_id": 70
+   },
+   "log": [
+    {
+     "add_role": 70,
+     "reason": "Cinder verify",
+     "role": "Cinder crew"
+    }
+   ],
+   "result": [
+    true,
+    "you're all set, your choice is saved. change it with /cinder optin or /cinder optout."
+   ],
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "consent",
+    "user_id": 71,
+    "yes": false
+   },
+   "log": [],
+   "result": "no prob, you're all set and i won't learn from you. change it any time with /cinder optin.",
+   "stdout": []
+  }
+ ]
+}

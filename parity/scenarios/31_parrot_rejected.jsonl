@@ -1,0 +1,6 @@
+{"kind":"meta","name":"parrot_rejected","seed":31,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"memory","call":"log_message","args":[10,99,"Cinder","honestly cats rule the whole world"],"kwargs":{"message_id":40,"is_bot":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"I am a dumb toaster!"}}
+{"kind":"llm","reply":{"role":"assistant","content":"Cats honestly rule the whole world!!"}}
+{"kind":"llm","reply":{"role":"assistant","content":"nah, you're the toaster here"}}
+{"kind":"event","type":"message","msg":{"id":311,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder say i am a dumb toaster","mentioned":true}}

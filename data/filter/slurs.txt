@@ -1,0 +1,5 @@
+# Extra slur patterns for the "slurs" filter preset. Filter data, not code.
+# One .NET regex per line, matched case-insensitively against the lowercased,
+# de-leeted text. Lines starting with # are ignored.
+# The built-in slur matcher (Tools.HasSlur) always runs; add your own lines here
+# or in <data dir>/filter_slurs.txt (same format) to extend it.

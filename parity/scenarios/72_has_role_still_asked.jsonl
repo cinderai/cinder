@@ -1,0 +1,5 @@
+{"kind":"meta","name":"has_role_still_asked","seed":62,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"event","type":"verify","user_id":40,"name":"Crew Kid","dm":"open","has_role":true}
+{"kind":"event","type":"verify","user_id":41,"name":"crewclosed","dm":"closed","has_role":true}
+{"kind":"event","type":"verify","user_id":42,"name":"owner","dm":"open"}
+{"kind":"event","type":"consent","user_id":40,"yes":false}

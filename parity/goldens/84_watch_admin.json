@@ -1,0 +1,693 @@
+{
+ "db": {
+  "consent": [],
+  "facts": [],
+  "gate_changes": [],
+  "gate_state": [
+   [
+    "watch_allow",
+    "[\"mia\"]"
+   ],
+   [
+    "watch_on",
+    "1"
+   ]
+  ],
+  "initiative_log": [],
+  "memory_log": [],
+  "messages": [],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": [
+   [
+    1,
+    1767225600.0,
+    "/api/watch/allow",
+    1
+   ],
+   [
+    2,
+    1767225600.0,
+    "/api/watch/allow",
+    0
+   ],
+   [
+    3,
+    1767225600.0,
+    "/api/watch/allow",
+    0
+   ],
+   [
+    4,
+    1767225600.0,
+    "/api/watch/allow",
+    1
+   ],
+   [
+    5,
+    1767225600.0,
+    "/api/watch/allow",
+    1
+   ],
+   [
+    6,
+    1767225600.0,
+    "/api/watch/toggle",
+    0
+   ],
+   [
+    7,
+    1767225600.0,
+    "/api/watch/toggle",
+    1
+   ],
+   [
+    8,
+    1767225600.0,
+    "/api/watch/toggle",
+    1
+   ],
+   [
+    9,
+    1767225600.0,
+    "/api/watch/stop_all",
+    1
+   ]
+  ]
+ },
+ "scenario": "watch_admin",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/api/session",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "Set-Cookie": "cinder_csrf=mn0fUBWDpufQOF5Uefv1UaGb.86f191ae8cb846ba817a9e16313b8055; HttpOnly; Path=/cinder/; SameSite=Strict",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "csrf": "mn0fUBWDpufQOF5Uefv1UaGb.86f191ae8cb846ba817a9e16313b8055"
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/api/watch",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "allow": [],
+     "error": "",
+     "on": true,
+     "sessions": [],
+     "vision": false
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "Remote-User": "mia",
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/api/watch",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "owner only"
+    },
+    "status": 403
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "action": "add",
+     "name": " Mia "
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/watch/allow",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "allow": [
+      "mia"
+     ],
+     "error": "",
+     "on": true,
+     "sessions": [],
+     "vision": false
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "action": "add",
+     "name": "bad name!"
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/watch/allow",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "bad username"
+    },
+    "status": 400
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "action": "zap",
+     "name": "bob"
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/watch/allow",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "action must be add or remove"
+    },
+    "status": 400
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "action": "add",
+     "name": "bob"
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/watch/allow",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "allow": [
+      "bob",
+      "mia"
+     ],
+     "error": "",
+     "on": true,
+     "sessions": [],
+     "vision": false
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "action": "remove",
+     "name": "bob"
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/watch/allow",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "allow": [
+      "mia"
+     ],
+     "error": "",
+     "on": true,
+     "sessions": [],
+     "vision": false
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "on": "yes"
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/watch/toggle",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "on must be true or false"
+    },
+    "status": 400
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "on": false
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/watch/toggle",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "allow": [
+      "mia"
+     ],
+     "error": "",
+     "on": false,
+     "sessions": [],
+     "vision": false
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "Remote-User": "mia",
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/watch/api/me",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "allowed": true,
+     "frame_gap": 1.5,
+     "idle": 120.0,
+     "limit_minutes": 180,
+     "max_bytes": 307200,
+     "max_side": 768,
+     "on": false,
+     "quality": 0.6,
+     "user": "mia",
+     "vision": false
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "Remote-User": "zed",
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/watch/api/me",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "allowed": false,
+     "frame_gap": 1.5,
+     "idle": 120.0,
+     "limit_minutes": 180,
+     "max_bytes": 307200,
+     "max_side": 768,
+     "on": false,
+     "quality": 0.6,
+     "user": "zed",
+     "vision": false
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/watch/api/me",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "log in through the gate first"
+    },
+    "status": 403
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "on": true
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/watch/toggle",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "allow": [
+      "mia"
+     ],
+     "error": "",
+     "on": true,
+     "sessions": [],
+     "vision": false
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {},
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/watch/stop_all",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "ok": true,
+     "stopped": 0
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "Remote-User": "mia",
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {},
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/watch/stop_all",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "owner only"
+    },
+    "status": 403
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/watch",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "text/html; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "status": 403,
+    "text": "<!doctype html><title>Cinder watch</title><p>log in through the gate first</p>"
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "Remote-User": "zed",
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/watch/",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'nonce-axFhnnTQ-BYh8IbuVBDBHTCW'; style-src 'nonce-axFhnnTQ-BYh8IbuVBDBHTCW'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "text/html; charset=utf-8",
+     "Set-Cookie": "cinder_csrf=6KDXs6mDqFbDuZXbP4ub7i_1.26bf1d7938437688b40cd86727bb6667; HttpOnly; Path=/cinder/; SameSite=Strict",
+     "X-Frame-Options": "DENY"
+    },
+    "status": 200,
+    "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"referrer\" content=\"no-referrer\">\n<meta name=\"theme-color\" content=\"#0e1014\">\n<meta name=\"robots\" content=\"noindex\">\n<title>Cinder watch</title>\n<style nonce=\"axFhnnTQ-BYh8IbuVBDBHTCW\">:root{--bg:#0e1014;--card:#161920;--card2:#1c2029;--line:#262b36;--text:#e6e8ee;--dim:#8a91a2;--ok:#3ecf8e;--bad:#ff6b6b;--accent:#ff8a3d}\n[hidden]{display:none!important}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}\nheader{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}\nh1{font-size:18px;margin:0}\nh2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}\nmain{max-width:720px;margin:0 auto;padding:12px;display:grid;gap:12px}\nsection{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}\n.dim{color:var(--dim);font-size:13px}\n.terms{padding-left:18px;color:var(--dim)}\n.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}\n.check{display:flex;gap:10px;align-items:center;min-height:44px}\n.check input{width:22px;height:22px}\nbutton{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;padding:0 16px;cursor:pointer}\nbutton:disabled{opacity:.45;cursor:not-allowed}\nbutton.go{background:var(--accent);color:#1a1008;border-color:var(--accent);font-weight:600}\nbutton.stop{background:#3a1414;border-color:#6a2a2a;color:#ffb3b3;font-weight:600}\n.live{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:#5a1414;color:#fff;padding:8px 14px}\n.live b{flex:1}\n.dot{width:12px;height:12px;border-radius:50%;background:#ff4d4d;animation:pulse 1.2s infinite}\n@keyframes pulse{50%{opacity:.25}}\nvideo{width:100%;max-height:240px;background:#000;border-radius:10px;object-fit:contain}\n.seeing{padding-left:18px;color:var(--text)}\n#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 16px}\n#toast.bad{border-color:var(--bad);color:var(--bad)}\n</style>\n</head>\n<body data-base=\"/cinder/watch\" data-csrf=\"6KDXs6mDqFbDuZXbP4ub7i_1.26bf1d7938437688b40cd86727bb6667\">\n<div id=\"live\" class=\"live\" hidden><span class=\"dot\"></span><b id=\"live-text\">Cinder is watching your screen</b><button id=\"stop-top\" class=\"stop\">Stop</button></div>\n<header><h1>Cinder watch</h1><span id=\"who\" class=\"dim\"></span></header>\n<main>\n<section id=\"blocked\" hidden><h2>Not available</h2><p id=\"blocked-text\"></p></section>\n<section id=\"setup\" hidden>\n<h2>Let Cinder watch</h2>\n<p>You can share your screen or your camera with Cinder. A few seconds apart, your browser sends her one small still picture. She reads it with a vision model on her own computer and keeps a short text note of what she sees, so she can chat about it in voice or text.</p>\n<ul class=\"terms\">\n<li>Pictures are only held in memory for a few seconds. They are never saved to disk, never posted, never sent anywhere else and never used for training.</li>\n<li>Only the short text note of what she sees stays, and only while you share. It goes away when you stop.</li>\n<li>She is told not to read out passwords, keys or private messages, and to never describe sexual content. Still, close anything private before you share, she can make mistakes.</li>\n<li>Sharing stops by itself after a couple of minutes of silence, or when you press Stop, or when the owner switches it off.</li>\n</ul>\n<label class=\"check\"><input type=\"checkbox\" id=\"consent\"> I understand and I agree to share this with Cinder</label>\n<div class=\"row\"><button class=\"go\" id=\"go-screen\" disabled>Share my screen</button><button class=\"go\" id=\"go-camera\" disabled>Share my camera</button></div>\n<p id=\"phone-note\" class=\"dim\" hidden></p>\n<p id=\"vision-warn\" class=\"dim\" hidden>Heads up: she has no vision model set up yet, so she can not see anything for now.</p>\n</section>\n<section id=\"running\" hidden>\n<h2>Sharing</h2>\n<p id=\"status\" class=\"dim\"></p>\n<video id=\"preview\" muted playsinline></video>\n<div class=\"row\"><button class=\"stop\" id=\"stop\">Stop sharing</button></div>\n<h2>What she sees right now</h2>\n<ul id=\"seeing\" class=\"seeing\"></ul>\n</section>\n<p id=\"toast\" hidden></p>\n</main>\n<script nonce=\"axFhnnTQ-BYh8IbuVBDBHTCW\">(function(){\n\"use strict\";\nvar base=document.body.dataset.base||\"\";\nvar csrf=document.body.dataset.csrf||\"\";\nvar me=null,run=null,stream=null,timer=null,poll=null,sending=false;\nfunction $(id){return document.getElementById(id)}\nfunction toast(msg,bad){var t=$(\"toast\");t.textContent=msg;t.className=bad?\"bad\":\"\";t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},4000)}\nfunction parse(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok){var e=new Error(j.error||(\"http \"+r.status));e.status=r.status;throw e}return j})}\nfunction get(path){return fetch(base+path,{credentials:\"same-origin\",cache:\"no-store\"}).then(parse)}\nfunction send(path,body,extra,again){\n  var h={\"Content-Type\":\"application/json\",\"X-Cinder-Ask\":\"1\",\"X-Cinder-Csrf\":csrf};\n  Object.keys(extra||{}).forEach(function(k){h[k]=extra[k]});\n  return fetch(base+path,{method:\"POST\",credentials:\"same-origin\",cache:\"no-store\",headers:h,body:JSON.stringify(body||{})}).then(function(r){\n    if(r.status===403&&!again){return r.clone().json().catch(function(){return {}}).then(function(j){\n      if(/csrf/.test(j.error||\"\"))return fetch(base+\"/api/session\",{credentials:\"same-origin\"}).then(function(s){return s.json()}).then(function(s){csrf=s.csrf;return send(path,body,extra,true)});\n      return parse(r)})}\n    return parse(r)})}\nfunction show(which){[\"blocked\",\"setup\",\"running\"].forEach(function(id){$(id).hidden=id!==which});$(\"live\").hidden=which!==\"running\"}\nfunction block(text){$(\"blocked-text\").textContent=text;show(\"blocked\")}\n\nfunction start(){\n  get(\"/api/me\").then(function(j){\n    me=j;$(\"who\").textContent=j.user;\n    if(!j.on)return block(\"Watching is switched off right now.\");\n    if(!j.allowed)return block(j.open?\"Sharing isn't available for you right now. Ask the owner.\":\"Sharing is closed right now, only people the owner added can share. Ask the owner to add you.\");\n    $(\"vision-warn\").hidden=!!j.vision;\n    var md=navigator.mediaDevices,canScreen=!!(md&&md.getDisplayMedia),canCam=!!(md&&md.getUserMedia);\n    $(\"go-screen\").hidden=!canScreen;$(\"go-camera\").hidden=!canCam;\n    var note=$(\"phone-note\");\n    if(!canCam){note.textContent=\"This browser can't share anything. Open this page over https in Safari, Chrome or Firefox.\";note.hidden=false}\n    else if(!canScreen){note.textContent=\"Your browser (iPhone and iPad Safari, and most phone browsers) doesn't allow screen sharing, so you can only share your camera here. Screen sharing works from a computer.\";note.hidden=false}\n    else note.hidden=true;\n    show(\"setup\");\n  }).catch(function(e){block(e.message)})\n}\n$(\"consent\").addEventListener(\"change\",function(){$(\"go-screen\").disabled=$(\"go-camera\").disabled=!this.checked});\n$(\"go-screen\").addEventListener(\"click\",function(){begin(\"screen\")});\n$(\"go-camera\").addEventListener(\"click\",function(){begin(\"camera\")});\n\nfunction begin(kind){\n  var ask=kind===\"camera\"?navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:false}):navigator.mediaDevices.getDisplayMedia({video:{frameRate:5},audio:false});\n  ask.then(function(s){\n    stream=s;\n    return send(\"/api/start\",{kind:kind,consent:$(\"consent\").checked===true}).then(function(j){\n      run={sid:j.sid,token:j.token,kind:kind,misses:0};\n      var v=$(\"preview\");v.srcObject=s;v.play().catch(function(){});\n      s.getVideoTracks()[0].addEventListener(\"ended\",function(){finish(\"Sharing ended\")});\n      $(\"live-text\").textContent=\"Cinder is watching your \"+(kind===\"camera\"?\"camera\":\"screen\");\n      $(\"status\").textContent=\"Sharing your \"+kind+\". A small picture goes to her every few seconds.\";\n      show(\"running\");schedule(500);poll=setInterval(refresh,5000);refresh();\n    })\n  }).catch(function(e){if(stream){stop_tracks()}toast(e.name===\"NotAllowedError\"?\"You didn't allow sharing\":e.message,true)})\n}\nfunction stop_tracks(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}\nfunction schedule(ms){clearTimeout(timer);timer=setTimeout(tick,ms)}\nfunction tick(){\n  if(!run)return;\n  var v=$(\"preview\");\n  if(!v.videoWidth){return schedule(500)}\n  var scale=Math.min(1,me.max_side/Math.max(v.videoWidth,v.videoHeight));\n  var c=document.createElement(\"canvas\");c.width=Math.max(16,Math.round(v.videoWidth*scale));c.height=Math.max(16,Math.round(v.videoHeight*scale));\n  c.getContext(\"2d\").drawImage(v,0,0,c.width,c.height);\n  var q=me.quality,url=c.toDataURL(\"image/jpeg\",q);\n  while(url.length*0.75>me.max_bytes&&q>0.2){q-=0.1;url=c.toDataURL(\"image/jpeg\",q)}\n  var sid=run.sid;\n  send(\"/api/frame\",{sid:sid,frame:url.slice(url.indexOf(\",\")+1)},{\"X-Watch-Token\":run.token}).then(function(){\n    if(run)run.misses=0;\n  }).catch(function(e){\n    if(!run)return;\n    if(e.status===429)return;\n    if(e.status===403||e.status===404||e.status===413){return finish(e.message)}\n    run.misses++;if(run.misses>5)finish(\"Lost the connection\")\n  }).then(function(){if(run)schedule(Math.max(2000,me.frame_gap*1000+500))})\n}\nfunction refresh(){\n  if(!run)return;\n  get(\"/api/mine?sid=\"+encodeURIComponent(run.sid)).then(function(j){\n    var ul=$(\"seeing\");ul.textContent=\"\";\n    (j.seeing||[]).forEach(function(t){var li=document.createElement(\"li\");li.textContent=t;ul.appendChild(li)});\n    if(!j.seeing||!j.seeing.length){var li=document.createElement(\"li\");li.textContent=j.vision?\"nothing yet, give it a few seconds\":\"no vision model set up\";ul.appendChild(li)}\n    $(\"status\").textContent=\"Sharing your \"+j.kind+\", \"+j.frames+\" pictures sent. Stops by itself in \"+Math.round(j.idle_left/60*10)/10+\" min if the page goes quiet.\";\n  }).catch(function(e){if(e.status===404)finish(\"Sharing stopped\")})\n}\nfunction finish(why){\n  var s=run;run=null;clearTimeout(timer);clearInterval(poll);stop_tracks();\n  $(\"preview\").srcObject=null;\n  if(s)send(\"/api/stop\",{sid:s.sid}).catch(function(){});\n  if(why)toast(why);\n  start();\n}\n$(\"stop\").addEventListener(\"click\",function(){finish(\"Stopped, she can't see anything now\")});\n$(\"stop-top\").addEventListener(\"click\",function(){finish(\"Stopped, she can't see anything now\")});\nwindow.addEventListener(\"pagehide\",function(){if(run){fetch(base+\"/api/stop\",{method:\"POST\",credentials:\"same-origin\",keepalive:true,headers:{\"Content-Type\":\"application/json\",\"X-Cinder-Ask\":\"1\",\"X-Cinder-Csrf\":csrf},body:JSON.stringify({sid:run.sid})})}});\nstart();\n})();\n</script>\n</body>\n</html>\n"
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "Remote-User": "zed",
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/watch/selftest",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "you're not on the watch list, ask the owner to add you"
+    },
+    "status": 403
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "Remote-User": "zed",
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/watch/api/session",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "Set-Cookie": "cinder_csrf=51FzNuC6rk4EszFgYSJrFhf3.f9deac5709026dfb5a6086240307eef2; HttpOnly; Path=/cinder/; SameSite=Strict",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "csrf": "51FzNuC6rk4EszFgYSJrFhf3.f9deac5709026dfb5a6086240307eef2"
+    },
+    "status": 200
+   },
+   "stdout": []
+  }
+ ]
+}

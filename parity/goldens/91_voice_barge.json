@@ -1,0 +1,213 @@
+{
+ "db": {
+  "consent": [],
+  "facts": [],
+  "gate_changes": [],
+  "gate_state": [],
+  "initiative_log": [],
+  "memory_log": [],
+  "messages": [],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": []
+ },
+ "scenario": "voice_barge",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "channel": 55,
+    "kind": "event",
+    "type": "voice_join"
+   },
+   "log": [
+    {
+     "channel": 55,
+     "link": "connect"
+    }
+   ],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "text": "so here is a long story about my day. it started with a nap. then another nap happened.",
+    "type": "voice_speak"
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 0.7,
+    "type": "tick"
+   },
+   "log": [
+    {
+     "text": "so here is a long story about my day.",
+     "tts": "speak"
+    },
+    {
+     "link": "play",
+     "wav": {
+      "bytes": 41,
+      "sha256": "fb87962f99691ff435d47f3d4f99ca11d536420e57ef2c76aeab542427698814"
+     }
+    },
+    {
+     "text": "it started with a nap. then another nap happened.",
+     "tts": "speak"
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: tts start, 86 chars in 2 parts",
+    "voice: tts done, 41 bytes",
+    "voice: playing"
+   ]
+  },
+  {
+   "event": {
+    "frames": 60,
+    "kind": "event",
+    "name": "joe",
+    "type": "voice_pcm",
+    "user_id": 8
+   },
+   "log": [
+    {
+     "info": {
+      "counts": {
+       "joe": 1
+      }
+     },
+     "record": "packets",
+     "text": ""
+    },
+    {
+     "link": "stop",
+     "playing": true
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: packets joe=1",
+    "voice: joe talked over me for 900 ms, shutting up",
+    "voice: done playing"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "voice_state"
+   },
+   "log": [],
+   "result": {
+    "connected": true,
+    "counts": {
+     "joe": 59
+    },
+    "latest": 0,
+    "latest_by": {},
+    "replies": 1,
+    "seq": 0,
+    "stubborn_now": false,
+    "talking": false
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 5,
+    "type": "tick"
+   },
+   "log": [
+    {
+     "wav": {
+      "bytes": 54444,
+      "sha256": "3116863048440354796516315a3088f70a4862e0774c56810e8b24075b512010"
+     },
+     "whisper": "transcribe"
+    },
+    {
+     "info": {
+      "ms": 1200,
+      "name": "joe",
+      "whisper_ms": 0
+     },
+     "record": "heard",
+     "text": "hi cinder"
+    },
+    {
+     "args": [
+      8,
+      "joe",
+      "hi cinder",
+      true,
+      false,
+      false
+     ],
+     "voice": "heard"
+    },
+    {
+     "info": {
+      "counts": {
+       "joe": 59
+      }
+     },
+     "record": "packets",
+     "text": ""
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: utterance from joe, 1200 ms",
+    "voice: whisper heard joe: 'hi cinder' (0.00s)",
+    "voice: packets joe=59"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "voice_state"
+   },
+   "log": [],
+   "result": {
+    "connected": true,
+    "counts": {},
+    "latest": 1,
+    "latest_by": {
+     "joe": 1
+    },
+    "replies": 1,
+    "seq": 1,
+    "stubborn_now": false,
+    "talking": false
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "voice_leave"
+   },
+   "log": [
+    {
+     "link": "stop",
+     "playing": false
+    },
+    {
+     "link": "disconnect"
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: leaving 55 (asked)"
+   ]
+  }
+ ]
+}

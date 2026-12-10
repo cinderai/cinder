@@ -1,0 +1,10 @@
+{"kind":"meta","name":"image_placeholder","seed":9,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"generate_image","arguments":{"prompt":"a gray cat wearing a tiny top hat, cozy room"}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":"there, a very fancy cat"}}
+{"kind":"event","type":"message","msg":{"id":121,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder draw a cat in a top hat","mentioned":true}}
+{"kind":"image","error":"ServiceError","message":"image 500: out of memory"}
+{"kind":"image","error":"ServiceError","message":"image 500: out of memory"}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"generate_image","arguments":{"prompt":"a cat wearing a crown"}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":"my drawing hand broke, ask again in a minute"}}
+{"kind":"event","type":"tick","seconds":40}
+{"kind":"event","type":"message","msg":{"id":122,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder draw another one with a crown","mentioned":true}}

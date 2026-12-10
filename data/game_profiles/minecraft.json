@@ -1,0 +1,33 @@
+{
+  "name": "minecraft",
+  "kind": "survival",
+  "title": "minecraft|modrinth",
+  "notes": "Single-player survival helper. Walks forward, mines the block in front, jumps small ledges and eats when the food bar is low. Director picks forward/mine/eat and when to turn.",
+  "hz": 20,
+  "capture_fps": 20,
+  "max_actions_per_sec": 12,
+  "stale_ms": 1200,
+  "react_ms": [60, 180],
+  "start_mode": "play",
+  "keys": { "forward": "w", "jump": "space", "eat": "4", "sprint": "shift" },
+  "triggers": {
+    "block_ahead": { "type": "color", "roi": [0.46, 0.46, 0.54, 0.54], "lo": [60, 40, 20], "hi": [170, 130, 90], "min": 0.5 },
+    "ledge": { "type": "color", "roi": [0.44, 0.62, 0.56, 0.74], "lo": [60, 40, 20], "hi": [170, 130, 90], "min": 0.6 },
+    "hungry": { "type": "bar", "roi": [0.52, 0.86, 0.72, 0.9], "lo": [150, 90, 20], "hi": [255, 190, 90], "dir": "left", "below": 0.45 },
+    "moving": { "type": "motion", "roi": [0.2, 0.2, 0.8, 0.8], "min": 0.04 }
+  },
+  "intents": { "walk": true, "mine": false, "turn": false },
+  "modes": {
+    "play": [
+      { "when": ["walk", "!block_ahead"], "do": [{ "do": "hold", "key": "forward" }] },
+      { "when": ["ledge", "walk"], "cooldown_ms": 700, "do": [{ "do": "tap", "key": "jump", "hold_ms": [100, 170] }] },
+      { "when": ["mine", "block_ahead"], "do": [{ "do": "mouse_hold", "button": "left" }] },
+      { "when": ["turn"], "do": [{ "do": "mouse", "move": [28, 0], "every_ms": [45, 80] }] },
+      { "when": ["hungry"], "mode": "eat" }
+    ],
+    "eat": [
+      { "when": [], "cooldown_ms": 4000, "do": [{ "do": "tap", "key": "eat", "hold_ms": [60, 100] }, { "do": "mouse_hold", "button": "right" }] },
+      { "when": ["!hungry"], "mode": "play" }
+    ]
+  }
+}

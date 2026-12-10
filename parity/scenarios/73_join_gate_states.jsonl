@@ -1,0 +1,9 @@
+{"kind":"meta","name":"join_gate_states","seed":63,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"event","type":"join","user_id":50,"name":"early","dm":"open"}
+{"kind":"sql","sql":"INSERT INTO gate_state(key, value) VALUES (?,?)","args":["verify_channel","301"]}
+{"kind":"event","type":"join","user_id":51,"name":"robo","bot":true,"dm":"closed"}
+{"kind":"event","type":"join","user_id":52,"name":"shy","dm":"closed"}
+{"kind":"event","type":"join","user_id":53,"name":"down","dm":"error"}
+{"kind":"event","type":"join","user_id":54,"name":"fresh","dm":"open"}
+{"kind":"sql","sql":"DELETE FROM gate_state WHERE key=?","args":["verify_channel"]}
+{"kind":"event","type":"join","user_id":55,"name":"late","dm":"open"}

@@ -1,0 +1,7 @@
+{"kind":"meta","name":"remember_forget","seed":5,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"llm","reply":{"role":"assistant","content":"beans is an elite cat name"}}
+{"kind":"event","type":"message","msg":{"id":81,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder remember my cat is called beans","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"done, beans has been wiped from my brain"}}
+{"kind":"event","type":"message","msg":{"id":82,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder forget about my cat","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"remember what exactly"}}
+{"kind":"event","type":"message","msg":{"id":83,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder remember that","mentioned":true}}

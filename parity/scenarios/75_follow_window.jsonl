@@ -1,0 +1,12 @@
+{"kind":"meta","name":"follow_window","seed":75,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":45.0,"max_rounds":6}}
+{"kind":"llm","reply":{"role":"assistant","content":"yeah im here, what's up"}}
+{"kind":"event","type":"message","msg":{"id":750,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder you there?","mentioned":true}}
+{"kind":"event","type":"tick","seconds":30}
+{"kind":"llm","reply":{"role":"assistant","content":"hades again, the same boss keeps eating me"}}
+{"kind":"event","type":"message","msg":{"id":751,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"what game are you playing rn"}}
+{"kind":"event","type":"tick","seconds":20}
+{"kind":"event","type":"message","msg":{"id":752,"channel_id":10,"guild_id":1,"author_id":8,"author_name":"joe","text":"@mia you coming tonight","replied_other":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"NO"}}
+{"kind":"event","type":"tick","seconds":400}
+{"kind":"llm","reply":{"role":"assistant","content":"NO"}}
+{"kind":"event","type":"message","msg":{"id":753,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"so what was the boss"}}

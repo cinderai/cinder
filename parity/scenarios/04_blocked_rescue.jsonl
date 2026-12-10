@@ -1,0 +1,9 @@
+{"kind":"meta","name":"blocked_rescue","seed":4,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"llm","reply":{"role":"assistant","content":"Great question! I'd be happy to help with pizza toppings."}}
+{"kind":"llm","reply":{"role":"assistant","content":"cinder: what do you think about pineapple pizza"}}
+{"kind":"llm","reply":{"role":"assistant","content":""}}
+{"kind":"llm","reply":{"role":"assistant","content":""}}
+{"kind":"llm","reply":{"role":"assistant","content":"pineapple on pizza is a crime and you know it"}}
+{"kind":"event","type":"message","msg":{"id":71,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder what do you think about pineapple pizza","mentioned":true}}
+{"kind":"llm","error":"LLMError","message":"ollama unreachable: Cannot connect to host 127.0.0.1:11434"}
+{"kind":"event","type":"message","msg":{"id":72,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder you there?","mentioned":true}}

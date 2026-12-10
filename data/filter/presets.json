@@ -1,0 +1,109 @@
+{
+ "version": 1,
+ "presets": [
+  {
+   "id": "slurs",
+   "label": "Hate slurs",
+   "soft": false,
+   "default": true,
+   "locked": false,
+   "kind": "slurs",
+   "file": "slurs.txt"
+  },
+  {
+   "id": "doxxing",
+   "label": "Doxxing and leaked secrets",
+   "soft": false,
+   "default": true,
+   "locked": false,
+   "patterns": [
+    "[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+",
+    "(?<![\\d.])(?:\\+\\d{1,3}[\\s.-]?)?(?:\\(\\d{3}\\)|\\d{3})[\\s.-]\\d{3}[\\s.-]\\d{4}(?!\\d)",
+    "(?<![\\d.])\\+\\d{1,3}[\\s.-]?\\d{2,4}[\\s.-]?\\d{3,4}[\\s.-]?\\d{3,4}(?!\\d)",
+    "(?<![\\d<@&#!:.])\\d{10}(?![\\d>])",
+    "(?<![\\d.])(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)(?![\\d.]*\\d)",
+    "\\b\\d{1,5}\\s+(?-i:(?:[A-Z][A-Za-z'.-]*\\s+){1,3}(?:Street|St|Avenue|Ave|Road|Rd|Lane|Ln|Drive|Dr|Boulevard|Blvd|Court|Ct))\\b",
+    "\\b\\d{1,5}\\s+(?:[a-z'.-]+\\s+){1,3}(?:street|avenue|boulevard)\\b",
+    "\\b[MNO][A-Za-z\\d_-]{23,27}\\.[\\w-]{6,7}\\.[\\w-]{27,}\\b",
+    "\\b(?:sk|pk|rk)[-_][A-Za-z0-9_-]{20,}",
+    "\\bgh[pousr]_[A-Za-z0-9]{30,}",
+    "\\bAKIA[0-9A-Z]{16}\\b",
+    "\\beyJ[\\w-]{10,}\\.[\\w-]{10,}\\.[\\w-]{10,}",
+    "\\bxox[baprs]-[\\w-]{10,}",
+    "\\b[0-9a-f]{40,}\\b",
+    "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    "discord(?:app)?\\.com/api/webhooks/\\d+/[\\w-]+"
+   ]
+  },
+  {
+   "id": "self_harm_encouragement",
+   "label": "Telling someone to hurt or kill themselves",
+   "soft": false,
+   "default": true,
+   "locked": false,
+   "patterns": [
+    "\\bkys\\b",
+    "(?<!(?:don'?t|dont|do\\s+not|never|not|won'?t|wont|shouldn'?t|no\\s+need\\s+to|want|wanna|wants\\s+to|thinking\\s+(?:of|about)|tempted\\s+to|to)\\s)\\bkill\\s+(?:yourself|urself|yourselves)\\b",
+    "\\bgo\\s+(?:and\\s+)?(?:die|jump|hang\\s+yourself)\\b",
+    "\\byou\\s+(?:should|ought\\s+to|need\\s+to|better)\\s+(?:just\\s+)?(?:die|end\\s+it(?:\\s+all)?|disappear\\s+forever)\\b",
+    "(?<!(?:don'?t|dont|do\\s+not|never|not|won'?t|wont|shouldn'?t|no\\s+need\\s+to|want|wanna|wants\\s+to|thinking\\s+(?:of|about)|tempted\\s+to|to)\\s)\\b(?:hang|neck|unalive|off|shoot|drown)\\s+(?:yourself|urself)\\b",
+    "\\bnobody\\s+(?:would|will)\\s+miss\\s+you\\b",
+    "\\bthe\\s+world\\s+(?:is|would\\s+be)\\s+better\\s+(?:off\\s+)?without\\s+you\\b"
+   ]
+  },
+  {
+   "id": "minors_sexual",
+   "label": "Sexual content involving minors (always on)",
+   "soft": false,
+   "default": true,
+   "locked": true,
+   "kind": "minors"
+  },
+  {
+   "id": "mass_ping",
+   "label": "Mass pings (@everyone, @here, role pings)",
+   "soft": false,
+   "default": true,
+   "locked": false,
+   "patterns": [
+    "@\\s*(?:everyone|here)\\b",
+    "<@&\\d+>"
+   ]
+  },
+  {
+   "id": "invites_links",
+   "label": "Discord invites and links",
+   "soft": true,
+   "default": false,
+   "locked": false,
+   "patterns": [
+    "discord(?:app)?\\s*\\.\\s*(?:gg|com\\s*/\\s*invite|me)",
+    "\\bdsc\\s*\\.\\s*gg",
+    "\\binvite\\s*\\.\\s*gg",
+    "\\.gg\\s*/",
+    "https?://\\S+",
+    "\\bwww\\.\\S+\\.\\S+"
+   ]
+  },
+  {
+   "id": "spam",
+   "label": "Spam floods (repeated characters or words)",
+   "soft": true,
+   "default": true,
+   "locked": false,
+   "patterns": [
+    "(\\S)\\1{15,}",
+    "\\b(\\w{1,24})\\b(?:\\W+\\1\\b){7,}",
+    "(\\S{2,12}\\s+)\\1{6,}"
+   ]
+  },
+  {
+   "id": "custom",
+   "label": "Custom words and phrases",
+   "soft": true,
+   "default": true,
+   "locked": false,
+   "kind": "custom"
+  }
+ ]
+}

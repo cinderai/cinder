@@ -1,0 +1,9 @@
+{"kind":"meta","name":"voice_turn","seed":90,"self_id":99,"voice":{"names":{"7":"mia"}},"config":{"allowed_guild_id":1}}
+{"kind":"whisper","text":"hey cinder what are you up to"}
+{"kind":"reply","text":"not much, just vibing [giggle]. you?"}
+{"kind":"event","type":"voice_join","channel":55}
+{"kind":"event","type":"voice_pcm","user_id":7,"name":"mia","frames":60}
+{"kind":"event","type":"tick","seconds":3}
+{"kind":"event","type":"voice_state"}
+{"kind":"event","type":"voice_leave","reason":"done"}
+{"kind":"event","type":"voice_state"}

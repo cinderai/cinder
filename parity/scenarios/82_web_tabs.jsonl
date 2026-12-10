@@ -1,0 +1,18 @@
+{"kind":"meta","name":"web_tabs","seed":82,"self_id":99,"persona":"You are Cinder.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"web_key":"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk","base_path":"/cinder"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/session","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/voice","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/voice/tags","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"text":"haha [laugh] okay *sighs* fine"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/voice/tune","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"pitch":3,"tempo":0.9}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/voice/tune","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"pitch":true}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/voice/leave","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/images","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/gallery/nope.png","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/images/make","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"prompt":"a cat in a hat"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/images/make","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"prompt":"a cat in a hat"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/profile","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/server","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/check/slur","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"text":"hey <@&123> come"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/check/echo","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"text":"we should play hades tonight","against":"we should play hades tonight ok"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/overview","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/gpu","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/training/count","headers":{"X-Cinder-Key":"$key"}}

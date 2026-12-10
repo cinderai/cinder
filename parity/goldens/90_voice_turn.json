@@ -1,0 +1,203 @@
+{
+ "db": {
+  "consent": [],
+  "facts": [],
+  "gate_changes": [],
+  "gate_state": [],
+  "initiative_log": [],
+  "memory_log": [],
+  "messages": [],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": []
+ },
+ "scenario": "voice_turn",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "channel": 55,
+    "kind": "event",
+    "type": "voice_join"
+   },
+   "log": [
+    {
+     "channel": 55,
+     "link": "connect"
+    }
+   ],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "frames": 60,
+    "kind": "event",
+    "name": "mia",
+    "type": "voice_pcm",
+    "user_id": 7
+   },
+   "log": [
+    {
+     "info": {
+      "counts": {
+       "mia": 6
+      }
+     },
+     "record": "packets",
+     "text": ""
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: packets mia=6"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 3,
+    "type": "tick"
+   },
+   "log": [
+    {
+     "wav": {
+      "bytes": 54444,
+      "sha256": "3116863048440354796516315a3088f70a4862e0774c56810e8b24075b512010"
+     },
+     "whisper": "transcribe"
+    },
+    {
+     "info": {
+      "ms": 1200,
+      "name": "mia",
+      "whisper_ms": 0
+     },
+     "record": "heard",
+     "text": "hey cinder what are you up to"
+    },
+    {
+     "args": [
+      7,
+      "mia",
+      "hey cinder what are you up to",
+      true,
+      false,
+      false
+     ],
+     "voice": "heard"
+    },
+    {
+     "text": "not much, just vibing [giggle].",
+     "tts": "speak"
+    },
+    {
+     "info": {
+      "brain": 0.0,
+      "cut": 0.5499999999999545,
+      "name": "mia",
+      "total": 0.6499999999999773,
+      "tts": 0.10000000000002274,
+      "whisper": 0.0
+     },
+     "record": "turn",
+     "text": ""
+    },
+    {
+     "link": "play",
+     "wav": {
+      "bytes": 35,
+      "sha256": "529f34185ec8df65fe9ff50110688ed1a607b5d6145ce379daf0dba1e48dd1bb"
+     }
+    },
+    {
+     "text": "you?",
+     "tts": "speak"
+    },
+    {
+     "link": "play",
+     "wav": {
+      "bytes": 8,
+      "sha256": "547eeee9533ff243cbebdbdbc0f6b32dfcbabdde669a9da3e7f5b42b0914d4d6"
+     }
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: utterance from mia, 1200 ms",
+    "voice: whisper heard mia: 'hey cinder what are you up to' (0.00s)",
+    "voice: tts start, 35 chars in 2 parts",
+    "voice: tts done, 35 bytes",
+    "voice: turn mia: speech end->cut 0.55s, whisper 0.00s, brain 0.00s, tts 0.10s, total 0.65s",
+    "voice: playing",
+    "voice: done playing",
+    "voice: playing",
+    "voice: done playing"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "voice_state"
+   },
+   "log": [],
+   "result": {
+    "connected": true,
+    "counts": {
+     "mia": 54
+    },
+    "latest": 1,
+    "latest_by": {
+     "mia": 1
+    },
+    "replies": 1,
+    "seq": 1,
+    "stubborn_now": false,
+    "talking": false
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "reason": "done",
+    "type": "voice_leave"
+   },
+   "log": [
+    {
+     "link": "stop",
+     "playing": false
+    },
+    {
+     "link": "disconnect"
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: leaving 55 (done)"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "voice_state"
+   },
+   "log": [],
+   "result": {
+    "connected": false,
+    "counts": {
+     "mia": 54
+    },
+    "latest": 1,
+    "latest_by": {
+     "mia": 1
+    },
+    "replies": 1,
+    "seq": 1,
+    "stubborn_now": false,
+    "talking": false
+   },
+   "stdout": []
+  }
+ ]
+}

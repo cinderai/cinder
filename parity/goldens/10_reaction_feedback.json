@@ -1,0 +1,132 @@
+{
+ "db": {
+  "consent": [
+   [
+    8,
+    1,
+    1767225600.0
+   ]
+  ],
+  "facts": [],
+  "feedback": [
+   [
+    2,
+    131,
+    10,
+    8,
+    1,
+    0.5,
+    "❤",
+    1767225600.0,
+    "call it steve, plants love steve",
+    "what should i name my plant",
+    8,
+    "[{\"id\": 8, \"who\": \"joe\", \"text\": \"what should i name my plant\", \"bot\": 0}]",
+    1
+   ]
+  ],
+  "gate_changes": [],
+  "gate_state": [],
+  "initiative_log": [],
+  "memory_log": [],
+  "messages": [
+   [
+    1,
+    130,
+    10,
+    8,
+    "joe",
+    "what should i name my plant",
+    1767225600.0,
+    0
+   ],
+   [
+    2,
+    131,
+    10,
+    99,
+    "Cinder",
+    "call it steve, plants love steve",
+    1767225600.0,
+    1
+   ]
+  ],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": []
+ },
+ "scenario": "reaction_feedback",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "added": true,
+    "channel_id": 10,
+    "emoji": "👍",
+    "kind": "event",
+    "message_id": 131,
+    "type": "reaction",
+    "user_id": 42
+   },
+   "log": [],
+   "result": 1,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": true,
+    "channel_id": 10,
+    "emoji": "❤️",
+    "kind": "event",
+    "message_id": 131,
+    "type": "reaction",
+    "user_id": 8
+   },
+   "log": [],
+   "result": 1,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": true,
+    "channel_id": 10,
+    "emoji": "👍",
+    "kind": "event",
+    "message_id": 131,
+    "type": "reaction",
+    "user_id": 9
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": true,
+    "channel_id": 10,
+    "emoji": "💀",
+    "kind": "event",
+    "message_id": 130,
+    "type": "reaction",
+    "user_id": 42
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "added": false,
+    "channel_id": 10,
+    "emoji": "👍",
+    "kind": "event",
+    "message_id": 131,
+    "type": "reaction",
+    "user_id": 42
+   },
+   "log": [],
+   "result": 0,
+   "stdout": []
+  }
+ ]
+}

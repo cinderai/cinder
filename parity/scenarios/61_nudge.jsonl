@@ -1,0 +1,12 @@
+{"kind":"meta","name":"nudge","seed":61,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"memory","call":"log_message","args":[10,7,"mia","we should plan a movie night"],"kwargs":{"message_id":610}}
+{"kind":"memory","call":"log_message","args":[10,99,"Cinder","movie night sounds elite honestly"],"kwargs":{"message_id":611,"is_bot":true}}
+{"kind":"memory","call":"log_message","args":[10,8,"joe","friday works for me"],"kwargs":{"message_id":612}}
+{"kind":"event","type":"steer","channel_id":10,"hint":"this gets dropped by the nudge"}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"send_message","arguments":{"text":"ok so who is bringing snacks friday"}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":""}}
+{"kind":"event","type":"nudge","channel_id":10,"hint":"ask who is bringing snacks"}
+{"kind":"llm","reply":{"role":"assistant","content":"hello? anyone alive in here"}}
+{"kind":"event","type":"nudge","channel_id":20,"hint":"wake the channel up"}
+{"kind":"llm","reply":{"role":"assistant","content":"same as before, still friday"}}
+{"kind":"event","type":"message","msg":{"id":613,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder still on for friday?","mentioned":true}}

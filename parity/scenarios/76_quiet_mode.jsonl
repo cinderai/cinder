@@ -1,0 +1,9 @@
+{"kind":"meta","name":"quiet_mode","seed":76,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":45.0,"max_rounds":6}}
+{"kind":"memory","call":"log_message","args":[10,8,"joe","cinder keeps talking lol"],"kwargs":{"message_id":760}}
+{"kind":"event","type":"message","msg":{"id":761,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder be quiet for a bit","mentioned":true}}
+{"kind":"event","type":"message","msg":{"id":762,"channel_id":10,"guild_id":1,"author_id":8,"author_name":"joe","text":"anyone up for a game?"}}
+{"kind":"event","type":"message","msg":{"id":763,"channel_id":10,"guild_id":1,"author_id":8,"author_name":"joe","text":"cinder stfu","mentioned":true}}
+{"kind":"event","type":"tick","seconds":60}
+{"kind":"llm","reply":{"role":"assistant","content":"NO"}}
+{"kind":"event","type":"message","msg":{"id":764,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"ok you can talk again"}}
+{"kind":"event","type":"message","msg":{"id":765,"channel_id":11,"guild_id":1,"author_id":8,"author_name":"joe","text":"lol cinder shut up","mentioned":true}}

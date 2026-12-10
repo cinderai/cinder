@@ -1,0 +1,18 @@
+{"kind":"meta","name":"voice_guard_retry","seed":68,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"surface","voice_channel":55}
+{"kind":"memory","call":"log_message","args":[55,7,"mia","did you see that clip"],"kwargs":{"message_id":6800,"ts":1767217600.0}}
+{"kind":"memory","call":"log_message","args":[55,99,"Cinder","that is the funniest thing i heard today"],"kwargs":{"message_id":6801,"ts":1767218600.0,"is_bot":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"that is the funniest thing i heard today"}}
+{"kind":"llm","reply":{"role":"assistant","content":"that is the funniest thing i heard today"}}
+{"kind":"llm","reply":{"role":"assistant","content":"that is the funniest thing i heard today"}}
+{"kind":"llm","reply":{"role":"assistant","content":"that is the funniest thing i heard today"}}
+{"kind":"llm","reply":{"role":"assistant","content":"that is the funniest thing i heard today"}}
+{"kind":"llm","reply":{"role":"assistant","content":"that is the funniest thing i heard today"}}
+{"kind":"llm","reply":{"role":"assistant","content":"it really was"}}
+{"kind":"event","type":"message","msg":{"id":6810,"channel_id":55,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder was that funny","mentioned":true,"via_voice":true}}
+{"kind":"llm","reply":{"role":"assistant","content":""}}
+{"kind":"event","type":"message","msg":{"id":6811,"channel_id":55,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder hmm","mentioned":true,"via_voice":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"send_message","arguments":{"text":"that is the funniest thing i heard today"}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":""}}
+{"kind":"llm","reply":{"role":"assistant","content":"that is the funniest thing i heard today"}}
+{"kind":"event","type":"message","msg":{"id":6812,"channel_id":55,"guild_id":1,"author_id":8,"author_name":"joe","text":"cinder say it again","mentioned":true,"via_voice":true}}

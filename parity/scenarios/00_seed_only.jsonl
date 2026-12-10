@@ -1,0 +1,13 @@
+{"kind":"meta","name":"seed_only","seed":7,"start":1767225600.1,"mono":1000.0,"self_id":99,"persona":"You are Cinder.","config":{"allowed_guild_id":1,"owner_id":42}}
+{"kind":"memory","call":"log_message","args":[10,7,"mia","hi 😀 lo​li é"],"kwargs":{"message_id":5,"ts":0.30000000000000004}}
+{"kind":"memory","call":"log_message","args":[10,99,"Cinder","yo"],"kwargs":{"message_id":6,"is_bot":true}}
+{"kind":"memory","call":"add_fact","args":["mia likes 🍕 pizza"],"kwargs":{"about":"7","kind":"preference","weight":"4"}}
+{"kind":"memory","call":"add_fact","args":["my mood is sleepy"]}
+{"kind":"memory","call":"set_optin","args":[7,true]}
+{"kind":"memory","call":"set_state","args":["big",1e16]}
+{"kind":"memory","call":"set_summary","args":[10,"they talked about pizza",2]}
+{"kind":"memory","call":"log_memory","args":["add","mia likes pizza","tool"],"kwargs":{"about":7}}
+{"kind":"event","type":"tick","seconds":2.5}
+{"kind":"event","type":"tick","seconds":0.1}
+{"kind":"memory","call":"log_message","args":[10,8,"joe","after the ticks"],"kwargs":{"message_id":7}}
+{"kind":"event","type":"tick","seconds":0.2}

@@ -1,0 +1,14 @@
+{"kind":"meta","name":"mood_request","seed":167,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"memory","call":"log_message","args":[10,7,"mia","morning all"],"kwargs":{"message_id":6700,"ts":1767135600.0}}
+{"kind":"llm","reply":{"role":"assistant","content":"ok ok, zoomies mode on"}}
+{"kind":"event","type":"message","msg":{"id":6701,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder be hyper for 30 minutes","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"fine, new vibe"}}
+{"kind":"event","type":"message","msg":{"id":6702,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder change your mood till i say stop","mentioned":true}}
+{"kind":"event","type":"tick","seconds":1300}
+{"kind":"llm","reply":{"role":"assistant","content":"aww stop it"}}
+{"kind":"event","type":"message","msg":{"id":6703,"channel_id":10,"guild_id":1,"author_id":8,"author_name":"joe","text":"cinder ily thanks for the help","mentioned":true}}
+{"kind":"event","type":"tick","seconds":1300}
+{"kind":"llm","reply":{"role":"assistant","content":"rude, but fair"}}
+{"kind":"event","type":"message","msg":{"id":6704,"channel_id":10,"guild_id":1,"author_id":8,"author_name":"joe","text":"cinder that was so mid, skill issue","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"sure"}}
+{"kind":"event","type":"message","msg":{"id":6705,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder get in a smug mood for 2 hours","mentioned":true}}

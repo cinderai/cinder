@@ -1,0 +1,9 @@
+{"kind":"meta","name":"consent_verify","seed":11,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"event","type":"verify","user_id":7,"name":"mia","dm":"open"}
+{"kind":"event","type":"consent","user_id":7,"yes":true}
+{"kind":"event","type":"verify","user_id":9,"name":"rin","dm":"closed"}
+{"kind":"event","type":"verify","user_id":7,"name":"mia","dm":"open","has_role":true}
+{"kind":"event","type":"consent","user_id":9,"yes":false}
+{"kind":"sql","sql":"INSERT INTO gate_state(key, value) VALUES (?,?)","args":["verify_channel","300"]}
+{"kind":"event","type":"join","user_id":13,"name":"newbie","dm":"open"}
+{"kind":"event","type":"join","user_id":14,"name":"botty","bot":true}

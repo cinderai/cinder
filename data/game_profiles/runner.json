@@ -1,0 +1,101 @@
+{
+  "name": "runner",
+  "kind": "platformer",
+  "title": "roblox|runner|platformer",
+  "notes": "Side-on runner or obby. forward keeps her moving right, jump fires when the obstacle colour shows up just ahead.",
+  "hz": 30,
+  "max_actions_per_sec": 10,
+  "stale_ms": 800,
+  "react_ms": [
+    40,
+    120
+  ],
+  "start_mode": "play",
+  "keys": {
+    "right": "d",
+    "jump": "space"
+  },
+  "triggers": {
+    "obstacle": {
+      "type": "color",
+      "roi": [
+        0.52,
+        0.5,
+        0.64,
+        0.82
+      ],
+      "lo": [
+        170,
+        0,
+        0
+      ],
+      "hi": [
+        255,
+        90,
+        90
+      ],
+      "min": 0.05
+    },
+    "gap": {
+      "type": "bright",
+      "roi": [
+        0.5,
+        0.78,
+        0.6,
+        0.92
+      ],
+      "below": 25
+    }
+  },
+  "intents": {
+    "run": true
+  },
+  "modes": {
+    "play": [
+      {
+        "when": [
+          "run"
+        ],
+        "do": [
+          {
+            "do": "hold",
+            "key": "right"
+          }
+        ]
+      },
+      {
+        "when": [
+          "obstacle"
+        ],
+        "cooldown_ms": 450,
+        "do": [
+          {
+            "do": "tap",
+            "key": "jump",
+            "hold_ms": [
+              90,
+              160
+            ]
+          }
+        ]
+      },
+      {
+        "when": [
+          "gap"
+        ],
+        "cooldown_ms": 600,
+        "do": [
+          {
+            "do": "tap",
+            "key": "jump",
+            "hold_ms": [
+              120,
+              200
+            ]
+          }
+        ]
+      }
+    ],
+    "safe": []
+  }
+}

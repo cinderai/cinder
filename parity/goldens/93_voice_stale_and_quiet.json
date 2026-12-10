@@ -1,0 +1,290 @@
+{
+ "db": {
+  "consent": [],
+  "facts": [],
+  "gate_changes": [],
+  "gate_state": [],
+  "initiative_log": [],
+  "memory_log": [],
+  "messages": [],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": []
+ },
+ "scenario": "voice_stale_and_quiet",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "channel": 55,
+    "kind": "event",
+    "type": "voice_join"
+   },
+   "log": [
+    {
+     "channel": 55,
+     "link": "connect"
+    }
+   ],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "frames": 50,
+    "kind": "event",
+    "name": "mia",
+    "type": "voice_pcm",
+    "user_id": 7
+   },
+   "log": [
+    {
+     "info": {
+      "counts": {
+       "mia": 6
+      }
+     },
+     "record": "packets",
+     "text": ""
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: packets mia=6"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 0.4,
+    "type": "tick"
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "frames": 50,
+    "kind": "event",
+    "name": "joe",
+    "type": "voice_pcm",
+    "user_id": 8
+   },
+   "log": [
+    {
+     "wav": {
+      "bytes": 48044,
+      "sha256": "c9725b8b1bdb1285e0f2e5e17e25746c7748827ad3532b063f73b74f60e4185b"
+     },
+     "whisper": "transcribe"
+    },
+    {
+     "info": {
+      "ms": 1000,
+      "name": "mia",
+      "whisper_ms": 0
+     },
+     "record": "heard",
+     "text": "cinder what game should we play"
+    },
+    {
+     "args": [
+      7,
+      "mia",
+      "cinder what game should we play",
+      true,
+      false,
+      false
+     ],
+     "voice": "heard"
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: utterance from mia, 1000 ms",
+    "voice: whisper heard mia: 'cinder what game should we play' (0.00s)"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 0.4,
+    "type": "tick"
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "frames": 50,
+    "kind": "event",
+    "name": "bo",
+    "type": "voice_pcm",
+    "user_id": 9
+   },
+   "log": [
+    {
+     "wav": {
+      "bytes": 48044,
+      "sha256": "c9725b8b1bdb1285e0f2e5e17e25746c7748827ad3532b063f73b74f60e4185b"
+     },
+     "whisper": "transcribe"
+    },
+    {
+     "info": {
+      "ms": 1000,
+      "name": "joe",
+      "whisper_ms": 0
+     },
+     "record": "heard",
+     "text": "i vote for the one with the boats"
+    },
+    {
+     "args": [
+      8,
+      "joe",
+      "i vote for the one with the boats",
+      false,
+      false,
+      true
+     ],
+     "voice": "heard"
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: utterance from joe, 1000 ms",
+    "voice: whisper heard joe: 'i vote for the one with the boats' (0.00s)"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 2,
+    "type": "tick"
+   },
+   "log": [
+    {
+     "wav": {
+      "bytes": 48044,
+      "sha256": "c9725b8b1bdb1285e0f2e5e17e25746c7748827ad3532b063f73b74f60e4185b"
+     },
+     "whisper": "transcribe"
+    },
+    {
+     "info": {
+      "ms": 1000,
+      "name": "bo",
+      "whisper_ms": 0
+     },
+     "record": "heard",
+     "text": "no way, the racing one is better"
+    },
+    {
+     "args": [
+      9,
+      "bo",
+      "no way, the racing one is better",
+      false,
+      false,
+      true
+     ],
+     "voice": "heard"
+    },
+    {
+     "info": {
+      "counts": {
+       "bo": 50,
+       "joe": 50,
+       "mia": 44
+      }
+     },
+     "record": "packets",
+     "text": ""
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: utterance from bo, 1000 ms",
+    "voice: whisper heard bo: 'no way, the racing one is better' (0.00s)",
+    "voice: reply to mia went stale while waiting",
+    "voice: packets bo=50 joe=50 mia=44"
+   ]
+  },
+  {
+   "event": {
+    "frames": 10,
+    "kind": "event",
+    "name": "mia",
+    "type": "voice_pcm",
+    "user_id": 7
+   },
+   "log": [],
+   "result": null,
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "seconds": 6,
+    "type": "tick"
+   },
+   "log": [
+    {
+     "info": {
+      "counts": {
+       "mia": 10
+      }
+     },
+     "record": "packets",
+     "text": ""
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: packets mia=10"
+   ]
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "voice_state"
+   },
+   "log": [],
+   "result": {
+    "connected": true,
+    "counts": {},
+    "latest": 1,
+    "latest_by": {
+     "mia": 1
+    },
+    "replies": 0,
+    "seq": 3,
+    "stubborn_now": false,
+    "talking": false
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "kind": "event",
+    "type": "voice_leave"
+   },
+   "log": [
+    {
+     "link": "stop",
+     "playing": false
+    },
+    {
+     "link": "disconnect"
+    }
+   ],
+   "result": null,
+   "stdout": [
+    "voice: leaving 55 (asked)"
+   ]
+  }
+ ]
+}

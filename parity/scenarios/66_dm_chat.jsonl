@@ -1,0 +1,22 @@
+{"kind":"meta","name":"dm_chat","seed":66,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"sql","sql":"INSERT INTO gate_state(key, value) VALUES (?,?)","args":["dmch:500","1"]}
+{"kind":"memory","call":"set_optin","args":[8,true]}
+{"kind":"memory","call":"log_message","args":[500,42,"ned","my cat knocked over the plant again"],"kwargs":{"message_id":6600,"ts":1767025600.0}}
+{"kind":"memory","call":"log_message","args":[500,42,"ned","pizza tonight or tacos"],"kwargs":{"message_id":6601,"ts":1767029200.0}}
+{"kind":"memory","call":"log_message","args":[500,42,"ned","the boss fight took me forever"],"kwargs":{"message_id":6602,"ts":1767032800.0}}
+{"kind":"memory","call":"log_message","args":[500,42,"ned","i finally beat the ice level"],"kwargs":{"message_id":6603,"ts":1767036400.0}}
+{"kind":"memory","call":"log_message","args":[500,42,"ned","going to bed early lol"],"kwargs":{"message_id":6604,"ts":1767040000.0}}
+{"kind":"memory","call":"log_message","args":[500,42,"ned","work was so long today"],"kwargs":{"message_id":6605,"ts":1767043600.0}}
+{"kind":"memory","call":"log_message","args":[500,42,"ned","my brother stole my charger"],"kwargs":{"message_id":6606,"ts":1767047200.0}}
+{"kind":"memory","call":"log_message","args":[500,42,"ned","that movie was way too long"],"kwargs":{"message_id":6607,"ts":1767050800.0}}
+{"kind":"memory","call":"log_message","args":[10,8,"joe","who is up for a game later"],"kwargs":{"message_id":6620,"ts":1767220600.0}}
+{"kind":"memory","call":"log_message","args":[10,42,"ned","i might be, after dinner"],"kwargs":{"message_id":6621,"ts":1767221600.0}}
+{"kind":"memory","call":"log_message","args":[10,99,"Cinder","i call dibs on the good controller"],"kwargs":{"message_id":6622,"ts":1767222600.0,"is_bot":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"yo ned, what's up"}}
+{"kind":"event","type":"message","msg":{"id":6630,"channel_id":500,"guild_id":0,"author_id":42,"author_name":"ned","text":"hey you awake","mentioned":true,"dm":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"sounds rough, did you at least get food after"}}
+{"kind":"event","type":"message","msg":{"id":6631,"channel_id":501,"guild_id":0,"author_id":8,"author_name":"joe","text":"today was a lot, long day at work","mentioned":true,"dm":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"count me in, i'll be the one losing"}}
+{"kind":"event","type":"message","msg":{"id":6632,"channel_id":10,"guild_id":1,"author_id":8,"author_name":"joe","text":"cinder you joining the game later","mentioned":true}}
+{"kind":"event","type":"message","msg":{"id":6633,"channel_id":500,"guild_id":0,"author_id":42,"author_name":"ned","text":"from a bot","from_bot":true,"dm":true}}
+{"kind":"event","type":"message","msg":{"id":6634,"channel_id":502,"guild_id":5,"author_id":9,"author_name":"bo","text":"hi cinder","mentioned":true}}

@@ -1,0 +1,12 @@
+{"kind":"meta","name":"web_avatar","seed":83,"self_id":99,"persona":"You are Cinder.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"web_key":"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk","base_path":"/cinder"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/session","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/avatar/assets/atlas.json","headers":{"X-Cinder-Key":"$key"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/avatar/assets/x.png?token=wrong","headers":{}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/avatar/test","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"kind":"nope"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/avatar/test","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"kind":"mood","mood":"smug"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/avatar/test","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"kind":"emotion","emotion":"angry"}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/avatar/token","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{}}
+{"kind":"event","type":"http","method":"POST","path":"/cinder/api/persona/diff","headers":{"X-Cinder-Key":"$key","X-Cinder-Ask":"1","X-Cinder-Csrf":"$csrf"},"json":{"name":"look","text":"1girl, dog ears\n"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/memory","headers":{"X-Cinder-Key":"$key","Remote-User":"mia"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/api/memory","headers":{"X-Cinder-Key":"$key","Remote-User":"Ned"}}
+{"kind":"event","type":"http","method":"GET","path":"/cinder/avatar","headers":{"X-Cinder-Key":"$key"}}

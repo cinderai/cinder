@@ -1,0 +1,6 @@
+{"kind":"meta","name":"max_rounds","seed":51,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":3}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"start_typing","arguments":{}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"react","arguments":{"message_id":91,"emoji":"🐾"}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"start_typing","arguments":{}}},{"function":{"name":"nope_tool","arguments":{"x":1}}}]}}
+{"kind":"llm","reply":{"role":"assistant","content":"this one never gets asked for"}}
+{"kind":"event","type":"message","msg":{"id":91,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder say something","mentioned":true}}

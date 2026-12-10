@@ -1,0 +1,17 @@
+{"kind":"meta","name":"voice_stale_and_quiet","seed":93,"self_id":99,"voice":{"crowd":4,"names":{"7":"mia","8":"joe"}}}
+{"kind":"whisper","text":"cinder what game should we play"}
+{"kind":"whisper","text":"i vote for the one with the boats"}
+{"kind":"whisper","text":"no way, the racing one is better"}
+{"kind":"whisper","text":"ok"}
+{"kind":"reply","text":"the boat one obviously"}
+{"kind":"event","type":"voice_join","channel":55}
+{"kind":"event","type":"voice_pcm","user_id":7,"name":"mia","frames":50}
+{"kind":"event","type":"tick","seconds":0.4}
+{"kind":"event","type":"voice_pcm","user_id":8,"name":"joe","frames":50}
+{"kind":"event","type":"tick","seconds":0.4}
+{"kind":"event","type":"voice_pcm","user_id":9,"name":"bo","frames":50}
+{"kind":"event","type":"tick","seconds":2}
+{"kind":"event","type":"voice_pcm","user_id":7,"name":"mia","frames":10}
+{"kind":"event","type":"tick","seconds":6}
+{"kind":"event","type":"voice_state"}
+{"kind":"event","type":"voice_leave"}

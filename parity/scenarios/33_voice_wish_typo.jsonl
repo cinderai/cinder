@@ -1,0 +1,6 @@
+{"kind":"meta","name":"voice_wish_typo","seed":33,"self_id":99,"persona":"You are Cinder, a cat girl in a friends server.","config":{"allowed_guild_id":1,"owner_id":42,"context_messages":15,"cooldown_seconds":120.0,"max_rounds":6}}
+{"kind":"surface","voice_channel":55}
+{"kind":"llm","reply":{"role":"assistant","content":"omw"}}
+{"kind":"event","type":"message","msg":{"id":331,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder jion the vcc pleeease","mentioned":true}}
+{"kind":"llm","reply":{"role":"assistant","content":"bye nerds"}}
+{"kind":"event","type":"message","msg":{"id":332,"channel_id":10,"guild_id":1,"author_id":7,"author_name":"mia","text":"cinder disconect from voice","mentioned":true}}

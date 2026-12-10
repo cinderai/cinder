@@ -1,0 +1,808 @@
+{
+ "db": {
+  "consent": [],
+  "desktop_log": [],
+  "facts": [],
+  "gate_changes": [],
+  "gate_state": [
+   [
+    "web_on",
+    "0"
+   ],
+   [
+    "screen_on",
+    "1"
+   ]
+  ],
+  "initiative_log": [],
+  "memory_log": [],
+  "messages": [
+   [
+    1,
+    181,
+    10,
+    7,
+    "mia",
+    "hey there",
+    1767225600.0,
+    0
+   ],
+   [
+    2,
+    182,
+    10,
+    99,
+    "Cinder",
+    "yo mia",
+    1767225600.0,
+    1
+   ]
+  ],
+  "msg_log": [],
+  "relays": [],
+  "screen_log": [],
+  "summaries": [],
+  "web_audit": [
+   [
+    1,
+    1767225600.0,
+    "/api/switch",
+    1
+   ],
+   [
+    2,
+    1767225600.0,
+    "/api/switch",
+    0
+   ],
+   [
+    3,
+    1767225600.0,
+    "/api/switch",
+    0
+   ],
+   [
+    4,
+    1767225600.0,
+    "/api/screen",
+    1
+   ],
+   [
+    5,
+    1767225600.0,
+    "/api/send",
+    0
+   ],
+   [
+    6,
+    1767225600.0,
+    "/api/send",
+    0
+   ],
+   [
+    7,
+    1767225600.0,
+    "/api/react",
+    0
+   ],
+   [
+    8,
+    1767225600.0,
+    "/api/typing",
+    0
+   ]
+  ]
+ },
+ "scenario": "web_controls",
+ "schemas": {},
+ "steps": [
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/api/session",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "Set-Cookie": "cinder_csrf=kH39S8VQCC5j-cuk8wnMaejN.1f6aa585383f546654491278e8bdd1a2; HttpOnly; Path=/cinder/; SameSite=Strict",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "csrf": "kH39S8VQCC5j-cuk8wnMaejN.1f6aa585383f546654491278e8bdd1a2"
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "name": "web",
+     "on": false
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/switch",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "name": "web",
+     "ok": true,
+     "on": false
+    },
+    "status": 200
+   },
+   "stdout": [
+    "web: web off"
+   ]
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "name": "web",
+     "on": "yes"
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/switch",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "on must be true or false"
+    },
+    "status": 400
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "name": "zap",
+     "on": true
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/switch",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "unknown switch"
+    },
+    "status": 400
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "on": true
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/screen",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "ok": true,
+     "screen": true
+    },
+    "status": 200
+   },
+   "stdout": [
+    "web: screen sharing on"
+   ]
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "channel": "10",
+     "text": "hi"
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/send",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "channel must be a discord id"
+    },
+    "status": 400
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "channel": "123456789012345678",
+     "text": "  hello everyone  "
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/send",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "unknown channel"
+    },
+    "status": 400
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "channel": "123456789012345678",
+     "emoji": "a b",
+     "message": "123456789012345679"
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/react",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "unknown channel"
+    },
+    "status": 400
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Ask": "1",
+     "X-Cinder-Csrf": "$csrf",
+     "X-Cinder-Key": "$key"
+    },
+    "json": {
+     "channel": "123456789012345678"
+    },
+    "kind": "event",
+    "method": "POST",
+    "path": "/cinder/api/typing",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "error": "unknown channel"
+    },
+    "status": 400
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/api/chat",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "channels": [
+      {
+       "id": "10",
+       "kind": "text",
+       "name": "general"
+      },
+      {
+       "id": "55",
+       "kind": "voice",
+       "name": "hangout"
+      }
+     ],
+     "decisions": [],
+     "sent": [
+      {
+       "channel": "10",
+       "id": "182",
+       "text": "yo mia",
+       "ts": 1767225600.0
+      }
+     ],
+     "steers": []
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/api/tools",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "blocked": [],
+     "commands": [
+      {
+       "name": "say",
+       "owner": true,
+       "what": "make her say something here"
+      },
+      {
+       "name": "image",
+       "owner": true,
+       "what": "draw something"
+      },
+      {
+       "name": "join / leave",
+       "owner": true,
+       "what": "voice channel"
+      },
+      {
+       "name": "setup [undo]",
+       "owner": true,
+       "what": "consent gate and crew role"
+      },
+      {
+       "name": "pings on|off",
+       "owner": true,
+       "what": "reminder pings in #start-here"
+      },
+      {
+       "name": "screen on|off",
+       "owner": true,
+       "what": "screenshots and clips"
+      },
+      {
+       "name": "web on|off",
+       "owner": true,
+       "what": "web search and pictures"
+      },
+      {
+       "name": "desktop on|off",
+       "owner": true,
+       "what": "her own computer"
+      },
+      {
+       "name": "profile on|off",
+       "owner": true,
+       "what": "she may change her own profile"
+      },
+      {
+       "name": "messaging on|off",
+       "owner": true,
+       "what": "she reads, posts and relays across channels"
+      },
+      {
+       "name": "dms on|off",
+       "owner": true,
+       "what": "she may dm people when asked"
+      },
+      {
+       "name": "nodm on|off",
+       "owner": false,
+       "what": "stop her from dming you"
+      },
+      {
+       "name": "wipe",
+       "owner": true,
+       "what": "delete all her notes"
+      },
+      {
+       "name": "unload",
+       "owner": true,
+       "what": "free the GPU"
+      },
+      {
+       "name": "status",
+       "owner": false,
+       "what": "how she's doing"
+      },
+      {
+       "name": "forget",
+       "owner": false,
+       "what": "delete your messages and opt out"
+      },
+      {
+       "name": "optin / optout",
+       "owner": false,
+       "what": "training consent"
+      }
+     ],
+     "desktop": [],
+     "messaging": [],
+     "rates": [
+      {
+       "busy": false,
+       "name": "screen capture cooldown",
+       "value": "ready"
+      },
+      {
+       "busy": false,
+       "name": "dashboard send",
+       "value": "ready"
+      },
+      {
+       "busy": false,
+       "name": "dashboard typing",
+       "value": "ready"
+      },
+      {
+       "busy": false,
+       "name": "dashboard speak",
+       "value": "ready"
+      },
+      {
+       "busy": false,
+       "name": "dashboard image",
+       "value": "ready"
+      },
+      {
+       "busy": false,
+       "name": "dashboard nudge",
+       "value": "ready"
+      },
+      {
+       "busy": false,
+       "name": "dashboard ping",
+       "value": "ready"
+      }
+     ],
+     "screen_log": [],
+     "switches": {
+      "desktop": true,
+      "pings": true,
+      "profile": true,
+      "screen": true,
+      "web": false
+     },
+     "tools": [
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "forget_fact"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "generate_image"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "join_voice"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "leave_voice"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "react"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "recall"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "remember"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "reply_to"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "screen_clip"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "screenshot"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "send_message"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "set_avatar"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "set_expression"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "set_mood"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "start_typing"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "think"
+      },
+      {
+       "avg_ms": null,
+       "blocked": 0,
+       "calls": 0,
+       "errors": 0,
+       "last_at": null,
+       "last_error": null,
+       "name": "think_deeper"
+      }
+     ],
+     "web_calls": []
+    },
+    "status": 200
+   },
+   "stdout": []
+  },
+  {
+   "event": {
+    "headers": {
+     "X-Cinder-Key": "$key"
+    },
+    "kind": "event",
+    "method": "GET",
+    "path": "/cinder/api/logs",
+    "type": "http"
+   },
+   "log": [],
+   "result": {
+    "headers": {
+     "Cache-Control": "no-store",
+     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'none'; img-src 'self' data: blob: https://cdn.discordapp.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+     "Content-Type": "application/json; charset=utf-8",
+     "X-Frame-Options": "DENY"
+    },
+    "json": {
+     "audit": [
+      {
+       "action": "/api/typing",
+       "ok": 0,
+       "ts": 1767225600.0
+      },
+      {
+       "action": "/api/react",
+       "ok": 0,
+       "ts": 1767225600.0
+      },
+      {
+       "action": "/api/send",
+       "ok": 0,
+       "ts": 1767225600.0
+      },
+      {
+       "action": "/api/send",
+       "ok": 0,
+       "ts": 1767225600.0
+      },
+      {
+       "action": "/api/screen",
+       "ok": 1,
+       "ts": 1767225600.0
+      },
+      {
+       "action": "/api/switch",
+       "ok": 0,
+       "ts": 1767225600.0
+      },
+      {
+       "action": "/api/switch",
+       "ok": 0,
+       "ts": 1767225600.0
+      },
+      {
+       "action": "/api/switch",
+       "ok": 1,
+       "ts": 1767225600.0
+      }
+     ],
+     "lines": []
+    },
+    "status": 200
+   },
+   "stdout": []
+  }
+ ]
+}
