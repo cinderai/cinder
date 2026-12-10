@@ -2,6 +2,12 @@ namespace Cinder.Core;
 
 public sealed record Config
 {
+    bool PrintMembers(System.Text.StringBuilder builder)
+    {
+        builder.Append("settings hidden");
+        return true;
+    }
+
     static string? root;
 
     public static string Root
