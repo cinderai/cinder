@@ -78,6 +78,17 @@ public static class ConfigFile
 
     static string Quote(string text) => "\"" + text.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
 
+    public static string Table()
+    {
+        var lines = new List<string>();
+        foreach (var part in Settings.All.Values.GroupBy(s => s.Section))
+        {
+            lines.AddRange(["", "### " + part.Key, "", "| key | default | what it does |", "|---|---|---|"]);
+            lines.AddRange(part.Select(s => Py.F("| `%s` | %s | %s |", s.Name, Settings.Unset(s) is { Length: > 0 } d ? "`" + d + "`" : "empty", s.Help.Replace("|", "\\|"))));
+        }
+        return string.Join('\n', lines.Skip(1)) + "\n";
+    }
+
     public static string Starter()
     {
         var lines = new List<string>

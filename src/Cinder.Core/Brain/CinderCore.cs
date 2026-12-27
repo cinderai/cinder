@@ -163,8 +163,8 @@ public sealed partial class CinderCore : IMessageHandler
     ChannelMode Mode(Incoming msg)
     {
         if (msg.Dm) return ChannelMode.Normal;
-        var mode = Config.Channels.Mode(msg.ChannelId);
-        return msg.ViaVoice && mode != ChannelMode.Off ? ChannelMode.Normal : mode;
+        if (msg.ViaVoice) return Config.Channels.NoCalls(msg.ChannelId) ? ChannelMode.Off : ChannelMode.Normal;
+        return Config.Channels.Mode(msg.ChannelId);
     }
 
     readonly Dictionary<long, List<double>> replied = [];

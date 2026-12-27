@@ -54,6 +54,8 @@ public sealed class ChannelRules
         return Default;
     }
 
+    public bool NoCalls(long channelId) => Above(channelId).Prepend(channelId).Where(named.ContainsKey).Select(id => named[id]).FirstOrDefault() == ChannelMode.Off;
+
     public string Told()
     {
         var parts = new List<string>();

@@ -162,6 +162,8 @@ public sealed class WhereTests
         Assert.NotNull(Make("VOICE_JOIN=off").NoCall(5));
         Assert.NotNull(Make("VOICE_CHANNELS=6").NoCall(5));
         Assert.NotNull(Make("CHANNELS_OFF=5").NoCall(5));
+        Assert.Null(Make("CHANNELS_ONLY=9").NoCall(5));
+        Assert.Null(Make("CHANNELS_DEFAULT=off").NoCall(5));
         var voice = new VoiceManager(r.Platform, connector: (_, _) => throw new InvalidOperationException("dialed"), tapeOff: true) { Refuse = Make("VOICE_CHANNELS=6").NoCall };
         await Assert.ThrowsAsync<VoiceUnavailable>(() => voice.JoinVc(5));
         await Assert.ThrowsAsync<InvalidOperationException>(() => voice.JoinVc(6));

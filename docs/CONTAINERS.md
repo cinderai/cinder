@@ -146,6 +146,19 @@ With Podman write `podman` there, and `-v "$PWD":/out:Z` on Fedora or anything e
 
 Set `WEB_KEY` in `cinder.env` to a long random string. The dashboard is then on `127.0.0.1:8088` of the machine, never on the network by itself. A browser that opens it directly gets "unauthorized", because it wants a reverse proxy with a login in front that adds the key, see [DEPLOY-NOTES.md](DEPLOY-NOTES.md). To use another port, put `CINDER_WEB_PORT=9000` in `container/.env`. `WEB_PORT` and `WEB_BIND` do nothing in a container.
 
+## Change how she behaves
+
+Her name, channels and tools are in `cinder.toml`, which lives in her data volume. Make it, edit a copy and put it back:
+
+```
+docker exec cinder entrypoint.sh config init
+docker cp cinder:/cinder/cinder.toml .
+docker cp cinder.toml cinder:/cinder/cinder.toml
+docker restart cinder
+```
+
+With podman it's the same, just write `podman`. [CUSTOMIZE.md](CUSTOMIZE.md) has examples. Settings in `container/cinder.env` win over that file.
+
 ## When something's off
 
 **It stops and lists things to fix.** Those come from `cinder.env`. Fix them and run it again.

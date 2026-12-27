@@ -144,6 +144,36 @@ public sealed class ConfigFileTests : IDisposable
     }
 
     [Fact]
+    public void The_docs_list_every_setting()
+    {
+        Assert.Contains(ConfigFile.Table(), File.ReadAllText(Path.Join(Repo, "docs/CONFIG.md")));
+        Assert.All(Settings.All.Values, s => Assert.DoesNotContain("\n", s.Help));
+    }
+
+    [Theory]
+    [InlineData("docs/CONFIG.md")]
+    [InlineData("docs/CUSTOMIZE.md")]
+    public void Examples_in_the_docs_are_valid(string doc)
+    {
+        File.WriteAllText(Path.Join(folder, "luna.md"), "You are Luna.");
+        File.WriteAllText(Path.Join(folder, "tone.txt"), "them: hi\nyou: good evening\n");
+        var blocks = System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(Path.Join(Repo, doc)), "```\n(\\[.*?)```", System.Text.RegularExpressions.RegexOptions.Singleline);
+        Assert.NotEmpty(blocks);
+        foreach (System.Text.RegularExpressions.Match m in blocks)
+        {
+            Read(m.Groups[1].Value);
+            var check = new ConfigCheck(Settings.Read(Path.Join(folder, "cinder.env")), root: Fill(folder), displayUp: _ => true);
+            Assert.True(check.Ok, m.Value + check.Summary());
+        }
+    }
+
+    static string Fill(string folder)
+    {
+        foreach (var name in new[] { "persona.md", "appearance.md" }) File.WriteAllText(Path.Join(folder, name), "x");
+        return folder;
+    }
+
+    [Fact]
     public void Model_settings_reach_ollama()
     {
         var c = Config.From(Read("chat_temperature = 0.3\nchat_top_p = 0.8\nchat_repeat_penalty = 1.0\nollama_num_ctx = 4096\nchat_keep_alive = \"-1\"\n").Values);

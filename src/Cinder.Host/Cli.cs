@@ -49,10 +49,15 @@ public static class Cli
         var file = at >= 0 && at + 1 < args.Length ? args[at + 1] : null;
         var verb = args.FirstOrDefault() is { } first && !first.StartsWith("--", StringComparison.Ordinal) ? first : "check";
         var rest = args.Where((a, i) => (at < 0 || i != at && i != at + 1) && !(i == 0 && a == verb)).ToList();
-        if (verb is not ("check" or "show" or "init") || at >= 0 && file == null || rest.Any(a => !(verb == "show" && a == "--changed")))
+        if (verb is not ("check" or "show" or "init" or "table") || at >= 0 && file == null || rest.Any(a => !(verb == "show" && a == "--changed")))
         {
             Console.Error.WriteLine(ConfigUsage);
             return 2;
+        }
+        if (verb == "table")
+        {
+            Console.Write(ConfigFile.Table());
+            return 0;
         }
         var settings = file == null ? Settings.Current ?? Settings.Read() : Settings.Read(file);
         if (verb == "init") return Init(settings);

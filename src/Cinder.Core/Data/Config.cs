@@ -105,7 +105,7 @@ public sealed record Config
     public bool Trusted(long userId) => userId != 0 && (userId == OwnerId || AdminIds.Contains(userId));
 
     public string? NoCall(long channelId) => VoiceJoin == "off" ? "voice calls are turned off here"
-        : VoiceChannels.Count > 0 && !VoiceChannels.Contains(channelId) || Channels.Mode(channelId) == ChannelMode.Off ? "I'm not allowed in that voice channel" : null;
+        : VoiceChannels.Count > 0 && !VoiceChannels.Contains(channelId) || Channels.NoCalls(channelId) ? "I'm not allowed in that voice channel" : null;
 
     public static Dictionary<string, string> ReadEnvFile(string path)
     {

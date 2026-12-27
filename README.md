@@ -83,7 +83,7 @@ Discord gateway / voice (Discord.Net + DAVE)          browser (dashboard, Activi
 | `src/Cinder.Core` | all bot logic, no Discord types; `Py/` holds exact ports of the Python helpers the logic depends on (random, regex, json, string formatting) |
 | `src/Cinder.Discord` | Discord client, voice link, rich presence |
 | `src/Cinder.Web` | dashboard API, Discord Activity, public site, bridge server |
-| `src/Cinder.Host` | `cinder` executable: runs the bot, plus subcommands `config check`, `train`, `avatar`, `activity-dev`, `set-bio-link`, `rpc-serve` |
+| `src/Cinder.Host` | `cinder` executable: runs the bot, plus subcommands `config check`, `config show`, `config init`, `train`, `avatar`, `activity-dev`, `set-bio-link`, `rpc-serve` |
 | `tests/Cinder.Tests` | xUnit suite (ported pytest suite plus C# only tests) |
 | `tests/Cinder.Fakes` | virtual clock / loop and fakes shared by tests and the parity runner |
 | `parity/` | scripted scenarios, recorded Python goldens and helper vectors, see PARITY.md |
@@ -132,9 +132,17 @@ The first run makes `container/cinder.env`. Fill in the token and ids, then run 
 
 ## Configuration
 
-Everything is set in one file, `cinder.env`. Fill in the first block (bot token, server id, your own id, and Ollama if it isn't on the same machine), leave the rest alone, and run `cinder config check`. It lists every problem at once and shows which features are on and why.
+Two files. `cinder.env` has the token, keys and addresses: fill in the first block (bot token, server id, your own id, and Ollama if it isn't on the same machine) and leave the rest. `cinder.toml` is optional and says how she behaves.
 
-[docs/CONFIG.md](docs/CONFIG.md) has the walkthrough, a table of the features and three example setups: a small box without a GPU, one GPU machine, and a bot that uses models on another server. `cinder.env.example` explains every setting, one line each. Hosted models and voices are in [docs/providers.md](docs/providers.md).
+```
+cinder config check    # lists every mistake at once and shows which features are on
+cinder config init     # writes a cinder.toml with everything explained
+cinder config show     # every setting, its value and where it came from
+```
+
+- [docs/CUSTOMIZE.md](docs/CUSTOMIZE.md): give her another name or personality, keep her in a few channels, make her quiet, turn off risky tools, run on a small computer
+- [docs/CONFIG.md](docs/CONFIG.md): the walkthrough, three example setups and a table with every setting
+- [docs/providers.md](docs/providers.md): hosted models and voices
 
 Never commit `cinder.env` or anything under `data/`.
 
