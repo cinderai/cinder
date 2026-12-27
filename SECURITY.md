@@ -1,7 +1,7 @@
 # Security
 
-If you find a security problem in cinder, please don't open a public issue. Use GitHub's private vulnerability reporting instead: go to the Security tab of this repo and click "Report a vulnerability".
+If you find a security problem in cinder, please don't open a public issue. Report it privately on GitHub: go to the Security tab of this repo and click "Report a vulnerability".
 
-What counts: anything that lets someone read or do things they shouldn't, like leaked tokens or secrets, getting past the owner gate or the consent gate, remote code execution, path traversal, or an install script that does something it didn't say it would. Plain bugs, crashes and wrong behavior are normal issues.
+What counts: anything that lets someone read or do things they shouldn't, like leaked tokens or secrets, getting past the owner gate or the consent gate, remote code execution, path traversal, or an install script that does something it didn't say it would. Normal bugs and crashes can go in a regular issue.
 
-This is a small hobby project run by one person. I'll read reports and fix real problems on a best effort basis, with no promised timelines. Please give me a reasonable chance to fix something before you talk about it publicly.
+It's just me working on this as a hobby. I read every report and fix what's real, but I can't promise how fast. Please give me a chance to fix it before you post about it publicly.

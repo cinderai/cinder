@@ -1,15 +1,15 @@
 # Cinder auto-update
 
-A pull-based updater. It runs on the owner's agent VM as a systemd user timer every 5 minutes,
-picks up the newest GitHub release of `cinderai/cinder` on its channel and rolls it out to the bot host over ssh.
+This updates the bot by itself. It runs on my agent VM as a systemd user timer every 5 minutes,
+grabs the newest GitHub release of `cinderai/cinder` on its channel and puts it on the bot host over ssh.
 
-It works this way round because GitHub-hosted runners can't reach the home network, and the bot
-host shouldn't hold GitHub credentials. Only the agent VM talks to GitHub (through `gh`, which is
+It pulls because GitHub's runners can't reach my home network, and I don't want GitHub credentials
+on the bot host. Only the agent VM talks to GitHub (through `gh`, which is
 already logged in there), and only it talks to the bot host (through ssh).
 
-## It is OFF, and that's on purpose
+## It's off on purpose
 
-Everything here ships disabled:
+Nothing here runs until you turn it on:
 
 - `env.example` has `AUTO_UPDATE_ENABLED=0` and the script exits right away unless the env file
   says `1`. `--dry-run` and `--status` still work while it is off, since they don't touch the server.
@@ -17,39 +17,39 @@ Everything here ships disabled:
 - the script refuses to run while `TARGET_SSH`, `TARGET_DIR`, `SERVICE` or `HEALTH_URL` still hold
   the placeholder values from `env.example`.
 
-The reason: this GitHub repo is a **sanitized export** of the real bot. Real names, domains, IDs,
-hosts and paths were replaced with placeholders (the owner is `ned`, domains are `example.com`,
-IDs are fake). A build from this repo is not drop-in deployable on the real server until every
-value that was stripped out is read from the environment or config on that server instead of
-being baked into the code. Rolling it out blindly could start a bot with placeholder settings.
+That's because this repo is a cleaned up export of the real bot. Real names, domains, IDs,
+hosts and paths were swapped for placeholders (the owner is `ned`, domains are `example.com`,
+IDs are fake). You can't just drop a build from here on the real server until every value that got
+stripped out is read from the environment or config over there. Do it blindly and you might start
+a bot with placeholder settings.
 
 ## Check all of this before turning it on
 
-1. **Sanitized values.** Diff a release build against what runs on the server today. Everything
+1. Diff a release build against what runs on the server today. Everything
    that differs because of the export (owner name, guild/channel/user IDs, domains, paths, model
    names) must come from `cinder.env` or files in `data/` on the server, not from the code.
-2. **What the tarball has.** `cinder-linux-x64.tar.gz` is only `dotnet publish` of `Cinder.Host`.
+2. `cinder-linux-x64.tar.gz` is only `dotnet publish` of `Cinder.Host`.
    It has no `ui/`, `persona.md`, `appearance.md`, `look*.txt` or `desktop_apps.json`, which
    `scripts/build.sh` copies in from cinder-ui. `EXCLUDES` keeps the server's copies, so they are
    never deleted, but UI changes never arrive through this updater either.
-3. **EXCLUDES.** Make sure every file and folder in the server's publish folder that is not part
-   of the build is listed (data, env files, logs, anything else the bot writes there). rsync runs
+3. Make sure every file and folder in the server's publish folder that is not part
+   of the build is in `EXCLUDES` (data, env files, logs, anything else the bot writes there). rsync runs
    with `--delete`, so a missing exclude means that file gets deleted.
-4. **Busy checks.** `BUSY_CHECK_n` is `url|jq expression`. The update only goes ahead when every
+4. `BUSY_CHECK_n` is `url|jq expression`. The update only goes ahead when every
    expression prints exactly `false`. Anything else (`true`, `null`, an error, no answer, a login
    page) counts as busy and the update waits for the next tick. Point them at the real dashboard
    JSON for training and the game lease, run each one by hand against the real
    authenticated response, and write them so a missing key gives something other than `false`
    (the examples use `if has(...) then ... else "unknown" end` for that). Auth for the dashboard
    goes in `HTTP_HEADER` in the env file, never in the repo.
-5. **ssh and sudo.** The agent VM needs key-based ssh to `TARGET_SSH`, and that user needs
+5. The agent VM needs key-based ssh to `TARGET_SSH`, and that user needs
    passwordless sudo for exactly `systemctl restart <SERVICE>` (the script uses `sudo -n`). The bot
    host needs `rsync` and `curl`.
-6. **Health.** `HEALTH_URL` must answer 2xx only when the bot is really up. The script waits up to
+6. `HEALTH_URL` must answer 2xx only when the bot is really up. The script waits up to
    `HEALTH_TIMEOUT` seconds (60) for `systemctl is-active` and that URL, and rolls back if not.
-7. **Linger.** User timers only run while the user is logged in unless lingering is on:
+7. User timers only run while the user is logged in unless lingering is on:
    `loginctl enable-linger $USER`.
-8. **Dry run.** `cinder-auto-update --dry-run` with the real env file must show the right host,
+8. `cinder-auto-update --dry-run` with the real env file must show the right host,
    folder and service.
 
 ## Channel
