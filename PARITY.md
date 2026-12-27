@@ -1,38 +1,39 @@
 # Parity
 
-Cinder in C# has to behave exactly like the Python one. Two checks prove it:
+Code that was ported from Python has to behave exactly like the Python bot. Two things check that: the ported pytest suite (xUnit, see PORTING.md), and replaying the same scripted scenarios through both bots and diffing what came out. This file is about the second one.
 
-1. the ported pytest suite (xUnit, see PORTING.md)
-2. replaying the same scripted scenarios through both bots and diffing what came out
-
-This file is about the second one.
+Don't expect a clean run right now. The goldens are Python recordings and the C# bot has moved on since, so most scenarios that go through the brain differ in the ways listed under "What differs now". Run `scripts/parity.sh check` before and after your change and compare the two, a new kind of difference is the thing to look for.
 
 ## Pieces
 
 | piece | where | what |
 |---|---|---|
 | scenarios | `parity/scenarios/NN_name.jsonl` | input: seed rows, fake replies, a timeline of events |
-| recorder | `../cinder-ui/tests/parity/record.py` (Python repo, added files only) | runs a scenario through the real Python Cinder, writes a transcript |
+| recorder | `../cinder-ui/tests/parity/record.py` | runs a scenario through the real Python Cinder, writes a transcript |
 | det helpers | `../cinder-ui/tests/parity/det.py` | virtual clock + event loop, seeded randomness, fakes |
 | goldens | `parity/goldens/NN_name.json` | transcripts the Python bot wrote, committed |
 | runner | `tools/Cinder.Parity` (`cinder-parity`) | runs the same scenario through C# Cinder, writes the same transcript shape |
 | diff | `cinder-parity diff a.json b.json [N]` | first N differences with their path and context |
-| vectors | `parity/vectors/py.json`, `parity/vectors/re.json` | dumped Python behaviour for the Py helpers (random, floats, % format, json, strings, every regex the test suite ran) |
+| vectors | `parity/vectors/*.json` | dumped Python behaviour for unit tests. `parity/vectors/py.json` and `parity/vectors/re.json` cover the Py helpers (random, floats, % format, json, strings, regex calls the test suite ran), the rest are listed in PORTING.md |
 | script | `scripts/parity.sh [prefix]` | records Python goldens fresh (twice, two hash seeds), runs C#, diffs. `parity.sh check [prefix]` skips recording and diffs C# against the committed goldens; `parity.sh record [prefix]` only records |
+
+Recording needs the Python repo's venv at `../cinder-ui/.venv` (`CINDER_PY` points at another checkout). `check` doesn't run Python at all, but the web scenarios still read the `ui/` files from cinder-ui (or `CINDER_UI`).
+
+Plain `scripts/parity.sh` records too and overwrites the goldens, so you usually want `check`.
 
 Nothing in `tests/parity` is named `test_*.py` or `conftest.py`, so pytest never collects any of it.
 
 ## Determinism
 
-Everything that could differ between two runs is pinned. Both sides do exactly this:
+Everything that could differ between two runs is pinned, the same way on both sides:
 
-- **Randomness is CPython's own Mersenne Twister.** C# `PyRandom` is a bit-exact port of `random.Random` (MT19937, `init_by_array` seeding, `random()`, `getrandbits`, `_randbelow`, `choice`, `shuffle`, `sample` with both of its branches, `randint`, `uniform`), checked against vectors from the venv's Python 3.14. The recorder does `random.seed(seed)` on the global instance, so even defaults bound at import time (`rng=random.random`) follow the seed. In C# every module gets the ONE shared `Platform.Random` (Python has one global instance and the call order between modules matters).
-- **Secrets**: `secrets.token_bytes/token_hex/token_urlsafe` and `os.urandom` (so `uuid.uuid4` too) come from a second stream, `random.Random(seed + 1000003)`, one `getrandbits(8)` per byte. C#: `DetSecrets(new PyRandom(seed + 1000003))`.
-- **SQLite `random()`** (`ORDER BY RANDOM()` in vibe.jokes) is overridden on the connection with a third stream, `random.Random(seed + 2000003).getrandbits(64)` as signed 64 bit. C#: `Memory(..., sqlRandom: new PyRandom(seed + 2000003).SqlRandom)`.
-- **Time is virtual.** The clock state is one number, the monotonic value `m` (starts at `mono`, default 1000.0). `time.monotonic()` = `m`, `time.time()` = `start + (m - mono)` (start default 1767225600.0), computed exactly like that in both languages so the floats match bit for bit. A timer's deadline is `m + seconds` at the moment it is scheduled (asyncio: `loop.time() + delay`). `m` only moves when the event loop has nothing ready: the selector is asked to wait a positive timeout, a real 0.5 s poll of the sockets/self-pipe finds nothing, and then `m` jumps to exactly the earliest pending timer's deadline (not `m + timeout`, to avoid rounding). A zero timeout never moves the clock. So `asyncio.sleep(8)` costs no real time and timeouts never fire by accident. Python: the recorder patches `time.time` and `time.monotonic` BEFORE importing any Cinder module (defaults like `clock=time.monotonic` are captured at import) and runs a `SelectorEventLoop` with that selector (tests/parity/det.py). C#: `VirtualClock` + `VirtualLoop` (tests/Cinder.Fakes/Virtual.cs) must follow the same rule: keep `m`, deadline = `m + seconds`, firing sets `m = deadline`, `Time() = Start + (m - Mono)`. Timer ties: Python pops equal deadlines in heap order; avoid two timers with the same deadline in a scenario.
-- **TZ=UTC**, `LANG=C.UTF-8`, `PYTHONHASHSEED=0` for both. parity.sh records every golden a second time with `PYTHONHASHSEED=1`; if the two Python runs differ, set iteration order leaked into the output and the scenario has to be fixed (or the recorder has to sort that spot), because C# can't reproduce Python hash order.
-- **Each scenario runs in its own process** on both sides, so module globals (`web.board`, `progress.WOKE`, caches) start empty.
-- **Env**: `MAINTENANCE_FILE` points at a path that never exists, `MEMORY_REFLECT=0`, nothing is read from cinder.env (the recorder never calls `config.load()` with the default path; the config comes from the scenario).
+- Randomness is CPython's own Mersenne Twister. C# `PyRandom` is a bit-exact port of `random.Random` (MT19937, `init_by_array` seeding, `random()`, `getrandbits`, `_randbelow`, `choice`, `shuffle`, `sample` with both of its branches, `randint`, `uniform`), checked against vectors from Python 3.14. The recorder does `random.seed(seed)` on the global instance, so even defaults bound at import time (`rng=random.random`) follow the seed. In C# every module gets the one shared `Platform.Random` (Python has one global instance and the call order between modules matters).
+- Secrets: `secrets.token_bytes/token_hex/token_urlsafe` and `os.urandom` (so `uuid.uuid4` too) come from a second stream, `random.Random(seed + 1000003)`, one `getrandbits(8)` per byte. C#: `DetSecrets(new PyRandom(seed + 1000003))`.
+- SQLite `random()` (`ORDER BY RANDOM()` in vibe.jokes) is overridden on the connection with a third stream, `random.Random(seed + 2000003).getrandbits(64)` as signed 64 bit. C#: `Memory(..., sqlRandom: new PyRandom(seed + 2000003).SqlRandom)`.
+- Time is virtual. The clock state is one number, the monotonic value `m` (starts at `mono`, default 1000.0). `time.monotonic()` = `m`, `time.time()` = `start + (m - mono)` (start default 1767225600.0), computed exactly like that in both languages so the floats match bit for bit. A timer's deadline is `m + seconds` at the moment it is scheduled (asyncio: `loop.time() + delay`). `m` only moves when the event loop has nothing ready: the selector is asked to wait a positive timeout, a real 0.5 s poll of the sockets/self-pipe finds nothing, and then `m` jumps to exactly the earliest pending timer's deadline (not `m + timeout`, to avoid rounding). A zero timeout never moves the clock. So `asyncio.sleep(8)` costs no real time and timeouts never fire by accident. Python: the recorder patches `time.time` and `time.monotonic` BEFORE importing any Cinder module (defaults like `clock=time.monotonic` are captured at import) and runs a `SelectorEventLoop` with that selector (tests/parity/det.py). C#: `VirtualClock` + `VirtualLoop` (tests/Cinder.Fakes/Virtual.cs) follow the same rule: keep `m`, deadline = `m + seconds`, firing sets `m = deadline`, `Time() = Start + (m - Mono)`. Timer ties: Python pops equal deadlines in heap order; avoid two timers with the same deadline in a scenario.
+- `TZ=UTC`, `LANG=C.UTF-8`, `PYTHONHASHSEED=0` for both. parity.sh records every golden a second time with `PYTHONHASHSEED=1`; if the two Python runs differ, set iteration order leaked into the output and the scenario has to be fixed (or the recorder has to sort that spot), because C# can't reproduce Python hash order.
+- Each scenario runs in its own process on both sides, so module globals (`web.board`, `progress.WOKE`, caches) start empty.
+- Env: `MAINTENANCE_FILE` points at a path that never exists, `MEMORY_REFLECT=0`, nothing is read from cinder.env (the recorder never calls `config.load()` with the default path; the config comes from the scenario).
 
 ## Scenario format
 
@@ -56,7 +57,7 @@ One JSON object per line. `kind` says what it is. Lines run top to bottom; every
 - `memory`: a call on `Memory` by its Python name, positional `args`, keyword `kwargs` (C# maps `snake_case` to `PascalCase` method and `camelCase` parameter by reflection).
 - `sql`: raw statement on the scenario DB.
 - `surface`: how the fake Discord answers `restricted_channel`, `standing` and `voice_channel_of`.
-- `llm`: appended to the ONE scripted LLM queue. The brain, the decider, rescue and reflection all share it in call order, like production shares one Ollama client. A `reply` is returned as is; an `error` line raises that error class with that message. An empty queue raises `LLMError("script ran out")`.
+- `llm`: appended to the one scripted LLM queue. The brain, the decider, rescue and reflection all share it in call order, like production shares one Ollama client. A `reply` is returned as is; an `error` line raises that error class with that message. An empty queue raises `LLMError("script ran out")`.
 - `deepseek`: answers for `think_deeper`, in order (default `"forty two"`).
 - `image`: results for `image.generate`, in order: `{"bytes_text":"png-bytes"}` (default) or an `error`. `progress()` always returns None.
 
@@ -160,11 +161,11 @@ det.Live answers: text_channels `[{"id":"10","name":"general","kind":"text"}]`, 
 
 ## C# runner
 
-`cinder-parity run <scenario.jsonl> <out.json>` builds the C# objects the same way record.py builds the Python ones (same constructor arguments, same fakes from `tests/Cinder.Fakes`), runs the events on `VirtualLoop`, and writes the transcript. Events whose C# side isn't ported yet write `{"result": {"not_ported": "<what>"}}`, so the diff shows exactly where parity is still missing.
+`cinder-parity run <scenario.jsonl> <out.json>` builds the C# objects the same way record.py builds the Python ones (same constructor arguments, `VirtualClock` and `VirtualLoop` from `tests/Cinder.Fakes`, recording fakes in the runner itself), runs the events, and writes the transcript. If C# code throws `NotImplementedException`, the step's result is `{"not_ported": "<what>"}` and the run goes on. Nothing in `src/` does at the moment.
 
 `cinder-parity diff <golden.json> <ours.json> [N=20]` walks both JSON trees and prints the first N differences as `path: python=... csharp=...`, with the step's event above each one.
 
-`cinder-parity all <scenario dir> <golden dir> <out dir>` runs every scenario (each in its own process) and diffs.
+`cinder-parity all <scenario dir> <golden dir> <out dir>` runs every scenario (each in its own process) and diffs. It wants the files byte for byte the same and prints the first 8 differences of each one that isn't. Put a name prefix at the end to only run some of them. Exit code 1 means something differs.
 
 ## Adding a scenario
 
@@ -173,47 +174,61 @@ det.Live answers: text_channels `[{"id":"10","name":"general","kind":"text"}]`, 
 3. `scripts/parity.sh check NN_what` runs C# and diffs against it
 4. commit the scenario and the golden together
 
-Porters add scenarios for their own area (P6/P7 for the Discord and voice paths need fake guild/member objects in both fakes; extend the event table here when you add a new event type, and add the same event to `record.py` and the C# runner in the same commit).
+When you port or change something the brain, the gate, voice or the dashboard does, add a scenario for it. A new event type goes into `record.py` (or `record_voice.py`), the C# runner and the event table above in the same change. Discord and voice events need their fake guild, member or link objects in both sets of fakes.
 
-## Known gaps
+## What differs now
 
-- FTS5 ranking: Python's sqlite is 3.46.1, the C# bundle is 3.53.3. bm25 hasn't changed between them, the schema test and the memory tests pass, but `ORDER BY rank` ties could in theory break differently. Any search scenario that diffs on order is a real finding.
-- Astral letters and digits (math alphanumerics like `\U0001D41A`) count as `\w`/`\d` in `Py.Re` like in Python (P2 added the astral ranges from the 16.0 tables); `parity/vectors/p2.json` checks ~1000 adversarial strings against 89 patterns.
-- `Py.Re` turns negated character classes and `.` into code point aware groups (a surrogate pair is one character, like in Python). Lone surrogates don't match a negated class.
-- aiohttp vs Kestrel: Cinder.Web never lets ASP.NET write a body, cookie or error page itself. Bodies come from `Py.JsonDumps`, `Set-Cookie` is written as a raw header copied from the golden, 404/405 come from `Router` (`404: Not Found`, `405: Method Not Allowed`). Headers we don't compare (`Date`, `Server`, `Content-Length`) are free to differ.
+The main ones, there can be more:
+
+- The C# db dump has an extra `activity_hours` table and extra `gate_state` rows (`activity_backfill`, `th:...` tool stats). Python has neither, so this alone makes nearly every message scenario different.
+- C# waits 1.5 s (`CinderCore.Settle`) before it answers someone if other people were just talking in the channel, in case they ask her something too. Timestamps after that are 1.5 s later in some scenarios.
+- System prompts and notes in the LLM messages have changed, and so has the tool list she gets offered (`stage_screen`, `set_outfit` and the rest below).
+- The dashboard's training threshold is 10000 messages in C# and 300 in Python (`TRAIN_MIN_MESSAGES` overrides both). The dashboard also has newer switches and commands, and its watch status has `eyes`, `open` and `block` fields.
+- The goldens have her old voice behaviour, before the rules under "Voice turns and name use".
+- A few scenarios end up with a different number of log entries or LLM messages because of all that.
+
+Small things that aren't about new features:
+
+- FTS5 ranking: Python's own sqlite can be older than the C# bundle (3.53.3). bm25 is the same as far as I know and the memory tests pass, but `ORDER BY rank` ties could in theory break differently. Look into any search scenario that differs on order.
+- Astral letters and digits (math alphanumerics like `\U0001D41A`) count as `\w`/`\d` in `Py.Re` like in Python. `parity/vectors/p2.json` checks about 1000 nasty strings against 97 patterns.
+- `Py.Re` turns negated character classes and `.` into code point aware groups (a surrogate pair is one character, like in Python), and a match can't start in the middle of a pair. Lone surrogates don't match a negated class.
+- aiohttp vs Kestrel: Cinder.Web never lets ASP.NET write a body, cookie or error page itself. Bodies come from `Py.JsonDumps`, `Set-Cookie` is written as a raw header in Python's format, 404/405 come from `Router` (`404: Not Found`, `405: Method Not Allowed`). Headers we don't compare (`Date`, `Server`, `Content-Length`) are free to differ.
 
 ## Avatar face layer (C# only, on purpose)
 
-The avatar events differ from Python by design: `FaceDirector` (src/Cinder.Core/Avatar) reads every reply, spoken part and directed incoming message and sends extra `emotion`, `listening` and `emote` events, and `speak.emotion` comes from the classifier instead of only `[tag]`/mood. No golden changes: the parity recorders don't capture avatar events, the rig bus has no viewers, and the layer uses its own seeded rng (never `Rng.Global`) and prints nothing. Every scenario still matches. `Tools.CleanText` now strips inline face markers like `[smug]` (never in any scenario), so a scenario whose fake LLM writes one would differ in the sent text. One existing test changed: `AvatarTests.Core_thinks_before_the_llm` now allows `listening`/`emotion` before `thinking`.
+The avatar events differ from Python by design. `FaceDirector` (src/Cinder.Core/Avatar) reads every reply, spoken part and directed incoming message and sends extra `emotion`, `listening` and `emote` events, and `speak.emotion` comes from the classifier instead of only `[tag]`/mood.
+
+The recorders don't capture avatar events, the layer has its own seeded rng (never `Rng.Global`) and it prints nothing, so it can't move a golden by itself. The one way it can show up: `Tools.CleanText` strips inline face markers like `[smug]`, so a scenario whose fake LLM writes one would differ in the sent text. None do. `AvatarTests.Core_thinks_before_the_llm` allows `listening`/`emotion` before `thinking` because of this layer.
 
 ## Voice turns and name use (C# only, on purpose)
 
-Voice now differs from Python by design, and the goldens for 90-93 were recorded from C# (not Python) after the change:
+Live voice is where C# is furthest from Python.
 
 - Whisper junk (empty, "you", "Thank you.", music/noise tags, bare fillers like "mm-hmm" or "oh. oh.") is dropped before it becomes a turn. Three junk lines in a row mark the speaker as background noise, so their mic no longer holds her replies or barges in.
-- Directed-ness is decided once, in `VoiceManager.Directed`: she is named (vocative, see below), only one human is in the call, the same speaker named her in the last 8 s, or within 12 s after her line the person she answered (or anyone in a 2-person call, or a line about "you/she/her") talks. Everything else reaches the core as listen-only, so undirected chatter never runs the LLM (the voice decider is not called from live voice any more; she can still speak up on her own through the initiative path).
-- Directed lines go through `VoiceQueue`: one brain turn at a time, lines from the same speaker merge, at most 2 waiting (oldest dropped), lines older than 25 s dropped, two people within 8 s get a brief answer each.
-- A reply is only stale when the same speaker said something newer to her or it is older than 25 s (the "two other people talked" rule is gone), and a newer reply only replaces a waiting reply to the same speaker.
-- Per-turn timing has queue and hold parts, and every drop logs `dropped: <reason>`.
-- `Incoming.Called` (set only by `CinderClient.Heard`) turns on the voice answer rules in `CinderCore`: `CalledNote` instead of `VoiceNote`, one retry with a nudge on empty output, then a short line from `VoiceAcks`. Scenarios never set it, so 06, 33, 63 and 68 still match Python.
-- Text: `NameUse.Read` (src/Cinder.Core/Brain/NameUse.cs, all word lists in one place) decides whether "cinder" in a message calls her or talks about her ("cinder is funny", "tell cinder", "cinder's voice"). Only a call, an @mention or a reply to her counts as direct; a third-person mention goes through the normal chime path. The owner gets the softer read on unclear lines. Every existing core scenario still matches.
-- The packets line shows real DAVE state from Discord.Net (`dave v1 ready=True users=.. ok=.. plain=.. failed=..` or `dave off, plain audio`), and the dashboard `dave` object has `on`, `version`, `text` and the real counters.
+- `VoiceManager.Directed` decides once if a line is for her. Being called by name always counts, and being talked about never does. After that she skips very short lines, and everything else while she's at her replies-per-minute limit. What's left is for her if only one human is in the call, if the same speaker called her in the last 8 s, or if it's the person she just answered: within 7 s for anything, within 25 s for a line of 3 or more words, as long as nobody else spoke in between. A question of 4 or more words from the owner counts too when nobody else is talking.
+- Everything else reaches the core as listen-only, so undirected chatter never runs the LLM. The voice decider isn't called from live voice any more. She can still speak up on her own through the initiative path.
+- Directed lines go through `VoiceQueue`: one brain turn at a time, lines from the same speaker merge, at most 2 waiting (oldest dropped), lines older than 14 s dropped, and two people within 8 s get a brief answer each.
+- A reply is stale when the same speaker said something newer to her (3 or more words, or a question) or when more than 14 s passed since she picked up the line. A newer reply only replaces a waiting reply to the same speaker.
+- The per-turn timing line has queue and hold parts, and drops log `dropped: <reason>`.
+- `Incoming.Called` (set by `CinderClient.Heard` and the dashboard simulator) turns on the voice answer rules in `CinderCore`: `CalledNote` instead of `VoiceNote`, one retry with a nudge on empty output, then a short line from `VoiceAcks`. The runner never sets it from a scenario.
+- In text, `NameUse.Read` (src/Cinder.Core/Brain/NameUse.cs, all word lists in one place) decides whether "cinder" in a message calls her or talks about her ("cinder is funny", "tell cinder", "cinder's voice"). Only a call, an @mention or a reply to her counts as direct, a third-person mention goes through the normal chime path. The owner gets the softer read on unclear lines.
+- The packets line shows real DAVE state from Discord.Net (`dave v1 ready=True users=.. ok=.. plain=.. failed=.. missing_key=..`, or `dave off, plain audio`), and the dashboard `dave` object has `on`, `version`, `text` and the real counters.
 
 ## Screen share in the Activity (C# only, on purpose)
 
-Python answered "share your screen" / "go live" with an 8 s clip and the line "Discord doesn't let bots go live". C# shows her desktop live in the Cinder Activity instead (`src/Cinder.Core/Tools/ScreenShare.cs`, seam `ScreenShare.Stage` set by `WebApp.StartWeb`):
+Python answers "share your screen" / "go live" with an 8 s clip and a line saying Discord doesn't let bots go live. C# shows her desktop live in the Cinder Activity (`src/Cinder.Core/Tools/ScreenShare.cs`, seam `ScreenShare.Stage` set by `WebApp.StartWeb`):
 
-- new tool `stage_screen` (`on`, default true; false hides) at the end of `Tools.Schemas()`, offered by its own `Tools.Extras` entry (`ScreenShare.Offer`), allowed in voice. Also added to `leadToolNames` and `ToolTalk`. `Activity.Handlers()` is gone, the handler lives in `Tools`.
-- `CinderCore.VoiceRequest` checks `ScreenShare.Ask` before `ClipAsk`/`ShotAsk`. With a stage wired it decides (activity off / the owner's switch off / nobody in voice / live), turns her switch on only when someone can watch, and adds a note that points to the activity button, Screen tab. With no stage (the parity runner) it falls through to the old clip, minus the "can't go live" line.
-- her switch hides itself after 5 min with nobody watching (no frame requests and no open activity view) or 30 min with no window change (`Stage.AloneOff`/`IdleOff`, `Activity.Sweeper` every 30 s). The owner switch is never touched.
-- new slash subcommand `/cinder activity on|off|screen on|off|status` (owner only).
+- The tool is `stage_screen` (`on`, default true; false hides), offered by its own `Tools.Extras` entry (`ScreenShare.Offer`) and allowed in voice. It's in `leadToolNames` and `ToolTalk` too.
+- `CinderCore.VoiceRequest` checks `ScreenShare.Ask` before `ClipAsk`/`ShotAsk`. With a stage wired it picks one of: activity off, the owner's switch off, nobody in voice, live. It only turns her switch on when someone can watch, and adds a note that points to the activity button, Screen tab. With no stage (the parity runner) it falls through to the old clip, minus the "can't go live" line.
+- Her switch hides itself after 5 min with nobody watching (no frame requests and no open activity view) or 30 min with no window change (`Stage.AloneOff`/`IdleOff`, `Activity.Sweeper` every 30 s). The owner switch is never touched.
+- `/cinder activity on|off|screen on|off|status` is owner only.
 
-Tests that compare with Python leave the additions out on purpose: `Tool_schemas_match_python_bytes` hashes the schemas without `stage_screen`, `Slash_tree_matches_python` drops `activity`, the `TOOL_TALK`, `LEAD_TOOL` and `EXTRAS` vectors skip it, `AgentTests.System_prompt` counts `stage_screen` in its tool total. Goldens re-recorded from C# for this (only the tool lists changed): `61_nudge` (full schema list) and `81_web_controls` (`/api/tools`); both now carry `stage_screen` and master's `set_background`. No scenario asks for a screen share, so no other golden moved for this. Still differing after the merge and not from this change: `06_join_vc`/`33_voice_wish_typo` (only the owner can make her leave), `80`/`83`/`84` (newer Python ui pages), `85`/`86` (watch `open`/`block` fields).
+Tests that compare with Python leave the C#-only tools and commands out: `Tool_schemas_match_python_bytes` filters them before hashing, `Slash_tree_matches_python` drops `activity`, and the `TOOL_TALK`, `LEAD_TOOL` and `EXTRAS` vector checks skip them. `AgentTests.System_prompt` counts every tool, so its number goes up when you add one.
 
 ## Outfits (C# only)
 
-28 names now (6 recolors and 21 new garments, art in /srv/cinder/avatar/base-<name>.png, registered in atlas.json `outfits`). Python never had set_outfit, so there is nothing to match. Auto picks look at mood, hour and the room (Outfits.Auto), Resolve prefers the new garment names over colour words ("black turtleneck" is turtleneck). Names are 3 to 16 lowercase letters because the thumbnail route and Resolve strip everything else.
+There are 27 names (6 recolors and 21 garments, art in /srv/cinder/avatar/base-<name>.png, registered in atlas.json `outfits`). Python never had `set_outfit`, so there's nothing to match. Auto picks look at mood, hour and the room (`Outfits.Auto`), and `Resolve` prefers garment names over colour words ("black turtleneck" is turtleneck). Names are 3 to 16 lowercase letters because the thumbnail route and `Resolve` strip everything else.
 
 ## Steam, Roblox and Minecraft (C# only)
 
-Tools steam_status, steam_search, steam_install, steam_launch, steam_stop, steam_uninstall, game_session, launcher_status, launcher_install, launcher_launch, launcher_stop and the slash commands steam and game have no Python equivalent. The pinned vector tests filter them out like set_outfit and stage_screen. Docs: docs/steam.md, docs/launchers.md.
+The tools `steam_status`, `steam_search`, `steam_install`, `steam_launch`, `steam_stop`, `steam_uninstall`, `game_session`, `launcher_status`, `launcher_install`, `launcher_launch` and `launcher_stop` have no Python equivalent, and neither do the slash commands `steam` and `game`. The pinned vector tests filter them out like `set_outfit` and `stage_screen`. Docs: docs/steam.md, docs/launchers.md.

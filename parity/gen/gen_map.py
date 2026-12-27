@@ -166,7 +166,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "*.py"))):
                         name += "Re" if "compile" in ast.dump(node.value) or "words" in ast.dump(node.value) else "Set"
                     rows.append((mod, t.id, "%s.%s" % (home, name), f, who))
 
-print("| Python | name | C# | file | owner |")
-print("|---|---|---|---|---|")
-for mod, name, target, f, who in rows:
-    print("| %s.py | `%s` | `%s` | %s | %s |" % (mod, name, target, f, who))
+print("| Python | name | C# | file |")
+print("|---|---|---|---|")
+for row in rows:
+    print("| %s.py | `%s` | `%s` | %s |" % row[:4])
