@@ -2,7 +2,7 @@
 
 Games, mods, browser extensions and other apps can connect to Cinder and let her act through them.
 The wire protocol is the Neuro-sama game SDK API (https://github.com/VedalAI/neuro-sdk, see `API/SPECIFICATION.md`
-there). Any integration written for that SDK should work after you point it at Cinder's port; it needs no special
+there). Cinder is not affiliated with or endorsed by Vedal or the Neuro-sama project, the protocol is only used for compatibility. Any integration written for that SDK should work after you point it at Cinder's port; it needs no special
 handling. Her own desktop control (desktop_* tools, game sessions) still works and is the fallback for anything
 that has no integration.
 

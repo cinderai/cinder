@@ -35,14 +35,5 @@ need it, and `main` for anything else.
 
 The dashboard, avatar, activity, scene, site, shell and Kestrel tests read files from a
 `cinder-ui` checkout next to this repo (`../cinder-ui/ui`, `desktop_apps.json`, the avatar fixture).
-cinder-ui is private, so CI needs a read-only deploy key to check it out:
-
-1. `ssh-keygen -t ed25519 -N "" -C cinder-ci-read -f key` in an empty temp folder
-2. cinder-ui -> Settings -> Deploy keys -> Add, paste `key.pub`, leave write access off
-3. `gh secret set CINDER_UI_DEPLOY_KEY -R cinderai/cinder < key`
-4. `gh secret set CINDER_UI_DEPLOY_KEY -R cinderai/cinder --app dependabot < key` (Dependabot PRs
-   don't see normal Actions secrets)
-5. delete both key files
-
-Without the secret CI still runs, but skips the tests listed in `scripts/ci-needs-ui.txt` and says
-so in a warning on the run.
+CI checks cinder-ui out normally. While cinder-ui is private that checkout fails and CI carries on, skipping
+the tests listed in `scripts/ci-needs-ui.txt` with a warning on the run. Once cinder-ui is public they run.

@@ -22,7 +22,6 @@ jobs:
       DOTNET_NOLOGO: "1"
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
       DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
-      HAS_UI_KEY: ${{ secrets.CINDER_UI_DEPLOY_KEY != '' }}
     defaults:
       run:
         working-directory: cinder
@@ -31,14 +30,17 @@ jobs:
         with:
           path: cinder
       - name: Check out cinder-ui next to it
-        if: env.HAS_UI_KEY == 'true'
+        id: ui
+        continue-on-error: true
         uses: actions/checkout@v4
         with:
           repository: cinderai/cinder-ui
           ref: ${{ contains(fromJSON('["dev", "beta", "main"]'), github.base_ref || github.ref_name) && (github.base_ref || github.ref_name) || 'main' }}
           path: cinder-ui
-          ssh-key: ${{ secrets.CINDER_UI_DEPLOY_KEY }}
           persist-credentials: false
+      - name: Say whether cinder-ui came along
+        run: |
+          if [ "${{ steps.ui.outcome }}" = success ]; then echo "cinder-ui checked out"; else echo "::warning::cinder-ui is not readable (still private?), skipping the tests that need it"; fi
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
@@ -53,7 +55,7 @@ jobs:
         run: dotnet build Cinder.sln -c Release --no-restore
       - name: Test
         run: |
-          if [ "$HAS_UI_KEY" != true ]; then
+          if [ ! -d ../cinder-ui/ui ]; then
             export TEST_SKIP_FILE=scripts/ci-needs-ui.txt
           fi
           bash scripts/ci-test.sh
