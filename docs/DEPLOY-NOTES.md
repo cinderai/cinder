@@ -55,7 +55,13 @@ RestartPreventExitStatus=78
 WantedBy=multi-user.target
 ```
 
-Exit code 78 means a setting in the env file is wrong, so systemd shouldn't keep retrying. `cinder config check --env /srv/cinder/cs/cinder-cs.env` says which one. Settings in the unit win over a `cinder.env` in `CINDER_ROOT`, but anything only that second file sets counts too.
+Exit code 78 means a setting in the env file is wrong, so systemd shouldn't keep retrying. The service log says which one. Settings in the unit win over a `cinder.env` in `CINDER_ROOT`, but anything only that second file sets counts too. To check the same mix by hand before a restart:
+
+```
+cd /srv/cinder/cs
+set -a; . ./cinder-cs.env; CINDER_ROOT=/srv/cinder/app; CINDER_UI=/srv/cinder/cs/ui; set +a
+./cinder config check
+```
 
 The publish folder also needs `libdave.so` (DAVE voice encryption) and a `libopus.so` symlink to the system libopus. Restarting drops her from voice; check the dashboard's voice state before restarting.
 

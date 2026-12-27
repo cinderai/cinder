@@ -19,10 +19,10 @@ LOCAL_MODEL=qwen3:8b
 Then test the file:
 
 ```
-cinder config check
+./cinder config check
 ```
 
-It lists everything that's wrong in one go, says what to do about it, and shows which features are on or off and why. It never prints tokens or keys. If the file is somewhere else, use `cinder config check --env /path/to/cinder.env`. On the Python side the same check is `python config.py --check`, which also looks at the voice, picture and training files. On a machine that only runs the services, add `--services`.
+It lists everything that's wrong in one go, says what to do about it, and shows which features are on or off and why. It never prints tokens or keys. If the file is somewhere else, use `./cinder config check --env /path/to/cinder.env`. On the Python side the same check is `python config.py --check`, which also looks at the voice, picture and training files. On a machine that only runs the services, add `--services`.
 
 She runs the same check when she starts. Lines marked `fix` stop her with exit code 78. Lines marked `note` don't: she uses the default for that setting and carries on.
 
@@ -138,4 +138,4 @@ These cover every setup above. Anything else can be left out.
 - dashboard: `WEB_KEY`, `WEB_PORT`, `WEB_BIND`, `BASE_PATH`, `WEB_OWNER_USER`
 - public site: `SITE_HOST`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_REDIRECT_URI`
 
-After writing the file, run `cinder config check --env <file>`. Exit code 0 means she can start, 78 means something needs fixing.
+Once the files from `cinder-ui` are in `CINDER_ROOT`, run `./cinder config check --env <file>`. Before that it reports a missing `persona.md`. Exit code 0 means she can start, 78 means something needs fixing.
