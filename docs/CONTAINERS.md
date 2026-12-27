@@ -71,28 +71,39 @@ Run the Podman line again after a driver update.
 
 ## With compose
 
-`container/compose.yaml` works with both. `prepare` makes `cinder.env` and copies the cinder-ui files the build needs, so run it once before the first start and again after an update.
+`container/compose.yaml` works with both. `prepare` makes `cinder.env` and copies the cinder-ui files the build needs, so run it before the first start and again after an update.
 
 ```
 sh container/run.sh prepare
+```
+
+Fill in `container/cinder.env`, then check it. Compose keeps restarting her if the file is wrong, so don't skip this:
+
+```
+sh container/run.sh config-check
+```
+
+Then start her with Docker:
+
+```
 docker compose -f container/compose.yaml up -d --build
 ```
 
+or with Podman:
+
 ```
-sh container/run.sh prepare
 podman compose -f container/compose.yaml up -d --build
 ```
 
 `podman compose` needs `podman-compose` or `docker-compose` installed. Ollama and Whisper are profiles:
 
 ```
-sh container/run.sh prepare --ollama --whisper
 docker compose -f container/compose.yaml --profile ollama --profile whisper up -d --build
 docker exec cinder-ollama ollama pull qwen3:8b
 docker exec cinder-ollama ollama pull qwen2.5vl:3b
 ```
 
-If `cinder.env` was there before you added them, set `OLLAMA_URL=http://ollama:11434` and `WHISPER_URL=http://whisper:7871` in it yourself. For a GPU, add `-f container/gpu.docker.yaml` or `-f container/gpu.podman.yaml` after the first `-f`.
+Set `OLLAMA_URL=http://ollama:11434` and `WHISPER_URL=http://whisper:7871` in `cinder.env` to use them. Compose takes the speech model from `container/.env` (`WHISPER_MODEL=base`), while `run.sh` reads it from `cinder.env`. For a GPU, add `-f container/gpu.docker.yaml` or `-f container/gpu.podman.yaml` after the first `-f`.
 
 Use either compose or `run.sh`, not both at once. They share the container name and the volumes.
 
@@ -109,7 +120,7 @@ systemctl --user start cinder
 loginctl enable-linger
 ```
 
-From then on she's `systemctl --user status cinder` and `journalctl --user -u cinder -f`, and her settings are the copy in `~/.config/containers/systemd/cinder.env`. This runs the bot alone, without the Ollama and Whisper containers. It needs Podman 4.7 or newer.
+From then on she's `systemctl --user status cinder` and `journalctl --user -u cinder -f`, and her settings are the copy in `~/.config/containers/systemd/cinder.env`. This runs the bot alone, without the Ollama and Whisper containers. It needs Podman 4.9 or newer.
 
 ## What gets kept
 
