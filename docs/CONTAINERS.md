@@ -1,6 +1,6 @@
 # Running Cinder in a container
 
-This runs the bot in Docker or Podman, with nothing else installed on the machine. A container has no screen, so her desktop, games, avatar and browser bridge are off. Chat, memory, voice calls, web search and the dashboard work the same.
+You can run her in Docker or Podman without installing anything else on the machine. A container has no screen, so her desktop, games, avatar and browser bridge are off. Chat, memory, voice calls, web search and the dashboard work the same.
 
 You need a 64-bit Intel or AMD machine, git, and either Docker or Podman. Podman works without root.
 
@@ -37,12 +37,11 @@ Every rebuild leaves the old image behind, a few GB each time. `docker image pru
 
 ## Where the models run
 
-She needs a chat model from somewhere:
+She needs a chat model from somewhere. On a small server a hosted API is the easy way, set `LLM_PROVIDER` and `LLM_API_KEY` in `cinder.env` (see [providers.md](providers.md)).
 
-- **A hosted API.** Set `LLM_PROVIDER` and `LLM_API_KEY` in `cinder.env`, see [providers.md](providers.md). This is the easy one for a small server.
-- **Ollama in a container.** `sh container/run.sh --ollama` starts it next to her and downloads the models named in `cinder.env`.
-- **Ollama on this machine.** That's what the file points at to begin with, as `http://host.docker.internal:11434`. Ollama only listens on 127.0.0.1 by default and a container can't reach that, so start it with `OLLAMA_HOST=0.0.0.0` and keep port 11434 closed to the outside.
-- **Ollama on another machine.** Set `OLLAMA_URL` to its address.
+`sh container/run.sh --ollama` runs Ollama in a container next to her and downloads the models named in `cinder.env`.
+
+If Ollama is already on this machine, the file points at it to begin with, as `http://host.docker.internal:11434`. It only listens on 127.0.0.1 by default and a container can't reach that, so start it with `OLLAMA_HOST=0.0.0.0` and keep port 11434 closed to the outside. For Ollama on another machine, set `OLLAMA_URL` to its address.
 
 For voice calls add `--whisper`, which runs speech to text in a container. It's fine on a CPU. Her own voice needs `TTS_PROVIDER` (a hosted API) or the tts service from cinder-ui on a machine `TTS_URL` points at. Pictures work the same way with `IMAGE_PROVIDER` or `IMAGE_URL`.
 

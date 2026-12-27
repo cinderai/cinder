@@ -1,55 +1,55 @@
 # Smooth view of her desktop (Selkies)
 
-Nothing here is installed on cinder-host yet. Code is on branch `sel` of cinder-cs, install script `scripts/selkies-her-desktop.sh`, page in the Python repo `ui/screen.*`.
+The install script is `scripts/selkies-her-desktop.sh` and the page is `ui/screen.*` in the Python repo.
 
 ## What it is
 
-Her confined desktop `:2` (Xorg nvidia now, Xvfb if rolled back) gets a second Selkies instance, `cinder-selkies.service`. It exists only while a Take control session runs. The old 3 fps JPEG overlay stays as the fallback ("Basic view").
+Her confined desktop `:2` (Xorg nvidia now, Xvfb if rolled back) gets a second Selkies instance, `cinder-selkies.service`, which only exists while a Take control session is running. The old 3 fps JPEG overlay is still there as the fallback ("Basic view").
 
 ```
 browser -> reverse proxy Caddy (/cinder*, owner-only auth, adds X-Cinder-Key) -> bot :8097
         -> ScreenProxy (C#, owner + key + control active) -> 127.0.0.1:8083 selkies -> :2
 ```
 
-No Caddy change. `/cinder*` already goes to the bot with owner auth, and Caddy's `reverse_proxy` upgrades websockets by itself.
+No Caddy change needed, `/cinder*` already goes to the bot with owner auth, and Caddy's `reverse_proxy` upgrades websockets by itself.
 
 ## How media reaches the browser
 
-This Selkies build (0.0.0-dev, pixelflux) defaults to `--mode websockets`: H.264 access units go over one WebSocket and the browser decodes them with WebCodecs. cinder-host's own desktop (`desktop.example.net/selkies/`) already works that way through Caddy and the Cloudflare tunnel, with no TURN and no UDP port. The unit pins `--mode websockets --enable-dual-mode false`, so WebRTC can never be picked. Nothing needs a UDP rule.
+This Selkies build (0.0.0-dev, pixelflux) defaults to `--mode websockets`, where H.264 access units go over one WebSocket and the browser decodes them with WebCodecs. cinder-host's own desktop (`desktop.example.net/selkies/`) already works like that through Caddy and the Cloudflare tunnel, with no TURN and no UDP port. The unit pins `--mode websockets --enable-dual-mode false`, so WebRTC can never get picked and no UDP rule is needed.
 
-The bot's Kestrel has a raw hook in front of the router (`Kestrel.Start(..., raw:)`, `ScreenProxy.Handle`) for `<base>/screen/s/*` (so `/cinder/screen/s/`). It does the checks the router would have done, because it bypasses `Guard` and `OwnerGate`:
+The bot's Kestrel has a raw hook in front of the router (`Kestrel.Start(..., raw:)`, `ScreenProxy.Handle`) for `<base>/screen/s/*` (so `/cinder/screen/s/`). It skips `Guard` and `OwnerGate`, so it does the router's checks itself:
 
 1. `X-Cinder-Key` digest equals the dashboard key, else 401.
 2. `Remote-User` is the owner (same owner check as the dashboard), else 403.
 3. `RemoteControl.IsActive`, else 409.
 4. The stream is up, else 503.
 5. GET and HEAD only. `/api/*` is refused except `/api/websockets` and `/api/turn` (file, upload, print and apps endpoints never reach selkies).
-6. WebSocket: the browser `Origin` host must equal the `Host` header (cross-site refused), max 3 viewers, the proxy then sets `Origin: http://127.0.0.1:8083` itself so selkies' same-origin guard passes. Subprotocols pass through.
+6. WebSocket: the browser `Origin` host has to equal the `Host` header (cross-site is refused), max 3 viewers, and the proxy then sets `Origin: http://127.0.0.1:8083` itself so selkies' same-origin guard passes. Subprotocols pass through.
 
-`GET /` is rewritten to add `<style id="cs-hide">` (hides Selkies' `.toggle-handle` and `.stream-strip`) and goes out with `Accept-Encoding: identity` upstream. Selkies' own `frame-ancestors 'self'` stays, the dashboard's `DENY` headers are not applied to the proxied client (they would blank it).
+`GET /` gets rewritten to add `<style id="cs-hide">` (hides Selkies' `.toggle-handle` and `.stream-strip`) and goes upstream with `Accept-Encoding: identity`. Selkies' own `frame-ancestors 'self'` stays. The dashboard's `DENY` headers aren't applied to the proxied client since they'd blank it.
 
 ## The wrapper page
 
-`<base>/screen` (owner only, served by `Dash.ScreenPage`, files `ui/screen.html|css|js`): slim top bar with Back, session time left, Selkies, Fullscreen, +15 min, Basic view, End control, then an iframe filling the rest of the window (`100dvh`, wraps on phones). It opens only when `/api/control` says active and `screen.up`; otherwise it says why and goes to the basic view (`/cinder/?basic=1`). It polls every 5 s and shows "Control isn't running" when the session ends.
+`<base>/screen` (owner only, served by `Dash.ScreenPage`, files `ui/screen.html|css|js`) is a slim top bar with Back, session time left, Selkies, Fullscreen, +15 min, Basic view and End control, then an iframe filling the rest of the window (`100dvh`, wraps on phones). It only opens when `/api/control` says active and `screen.up`, otherwise it says why and goes to the basic view (`/cinder/?basic=1`). It polls every 5 s and shows "Control isn't running" when the session ends.
 
-The Selkies button toggles the menu. The wrapper owns the iframe (same origin), so it disables the `cs-hide` style and taps Selkies' own sidebar handle with pointer events to open the drawer, and the reverse to close it. Closing the drawer by hand turns the button off too.
+The Selkies button toggles the menu. The wrapper owns the iframe (same origin), so to open the drawer it disables the `cs-hide` style and taps Selkies' own sidebar handle with pointer events, and does the reverse to close it. Closing the drawer by hand turns the button off too.
 
-The dashboard's Take control now opens the wrapper when the stream is up and the old overlay otherwise. The overlay bar got a "Smooth view" button.
+Take control on the dashboard now opens the wrapper when the stream is up and the old overlay otherwise. The overlay bar got a "Smooth view" button.
 
 ## Control lifecycle (C#, `ScreenStream` + `RemoteControl`)
 
-- Start: `RemoteControl.Start` runs `sudo -n systemctl start cinder-selkies.service`, polls `http://127.0.0.1:8083/` for up to 20 s. If the unit is missing, fails or does not answer, it is stopped again, `Problem` says why, and control still starts (basic view only).
-- End, expire, kill: stream unit stopped and every proxied socket cancelled first, then the held keys and buttons are released, then the audit line.
-- Tick (the 5 s sampler): a stream that is up while control is not active is stopped.
+- Start: `RemoteControl.Start` runs `sudo -n systemctl start cinder-selkies.service` and polls `http://127.0.0.1:8083/` for up to 20 s. If the unit is missing, fails or doesn't answer, it's stopped again, `Problem` says why, and control still starts (basic view only).
+- End, expire, kill: first the stream unit is stopped and every proxied socket cancelled, then held keys and buttons are released, then the audit line.
+- Tick (the 5 s sampler): a stream that's up while control isn't active gets stopped.
 - Bot start: stops the unit unless control is active (control state is in memory).
-- `POST /api/control/selkies {"on": false}` switches the smooth view off (state `selkies_on`), then control always uses the basic view.
+- `POST /api/control/selkies {"on": false}` turns the smooth view off (state `selkies_on`), and then control always uses the basic view.
 - `GET /api/control` and the start reply carry `screen: {enabled, up, problem}`.
 - Env: `SELKIES_PORT` (8083), `SELKIES_UNIT` (cinder-selkies.service).
-- While control is on, her tools pause, the Activity screen is blanked, limits (default 30 min, max 2 h, +15) and the kill switch are the existing `RemoteControl` rules. Nothing about them changed.
+- While control is on her tools pause and the Activity screen is blanked. The limits (default 30 min, max 2 h, +15) and the kill switch are the existing `RemoteControl` rules, unchanged.
 
 ## The unit and the install script
 
-`scripts/selkies-her-desktop.sh --check | --apply [--smoke] [--loose] | --rollback [--from DIR]`. Idempotent. `--apply` backs up to `/srv/cinder/backup/selkies-<date>/` (manifest of had/none), writes four small files, validates the sudoers file with `visudo -cf` and the runner with `bash -n`, `systemd-analyze verify`, `daemon-reload`. It never starts the stream and never touches `cinder-desktop`, `cinder-session`, X or the GPU units. `--smoke` starts the unit once with no browser connected (selkies captures only after a client joins), checks the port answers and is loopback only, and stops it.
+`scripts/selkies-her-desktop.sh --check | --apply [--smoke] [--loose] | --rollback [--from DIR]`. It's idempotent. `--apply` backs up to `/srv/cinder/backup/selkies-<date>/` (manifest of had/none), writes four small files, validates the sudoers file with `visudo -cf` and the runner with `bash -n`, then `systemd-analyze verify` and `daemon-reload`. It never starts the stream and never touches `cinder-desktop`, `cinder-session`, X or the GPU units. `--smoke` starts the unit once with no browser connected (selkies only captures after a client joins), checks the port answers and is loopback only, and stops it.
 
 Files:
 
@@ -60,30 +60,30 @@ Files:
 | `/usr/local/bin/cinder-selkies-run` | picks the encoder args at start time (see below) |
 | `/etc/sudoers.d/cinder-selkies` | `ned ALL=(root) NOPASSWD: /usr/bin/systemctl start cinder-selkies.service, /usr/bin/systemctl stop cinder-selkies.service` |
 
-The owner already has `NOPASSWD: ALL` on the bot host, so starting works today even without the file. The rule is the narrow one to keep if that is ever tightened. The bot unit has no `NoNewPrivileges`, so `sudo` works from it.
+The owner already has `NOPASSWD: ALL` on the bot host, so starting works today even without that file. It's the narrow rule to keep if that ever gets tightened. The bot unit has no `NoNewPrivileges`, so `sudo` works from it.
 
-Selkies flags (all checked against `selkies --help` on the box): `--addr 127.0.0.1 --port 8083`, websockets mode, no basic auth (the proxy and the loopback bind are the gate, her uid is rejected from local tcp ports below 32768 by `/etc/cinder-net.nft`), resize locked to 1920x1080 (no RandR modes on the nvidia `:2`, selkies must not resize her screen), audio, microphone, gamepad, webcam, sharing, file transfers, printing and the command channel off, clipboard on, apps/sharing/files/gamepads/audio panels hidden. No `--wm` or `--desktop`, which would take the window-manager selection from her xfwm4.
+Selkies flags (all checked against `selkies --help` on the box): `--addr 127.0.0.1 --port 8083`, websockets mode, no basic auth (the proxy and the loopback bind are the gate, and `/etc/cinder-net.nft` rejects her uid from local tcp ports below 32768), resize locked to 1920x1080 (no RandR modes on the nvidia `:2`, selkies must not resize her screen), audio, microphone, gamepad, webcam, sharing, file transfers, printing and the command channel off, clipboard on, apps/sharing/files/gamepads/audio panels hidden. No `--wm` or `--desktop`, those would take the window-manager selection from her xfwm4.
 
-Encoder, picked automatically by `cinder-selkies-run`: nvidia Xorg on `:2` and `/dev/nvidia0` present means `gpu`, h264enc on NVENC (selkies encodes in place with NvFBC capture, the same path the `:0` instance logs as `Mode: H264 (NVENC)`), 60 fps cap, 12 Mbit/s CBR with congestion control (1-30 Mbit/s range), Turbo mode (every frame encoded). Otherwise `software`: x264 (selkies' own low-latency setting), `--use-cpu true`, 30 fps cap, 5 Mbit/s. Per-box overrides: `/etc/default/cinder-selkies` with `CINDER_SELKIES_EXTRA="--framerate 45,8-60"` etc. Selkies picks the actual encoder when a browser joins; on a GPU box check `journalctl -u cinder-selkies | grep Mode:` for `H264 (NVENC)`. If it says x264 on the nvidia desktop, try `--loose`.
+`cinder-selkies-run` picks the encoder by itself. With nvidia Xorg on `:2` and `/dev/nvidia0` present it goes `gpu`: h264enc on NVENC (selkies encodes in place with NvFBC capture, the same path the `:0` instance logs as `Mode: H264 (NVENC)`), 60 fps cap, 12 Mbit/s CBR with congestion control (1-30 Mbit/s range), Turbo mode (every frame encoded). Otherwise `software`: x264 (selkies' own low-latency setting), `--use-cpu true`, 30 fps cap, 5 Mbit/s. Per-box overrides go in `/etc/default/cinder-selkies` with `CINDER_SELKIES_EXTRA="--framerate 45,8-60"` etc. Selkies picks the actual encoder when a browser joins, so on a GPU box check `journalctl -u cinder-selkies | grep Mode:` for `H264 (NVENC)`. If it says x264 on the nvidia desktop, try `--loose`.
 
 ## Expectations
 
-- Latency: LAN or tunnel is one hop of H.264 over TCP, so expect probably 60 to 150 ms glass to glass on the nvidia desktop (an estimate, not measured), a little more through the Cloudflare tunnel. A stall on the TCP path shows as a freeze and then a catch-up, congestion control cuts the bitrate then.
-- Frame rate: up to 60 fps on NVENC, the picture only moves as fast as her desktop does. Software mode is capped at 30 fps and will take 2 to 3 cores of the 6 while she is also running whisper.
-- Not on the box: the old JPEG view is about 3 fps.
+- Latency: LAN or tunnel is one hop of H.264 over TCP, so probably 60 to 150 ms glass to glass on the nvidia desktop (a guess, not measured), a bit more through the Cloudflare tunnel. A stall on the TCP path looks like a freeze and then a catch-up, and congestion control cuts the bitrate.
+- Frame rate: up to 60 fps on NVENC, though the picture only moves as fast as her desktop does. Software mode is capped at 30 fps and will eat 2 to 3 of the 6 cores while she's also running whisper.
+- Without the stream: the old JPEG view is about 3 fps.
 
 ## Things to know
 
-- Input from Selkies goes straight to X (XTEST). It does not go through `ControlMap`, so the blocks there (Super key, ctrl+alt with BackSpace, Delete or F keys) do not apply in the smooth view. The old overlay keeps them. `DontVTSwitch` and X's zap setting cover the worst.
-- The bot's event counters (`Events`, `Typed`) do not count smooth-view input.
-- The viewer is owner only, but anything typed goes to her desktop, including to Steam login windows.
-- NVENC and NvFBC VRAM (a few hundred MB) is not counted in `GpuManager`.
-- A second NvFBC session beside the `:0` one is untested.
-- If the nvidia `:2` is restarted while a stream is up, selkies exits and `Restart=on-failure` brings it back, the browser has to reload.
+- Input from Selkies goes straight to X (XTEST) and skips `ControlMap`, so its blocks (Super key, ctrl+alt with BackSpace, Delete or F keys) don't apply in the smooth view. The old overlay keeps them. `DontVTSwitch` and X's zap setting cover the worst.
+- The bot's event counters (`Events`, `Typed`) don't count smooth-view input.
+- The viewer is owner only, but whatever you type goes to her desktop, Steam login windows included.
+- NVENC and NvFBC VRAM (a few hundred MB) isn't counted in `GpuManager`.
+- A second NvFBC session next to the `:0` one is untested.
+- If the nvidia `:2` restarts while a stream is up, selkies exits, `Restart=on-failure` brings it back, and you have to reload the browser.
 
 ## Not tested
 
-Not run at all on the box: starting the unit, a real browser session, NVENC/NvFBC on `:2`, resolution lock, clipboard, keyboard and mouse through selkies, mobile layout, fullscreen, the Selkies button (synthetic pointer events on `.toggle-handle`, selectors read from the served client build of 2026-11-23), the CSS hide, auto-fit of the canvas. Tested here with fakes and a fake selkies upstream (real Kestrel, real websockets): auth refusals, path rules, HTML rewrite, text and 60 KB binary frames both ways, origin check, viewer cap, socket drop on End, start/stop commands and order, failure fallback, wrapper route, switch route. `--check` was run on the box (read only) and passed; the unit, sudoers and runner text were validated there with `systemd-analyze verify`, `visudo -cf` and a flag-by-flag check against `selkies --help`.
+None of it has run on the box: starting the unit, a real browser session, NVENC/NvFBC on `:2`, resolution lock, clipboard, keyboard and mouse through selkies, mobile layout, fullscreen, the Selkies button (synthetic pointer events on `.toggle-handle`, selectors read from the served client build of 2026-11-23), the CSS hide, auto-fit of the canvas. What I did test here, with fakes and a fake selkies upstream (real Kestrel, real websockets): auth refusals, path rules, HTML rewrite, text and 60 KB binary frames both ways, origin check, viewer cap, socket drop on End, start/stop commands and order, failure fallback, wrapper route, switch route. `--check` ran on the box (read only) and passed, and the unit, sudoers and runner text were validated there with `systemd-analyze verify`, `visudo -cf` and a flag-by-flag check against `selkies --help`.
 
 ## Apply (the owner)
 
@@ -91,4 +91,4 @@ Not run at all on the box: starting the unit, a real browser session, NVENC/NvFB
 scp ./scripts/selkies-her-desktop.sh user@cinder-host:/tmp/
 ssh user@cinder-host 'sudo bash /tmp/selkies-her-desktop.sh --apply --smoke && sudo bash /tmp/selkies-her-desktop.sh --check'
 ```
-Then deploy the bot (build, rsync, restart while she is not in voice) and sync the Python repo `ui/` (screen.html, screen.css, screen.js, app.js, page.html) to `/srv/cinder/cs/ui`. Rollback: `sudo bash /tmp/selkies-her-desktop.sh --rollback`. The bot without the unit still works: control falls back to the basic view.
+Then deploy the bot (build, rsync, restart while she isn't in voice) and sync the Python repo `ui/` (screen.html, screen.css, screen.js, app.js, page.html) to `/srv/cinder/cs/ui`. To roll back run `sudo bash /tmp/selkies-her-desktop.sh --rollback`. The bot still works without the unit, control just falls back to the basic view.

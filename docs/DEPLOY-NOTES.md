@@ -1,12 +1,14 @@
 # Deploy notes
 
-How a Cinder deployment looks. Hosts, ids and paths are placeholders: `cinder-host` is the machine she runs on, `ned` is the owner's admin login there, `example.com` / `example.net` are the public names, `192.0.2.x` / `198.51.100.x` are LAN addresses.
+This is roughly how my setup is laid out. Hosts, ids and paths are placeholders: `cinder-host` is the machine she runs on, `ned` is the owner's admin login there, `example.com` / `example.net` are the public names, `192.0.2.x` / `198.51.100.x` are LAN addresses.
 
 ## Machines
 
-- **cinder-host**: one Linux VM (Ubuntu or Debian) with a GPU passed through (the reference setup uses a 16 GB card). It runs the bot, Ollama, the image / Whisper / TTS services and her desktop. Everything lives under `/srv/cinder` so the root disk stays small.
-- **reverse proxy**: any host running Caddy (or nginx) in front of the bot, with an auth layer (forward_auth to Authelia or similar) for the owner-only parts. It is the only thing that should reach the bot's ports.
-- **workstation**: where you build and push from.
+`cinder-host` is one Linux VM (Ubuntu or Debian) with a GPU passed through, a 16 GB card in the reference setup. The bot, Ollama, the image / Whisper / TTS services and her desktop all run on it, and everything lives under `/srv/cinder` so the root disk stays small.
+
+In front of it is a reverse proxy, any host running Caddy or nginx, with an auth layer (forward_auth to Authelia or similar) for the owner-only parts. Nothing else should be able to reach the bot's ports.
+
+Then there's your workstation, where you build and push from.
 
 ## Users and folders on cinder-host
 
@@ -55,7 +57,9 @@ RestartPreventExitStatus=78
 WantedBy=multi-user.target
 ```
 
-Exit code 78 means a setting in the env file is wrong, so systemd shouldn't keep retrying. The service log says which one. Settings in the unit win over a `cinder.env` in `CINDER_ROOT`, but anything only that second file sets counts too. To check the same mix by hand before a restart:
+Exit code 78 means a setting in the env file is wrong, so systemd shouldn't keep retrying. The service log says which one.
+
+Settings in the unit win over a `cinder.env` in `CINDER_ROOT`, but anything only that second file sets still counts. To check the same mix by hand before a restart:
 
 ```
 cd /srv/cinder/cs
@@ -63,24 +67,29 @@ set -a; . ./cinder-cs.env; CINDER_ROOT=/srv/cinder/app; CINDER_UI=/srv/cinder/cs
 ./cinder config check
 ```
 
-The publish folder also needs `libdave.so` (DAVE voice encryption) and a `libopus.so` symlink to the system libopus. Restarting drops her from voice; check the dashboard's voice state before restarting.
+The publish folder also needs `libdave.so` (DAVE voice encryption) and a `libopus.so` symlink to the system libopus. Restarting drops her from voice, so look at the voice state on the dashboard first.
 
 ## Models and GPU services
 
-- **Ollama** on `127.0.0.1:11434`: the chat model (`LOCAL_MODEL`, a Qwen3 8B class model, after training her own `cinder-<stamp>` build), a small vision model (`VISION_MODEL`) and optionally a tiny filter model. Hard questions can go to DeepSeek (`DEEPSEEK_API_KEY`).
-- **Image server** `127.0.0.1:7870`, **Whisper** `:7871`, **TTS** `:7872`: FastAPI apps from `cinder-ui/services`, installed with `services/install.sh` as `cinder-image`, `cinder-whisper`, `cinder-tts` units. They load on first request and unload when idle.
-- One GPU is shared: the bot keeps a VRAM budget and evicts the least recently used model; the chat model is pinned. Training and the GPU desktop take a lease so nothing else loads meanwhile.
+Ollama listens on `127.0.0.1:11434` with the chat model (`LOCAL_MODEL`, something in the Qwen3 8B class, or her own `cinder-<stamp>` build once she's trained), a small vision model (`VISION_MODEL`) and, if you want, a tiny filter model. Hard questions can go to DeepSeek (`DEEPSEEK_API_KEY`).
+
+The image server (`127.0.0.1:7870`), Whisper (`:7871`) and TTS (`:7872`) are FastAPI apps from `cinder-ui/services`. `services/install.sh` installs them as the `cinder-image`, `cinder-whisper` and `cinder-tts` units. They load on the first request and unload when idle.
+
+They all share one GPU. The bot keeps a VRAM budget and throws out whatever model was used longest ago, except the chat model, which is pinned. Training and the GPU desktop take a lease so nothing else loads while they run.
 
 ## Her desktop
 
-- A separate X display `:2` (Xvfb + XFCE by default; `scripts/desktop-gpu.sh` switches it to a GPU Xorg) owned by `cinder`, with an Xauthority cookie the bot can read through an ACL.
-- The bot drives it with xdotool, wmctrl, tesseract and ffmpeg; games run through Steam, Sober (Roblox) and the Modrinth App (flatpak). `scripts/steam-setup.sh`, `scripts/rpc-setup.sh` and `scripts/selkies-her-desktop.sh` install the optional parts; each has `--dry` / `--check`.
-- Her terminal tool and desktop tools refuse anything outside her own account (see the guard lists in `Tools/`).
+It's a separate X display, `:2`, owned by `cinder`. By default that's Xvfb + XFCE, and `scripts/desktop-gpu.sh` switches it to a GPU Xorg. The bot reads its Xauthority cookie through an ACL.
+
+The bot drives it with xdotool, wmctrl, tesseract and ffmpeg. Games run through Steam, Sober (Roblox) and the Modrinth App (flatpak). The optional parts are installed by `scripts/steam-setup.sh`, `scripts/rpc-setup.sh` and `scripts/selkies-her-desktop.sh`, each with `--dry` / `--check`.
+
+Her terminal and desktop tools refuse anything outside her own account, the guard lists are in `Tools/`.
 
 ## Web exposure
 
-- Dashboard: Kestrel on `WEB_BIND:WEB_PORT` (default `127.0.0.1:8088`), mounted under `BASE_PATH` (`/cinder`). The proxy adds `X-Cinder-Key: <WEB_KEY>` and must sit behind owner-only auth; the bot rejects requests whose `Remote-User` is not `WEB_OWNER_USER`.
-- Public site and Discord Activity: `SITE_HOST` (e.g. `cinder.example.com`) is proxied as a whole to the bot; it has its own Discord OAuth login (`DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET`) and checks guild membership. Every other path on that host answers 404.
+The dashboard is Kestrel on `WEB_BIND:WEB_PORT` (default `127.0.0.1:8088`), mounted under `BASE_PATH` (`/cinder`). Your proxy adds `X-Cinder-Key: <WEB_KEY>` and has to sit behind owner-only auth. The bot rejects requests where `Remote-User` isn't `WEB_OWNER_USER`.
+
+For the public site and Discord Activity, proxy the whole of `SITE_HOST` (e.g. `cinder.example.com`) to the bot. It does its own Discord OAuth login (`DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET`) and checks guild membership. Paths it doesn't know on that host get a 404.
 
 Example Caddy block for the public site:
 
@@ -94,15 +103,15 @@ cinder.example.com {
 
 ## Training pipeline
 
-Weekly (or from the dashboard) the bot exports opted-in chat plus synthetic tool-call rows, trains a 4-bit QLoRA with `train_lora.py` in `venv-train`, merges it into the base model, converts to GGUF with llama.cpp, quantizes to Q4_K_M, builds an Ollama model from the live Modelfile and runs an eval gate (refusals, repeats, tool-call canaries). Pass: it becomes the active model; fail: it is removed. Details in `cinder-ui/docs/training.md`.
+Once a week, or when you press the button on the dashboard, the bot exports opted-in chat plus synthetic tool-call rows and trains a 4-bit QLoRA with `train_lora.py` in `venv-train`. That gets merged into the base model, converted to GGUF with llama.cpp, quantized to Q4_K_M and built into an Ollama model from the live Modelfile. Then it has to get through an eval gate (refusals, repeats, tool-call canaries). If it passes it becomes the active model, if it fails it gets removed. More in `cinder-ui/docs/training.md`.
 
 ## Push-to-deploy
 
-The reference setup uses a bare git repo on cinder-host with a `post-receive` hook:
+I use a bare git repo on cinder-host with a `post-receive` hook. It:
 
-1. refuses pushes to anything but `master`, and refuses if the tree contains env files, databases or keys;
-2. checks the bot is idle (no voice call) or waits;
-3. builds with `scripts/build.sh` into a fresh folder, runs the fast test subset, swaps the folder in and restarts `cinder-cs`;
-4. keeps the previous build for a one-command rollback and logs every deploy.
+1. refuses pushes to anything but `master`, or a tree with env files, databases or keys in it
+2. waits until the bot is idle (no voice call)
+3. builds with `scripts/build.sh` into a fresh folder, runs the fast test subset, swaps the folder in and restarts `cinder-cs`
+4. keeps the previous build so you can roll back with one command, and logs every deploy
 
 Secrets never travel through git: `cinder-cs.env` stays on the host.

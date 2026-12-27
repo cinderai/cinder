@@ -1,15 +1,15 @@
 # Cinder architecture
 
-This is the one-page map of the whole project. Placeholders: `cinder-host` is the machine she runs on, `ned` the owner's login, `example.com` the public domain.
+Placeholders: `cinder-host` is the machine she runs on, `ned` the owner's login, `example.com` the public domain.
 
-## The three repos
+## The repos
 
 | repo | language | role |
 |---|---|---|
 | `cinder` (this one) | C# / .NET 10 | the running bot: Discord, voice, memory, tools, web server, bridge |
-| `cinder-ui` | Python + plain HTML/JS | dashboard pages, persona and look text, GPU services, training, and the original Python bot used as the reference for parity tests |
+| `cinder-ui` | Python + plain HTML/JS | dashboard pages, persona and look text, GPU services, training, and the original Python bot the parity tests compare against |
 | `cinder-browser` | JavaScript (MV3 extension) | her hands in Brave: page snapshots and safe actions over the bridge |
-| `cinder-installer` | C + goome | guided installer that puts the other three on a Linux box from the channel you pick |
+| `cinder-installer` | C + goome | walks you through putting the other three on a Linux box, from whichever channel you pick |
 
 ```
                          Discord (chat + voice)
@@ -34,14 +34,14 @@ This is the one-page map of the whole project. Placeholders: `cinder-host` is th
 
 ## What happens when someone talks to her
 
-1. **Discord in.** `Cinder.Discord` gets the message (or a voice turn: Discord audio, voice activity detection, then Whisper turns speech into text).
-2. **Should she answer?** `Brain/` checks the gate (right server, mention or reply always answered) and otherwise asks the small decider model a cheap yes/no with a per-channel cooldown.
-3. **Build the context.** Persona (`persona.md` from cinder-ui), the recent chat, her notes about the people talking (`Memory/`, SQLite with full text search), her mood, the time.
-4. **Tool loop.** The local model (Ollama) answers with tool calls: reply, react, remember, draw a picture, search the web, look at her desktop, join voice, play a game, use the browser... Each tool checks its own arguments, switches and rate limits. Results go back to the model for a few rounds at most.
-5. **Safety on the way out.** The output filter removes slurs, AI-sounding tells and echoes; picture prompts go through the minor / real-person / sexual-content refusal before the image service sees them.
-6. **Out.** Text goes to Discord; in voice the reply goes to the TTS service and is played back, and she can be interrupted.
+1. `Cinder.Discord` gets the message. In voice it's Discord audio, then voice activity detection, then Whisper turns the speech into text.
+2. `Brain/` decides if she answers. It checks the gate (right server, mentions and replies always get answered), and for anything else it asks the small decider model a cheap yes/no, with a cooldown per channel.
+3. The context gets built from the persona (`persona.md` in cinder-ui), the recent chat, her notes about the people talking (`Memory/`, SQLite with full text search), her mood and the time.
+4. Then the tool loop. The local model (Ollama) answers with tool calls: reply, react, remember, draw a picture, search the web, look at her desktop, join voice, play a game, use the browser and so on. Every tool checks its own arguments, switches and rate limits, and the results go back to the model for a few rounds at most.
+5. On the way out the output filter blocks slurs, and AI-sounding tells and echoes get caught. Picture prompts have to get past the minor / real-person / sexual-content refusal before the image service ever sees them.
+6. Text goes to Discord. In a call the reply goes to the TTS service and gets played back, and you can interrupt her.
 
-In the background: memory reflection (she tidies her notes), unprompted messages ("initiative"), the screen watcher, and the weekly training check.
+In the background she also does memory reflection (tidying her notes), sends messages nobody asked for ("initiative"), watches screens and runs the weekly training check.
 
 ## Where things live in this repo
 
@@ -55,12 +55,12 @@ In the background: memory reflection (she tidies her notes), unprompted messages
 | `src/Cinder.Core/Steam`, `Fast` | games: Steam, Roblox (Sober), Minecraft, the fast game loop |
 | `src/Cinder.Core/Train` | training export, gate, schedule |
 | `src/Cinder.Core/Bridge` | the Neuro-SDK style websocket that games and cinder-browser connect to |
-| `src/Cinder.Core/Py` | exact C# ports of Python helpers (random, regex, json, formatting) so behaviour matches the Python bot |
+| `src/Cinder.Core/Py` | exact C# ports of Python helpers (random, regex, json, formatting) so it behaves like the Python bot |
 | `src/Cinder.Discord` | Discord client, voice link, rich presence |
 | `src/Cinder.Web` | dashboard API, Discord Activity, public site, screen streaming, bridge server hosting |
 | `src/Cinder.Host` | the `cinder` executable and its subcommands |
-| `tests/` | xUnit tests (`scripts/ci-test.sh` is what CI runs) |
-| `parity/` | scenarios and recordings that prove C# and Python behave the same (see PARITY.md) |
+| `tests/` | xUnit tests (CI runs `scripts/ci-test.sh`) |
+| `parity/` | scenarios and recordings that prove C# and Python do the same thing (see PARITY.md) |
 | `deploy/auto-update` | gated auto-update units for the bot host |
 
 ## Files and ports
@@ -90,14 +90,13 @@ In the background: memory reflection (she tidies her notes), unprompted messages
 
 ## Running it
 
-- Local development: clone all three side by side, `dotnet build` in `cinder`, tests with `bash scripts/ci-test.sh`. The C# tests read `../cinder-ui`.
-- A real deployment: see `docs/DEPLOY-NOTES.md` (service user, GPU desktop, Ollama, services, training, push-to-deploy).
-- CI: each repo has its own GitHub Actions workflow (`.github/workflows/ci.yml`) and its own CONTRIBUTING.md.
+- For local development clone `cinder`, `cinder-ui` and `cinder-browser` side by side, run `dotnet build` in `cinder`, and test with `bash scripts/ci-test.sh`. The C# tests read `../cinder-ui`.
+- For a real deployment (service user, GPU desktop, Ollama, services, training, push-to-deploy) see `docs/DEPLOY-NOTES.md`.
+- Each repo has its own GitHub Actions workflow (`.github/workflows/ci.yml`) and its own CONTRIBUTING.md.
 
 ## Branches and release channels
 
-All four repos have the same three branches. Work goes feature branch -> PR into `dev` -> PR `dev`
-into `beta` -> PR `beta` into `main`.
+All four repos have the same three branches. Work goes from a feature branch into `dev` with a PR, then `dev` into `beta`, then `beta` into `main`.
 
 | channel | branch | releases (cinder, cinder-browser, cinder-installer) | what it means |
 |---|---|---|---|
@@ -105,8 +104,6 @@ into `beta` -> PR `beta` into `main`.
 | beta | `beta` | `beta-<sha>` prereleases, newest 3 kept | testing, should work |
 | dev | `dev` | `dev-<sha>` prereleases, newest 3 kept | newest, may break |
 
-cinder-ui has no release builds; the installer downloads its branch for the channel. The
-installer picks one channel for everything with optional per-part overrides, and
-`deploy/auto-update` follows one channel through `CHANNEL` in its env file. Keep the parts on the
-same channel unless you know the versions fit together: a dev bot can expect dashboard files or
-bridge messages that only dev cinder-ui or dev cinder-browser have.
+cinder-ui has no release builds, the installer just downloads its branch for the channel. You pick one channel in the installer for everything, and can override single parts. `deploy/auto-update` follows one channel through `CHANNEL` in its env file.
+
+Keep the parts on the same channel unless you know the versions fit together. A dev bot can expect dashboard files or bridge messages that only dev cinder-ui or dev cinder-browser have.

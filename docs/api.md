@@ -1,10 +1,11 @@
 # Cinder API
 
-Games, mods, browser extensions and other apps can connect to Cinder and let her act through them.
-The wire protocol is the Neuro-sama game SDK API (https://github.com/VedalAI/neuro-sdk, see `API/SPECIFICATION.md`
-there). Cinder is not affiliated with or endorsed by Vedal or the Neuro-sama project, the protocol is only used for compatibility. Any integration written for that SDK should work after you point it at Cinder's port; it needs no special
-handling. Her own desktop control (desktop_* tools, game sessions) still works and is the fallback for anything
-that has no integration.
+Games, mods, browser extensions and whatever else can connect to Cinder, and she can act through them.
+It speaks the Neuro-sama game SDK API (https://github.com/VedalAI/neuro-sdk, see `API/SPECIFICATION.md`
+there), so anything written for that SDK should work once you point it at Cinder's port, no special handling.
+Cinder isn't affiliated with or endorsed by Vedal or the Neuro-sama project, the protocol is only used for
+compatibility. For anything without an integration she still has her own desktop control (desktop_* tools,
+game sessions).
 
 ## Connecting
 
@@ -35,8 +36,8 @@ over. After a reconnect, send `startup` and register your actions again. Context
 | `speech/ended` | `id` | ends the line. When everything has gone quiet, `reply` decides if she answers (`never`, `maybe`, `always`) |
 | `cinder/say` | `text` | Cinder extension, OFF by default: asks her to say one line through her normal reply path |
 
-Unknown commands and malformed messages are ignored with no reply and no disconnect, as the spec says.
-Messages that name a different `game` than the connection's are ignored.
+Unknown commands and broken messages are ignored, no reply and no disconnect, like the spec says.
+So are messages naming a different `game` than the connection's.
 
 ## Messages from Cinder
 
@@ -45,7 +46,7 @@ Messages that name a different `game` than the connection's are ignored.
 | `startup` | `session: {sessionId, characterId, displayName}`, the acknowledgement |
 | `action` | `id`, `name`, `data?`: she wants to run one of your actions. `data` is a JSON string, sent only when the action's schema has parameters |
 
-Cinder does not send `speech_finished`.
+She never sends `speech_finished`.
 
 ## How she uses actions
 
@@ -53,8 +54,8 @@ Cinder does not send `speech_finished`.
   becomes `_`, for example `cinder_browser_open_tab`). If that collides with one of her own tools it gets a `game_`
   prefix, and if two actions collide it gets `_2`.
 - Game tools only show up in turns that came from that game, or while she is engaged with it (for 5 minutes after
-  a game turn or one of her actions in it). When she isn't engaged with any game, her tool list is exactly as it was
-  without the API.
+  a game turn or one of her actions in it). When she isn't engaged with any game, her tool list is the same as
+  if the API didn't exist.
 - She sees the name, description (300 chars max) and schema. Her arguments are checked against the schema before
   anything is sent. If they don't fit, the action is not sent at all and she gets the reason so she can try again.
   Validate anyway, the checker only covers `type`, `enum`, `const`, `required`, `properties`, `additionalProperties`,
@@ -79,13 +80,13 @@ Cinder does not send `speech_finished`.
 
 ## Where she talks
 
-A game turn speaks in her current voice call if she's in one. If she isn't, it speaks in the bridge channel (set
-`CINDER_BRIDGE_CHANNEL` or set it on the dashboard). If neither exists, she can only use the game's actions and
+If she's in a voice call, a game turn talks there. Otherwise it uses the bridge channel (set
+`CINDER_BRIDGE_CHANNEL` or set it on the dashboard). With neither she can only use the game's actions and
 writes nothing. Her replies go through the same checks as every other message.
 
 ## Config
 
-Read from the environment or `cinder.env`.
+These come from the environment, `cinder.env` or `cinder.toml` (the token can't go in `cinder.toml`).
 
 | variable | default | |
 |---|---|---|
@@ -109,7 +110,7 @@ kept.
 - It listens on loopback only by default. Binding anywhere else refuses to start without `CINDER_BRIDGE_TOKEN`.
 - Send the token as `Authorization: Bearer <token>`, or as `?token=<token>` for browsers, which can't set headers on
   a websocket. Wrong or missing token: HTTP 401 before the upgrade.
-- Loopback isn't a trust boundary: any web page open on her desktop could connect to `127.0.0.1`. So connections
+- Don't trust loopback on its own, any web page open on her desktop could connect to `127.0.0.1`. So connections
   with an `http(s)://` or `null` Origin are refused (403) unless the token is configured and correct or the origin
   is in `CINDER_BRIDGE_ORIGINS`. Native apps (no Origin) and browser extensions (`moz-extension://`,
   `chrome-extension://`) are allowed.
@@ -121,7 +122,7 @@ kept.
 - What an app can't do: use any of her own tools, see her chats, memory, other apps or Discord, run anything on her
   computer, or make her talk when `cinder/say` is off.
 - While she is engaged with an app, anyone chatting with her (any channel or DM) can talk her into using its
-  actions. There is no per-person gate, so apps should keep dangerous actions out, or confirm them on their side.
+  actions. There's no per-person check, so keep dangerous actions out of your app or confirm them on your side.
 - The owner can switch the API off (all connections close with 4003) or kick one app (4001) from the dashboard:
   `GET /api/bridge` shows connected apps, their actions, recent context and results, and `POST /api/bridge/do` takes
   `{"do": "on" | "off" | "say_on" | "say_off" | "kick" | "channel", "game": ..., "channel": ...}`.
