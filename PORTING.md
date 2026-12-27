@@ -19,7 +19,7 @@ Ported code has to behave **exactly** like the Python it came from. Same replies
 Cinder.sln
 Directory.Build.props        net10.0, nullable, implicit usings
 Directory.Packages.props     central package versions
-libs/                        patched Discord.Net 3.20.1 with DAVE (from another bot), referenced by HintPath
+libs/                        Discord.Net 3.20.1 with the DAVE fix (libs/PATCHES.md), referenced by HintPath
 src/Cinder.Core/             everything that isn't Discord or HTTP
   Py/                        Py helpers: random, regex, json, formatting, difflib, html
   Contracts/                 interfaces, models, Platform, loop, real implementations of the platform interfaces
@@ -239,7 +239,7 @@ The other vectors have their own generator each, and most have a test that loads
 
 ## Discord.Net
 
-`libs/` holds my patched Discord.Net 3.20.1 (PR discord-net/Discord.Net#3288, DAVE fix), copied from another bot and referenced by HintPath in Cinder.Discord.csproj. Newtonsoft.Json and libsodium come from NuGet because HintPath references don't pull dependencies. On the box you also need `libdave.so` 1.2.1, `libopus` (apt libopus0 + a `libopus.so` symlink) and `ffmpeg` on PATH. `CinderClient.DaveAvailable()` checks for DAVE through `Discord.LibDave.Dave.CheckAvailability()`.
+`libs/` holds Discord.Net 3.20.1 built from source with the DAVE fix from discord-net/Discord.Net#3288, referenced by HintPath in Cinder.Discord.csproj. `libs/PATCHES.md` says how to build it again. Newtonsoft.Json and libsodium come from NuGet because HintPath references don't pull dependencies. On the machine she runs on you also need `libdave.so` 1.2.1, `libopus` (apt libopus0 + a `libopus.so` symlink) and `ffmpeg` on PATH. `CinderClient.DaveAvailable()` checks for DAVE through `Discord.LibDave.Dave.CheckAvailability()`.
 
 Voice comes in through `StreamCreated` and `GetStreams()` as decoded 48 kHz stereo s16 PCM per person, already decrypted by the patched DLLs. Playback is `CreatePCMStream(AudioApplication.Music, 128000, 200, 15)`, which are discord.py's encoder settings.
 

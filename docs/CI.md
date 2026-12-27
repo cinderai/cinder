@@ -35,5 +35,5 @@ need it, and `main` for anything else.
 
 The dashboard, avatar, activity, scene, site, shell and Kestrel tests read files from a
 `cinder-ui` checkout next to this repo (`../cinder-ui/ui`, `desktop_apps.json`, the avatar fixture).
-CI just checks cinder-ui out. While cinder-ui is private that fails, and CI carries on with a warning
-on the run and skips the tests listed in `scripts/ci-needs-ui.txt`. They'll run once it's public.
+CI just checks cinder-ui out. If that fails it puts a warning on the run, skips the tests listed in
+`scripts/ci-needs-ui.txt` and carries on.

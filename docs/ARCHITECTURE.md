@@ -60,6 +60,7 @@ In the background she also does memory reflection (tidying her notes), sends mes
 | `src/Cinder.Web` | dashboard API, Discord Activity, public site, screen streaming, bridge server hosting |
 | `src/Cinder.Host` | the `cinder` executable and its subcommands |
 | `tests/` | xUnit tests (CI runs `scripts/ci-test.sh`) |
+| `libs/` | Discord.Net builds with a voice fix, see `libs/PATCHES.md` |
 | `parity/` | scenarios and recordings that prove C# and Python do the same thing (see PARITY.md) |
 | `deploy/auto-update` | gated auto-update units for the bot host |
 

@@ -49,7 +49,7 @@ She's one bot split over a few repos. This one is the brain, `cinder-ui` is her 
 To run it all on one machine:
 
 1. Put the repos side by side: `cinderai/cinder`, `cinderai/cinder-ui`, `cinderai/cinder-browser`. The C# repo looks for `../cinder-ui` (or set `CINDER_UI` and `CINDER_ROOT`).
-2. Start Ollama, then the GPU services from `cinder-ui/services` (`services/install.sh` sets them up as systemd units).
+2. Start Ollama, then the GPU services from `cinder-ui/services` (`services/install.sh` sets up the picture and speech ones as systemd units, `cinder-tts.service` is the voice).
 3. Build and start the bot from `cinder` (`scripts/build.sh`, then run `publish/cinder` with a filled-in `cinder.env`). It serves the dashboard and opens the bridge.
 4. Load `cinder-browser` as an unpacked extension in Brave on her desktop and point it at `ws://127.0.0.1:8000`.
 
@@ -62,6 +62,9 @@ To run it all on one machine:
 <br>
 
 ```
+git clone https://github.com/cinderai/cinder
+git clone https://github.com/cinderai/cinder-ui
+cd cinder
 scripts/build.sh              # self-contained linux-x64 build in publish/, copies the UI and persona from ../cinder-ui
 cp cinder.env.example publish/cinder.env
 # fill in the first block of publish/cinder.env
@@ -133,7 +136,7 @@ Discord gateway / voice (Discord.Net + DAVE)          browser (dashboard, Activi
             +------------------->  Cinder.Core  <----------------+
                                    |  Brain: gating, decider, agent tool loop, persona + context
                                    |  Memory: SQLite log, FTS search, notes, reflection
-                                   |  Tools: ~40 typed tools (chat, images, web, desktop, games)
+                                   |  Tools: about 80 typed tools (chat, images, web, desktop, games)
                                    |  Voice: VAD turns, Whisper STT, TTS, barge-in
                                    |  Safety / Filter: output filter, minor/real-person guards
                                    |  Steam, Launchers, Fast: her games and the fast game loop
@@ -153,7 +156,7 @@ Discord gateway / voice (Discord.Net + DAVE)          browser (dashboard, Activi
 | `tests/Cinder.Fakes` | virtual clock / loop and fakes shared by tests and the parity runner |
 | `parity/` | scripted scenarios, recorded Python goldens and helper vectors, see PARITY.md |
 | `tools/` | parity runner, probes, benchmarks, filter evaluation |
-| `libs/` | patched Discord.Net 3.20.1 builds with DAVE voice encryption (third party, see PORTING.md) |
+| `libs/` | Discord.Net 3.20.1 builds with a fix for DAVE voice encryption (third party, see [libs/PATCHES.md](libs/PATCHES.md)) |
 | `data/` | filter presets and game profiles shipped with the bot |
 | `ui/site` | public landing page; the dashboard UI files come from `cinder-ui/ui` |
 | `scripts/` | build, test, desktop and GPU setup scripts, systemd units for her desktop |
@@ -190,6 +193,8 @@ Every repo has the same three branches (`cinder`, `cinder-ui`, `cinder-browser` 
 <summary align="center"><b>⚖️ License ⚖️</b></summary>
 <br>
 
-Private for now, all rights reserved. The files in `libs/` are patched builds of Discord.Net (MIT) and keep their own license.
+GPL-3.0, see [LICENSE](LICENSE). Use it, change it, share it, just keep it open under the same license.
+
+The Discord.Net files in `libs/` are MIT and not mine, [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) has the details. The models and voices she uses have their own licenses, those are in [docs/LICENSES.md](docs/LICENSES.md) with a note about her art.
 
 </details>

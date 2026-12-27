@@ -40,7 +40,7 @@ jobs:
           persist-credentials: false
       - name: Say whether cinder-ui came along
         run: |
-          if [ "${{ steps.ui.outcome }}" = success ]; then echo "cinder-ui checked out"; else echo "::warning::cinder-ui is not readable (still private?), skipping the tests that need it"; fi
+          if [ "${{ steps.ui.outcome }}" = success ]; then echo "cinder-ui checked out"; else echo "::warning::could not check out cinder-ui, skipping the tests that need it"; fi
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x

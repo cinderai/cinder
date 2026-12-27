@@ -1,9 +1,9 @@
 # Cinder auto-update
 
-This updates the bot by itself. It runs on my agent VM as a systemd user timer every 5 minutes,
+This updates the bot by itself. It runs on a second machine (the agent VM below) as a systemd user timer every 5 minutes,
 grabs the newest GitHub release of `cinderai/cinder` on its channel and puts it on the bot host over ssh.
 
-It pulls because GitHub's runners can't reach my home network, and I don't want GitHub credentials
+It pulls because GitHub's runners can't reach a home network, and I don't want GitHub credentials
 on the bot host. Only the agent VM talks to GitHub (through `gh`, which is
 already logged in there), and only it talks to the bot host (through ssh).
 
@@ -17,16 +17,15 @@ Nothing here runs until you turn it on:
 - the script refuses to run while `TARGET_SSH`, `TARGET_DIR`, `SERVICE` or `HEALTH_URL` still hold
   the placeholder values from `env.example`.
 
-That's because this repo is a cleaned up export of the real bot. Real names, domains, IDs,
-hosts and paths were swapped for placeholders (the owner is `ned`, domains are `example.com`,
-IDs are fake). You can't just drop a build from here on the real server until every value that got
-stripped out is read from the environment or config over there. Do it blindly and you might start
-a bot with placeholder settings.
+That's because the names, domains, IDs, hosts and paths in this repo are placeholders (the owner is
+`ned`, domains are `example.com`, IDs are fake). Your own values have to come from `cinder.env` and
+`cinder.toml` on the server first. Turn it on blindly and you might start a bot with placeholder
+settings.
 
 ## Check all of this before turning it on
 
 1. Diff a release build against what runs on the server today. Everything
-   that differs because of the export (owner name, guild/channel/user IDs, domains, paths, model
+   that's yours (owner name, guild/channel/user IDs, domains, paths, model
    names) must come from `cinder.env` or files in `data/` on the server, not from the code.
 2. `cinder-linux-x64.tar.gz` is only `dotnet publish` of `Cinder.Host`.
    It has no `ui/`, `persona.md`, `appearance.md`, `look*.txt` or `desktop_apps.json`, which

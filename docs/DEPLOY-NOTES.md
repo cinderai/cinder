@@ -73,7 +73,7 @@ The publish folder also needs `libdave.so` (DAVE voice encryption) and a `libopu
 
 Ollama listens on `127.0.0.1:11434` with the chat model (`LOCAL_MODEL`, something in the Qwen3 8B class, or her own `cinder-<stamp>` build once she's trained), a small vision model (`VISION_MODEL`) and, if you want, a tiny filter model. Hard questions can go to DeepSeek (`DEEPSEEK_API_KEY`).
 
-The image server (`127.0.0.1:7870`), Whisper (`:7871`) and TTS (`:7872`) are FastAPI apps from `cinder-ui/services`. `services/install.sh` installs them as the `cinder-image`, `cinder-whisper` and `cinder-tts` units. They load on the first request and unload when idle.
+The image server (`127.0.0.1:7870`), Whisper (`:7871`) and TTS (`:7872`) are FastAPI apps from `cinder-ui/services`. `services/install.sh` installs the `cinder-image` and `cinder-whisper` units. `cinder-tts.service` is in the same folder, change its paths to yours and copy it over by hand. They load on the first request and unload when idle.
 
 They all share one GPU. The bot keeps a VRAM budget and throws out whatever model was used longest ago, except the chat model, which is pinned. Training and the GPU desktop take a lease so nothing else loads while they run.
 
