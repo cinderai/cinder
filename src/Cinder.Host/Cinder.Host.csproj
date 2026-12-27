@@ -10,4 +10,7 @@
     <ProjectReference Include="../Cinder.Discord/Cinder.Discord.csproj" />
     <ProjectReference Include="../Cinder.Web/Cinder.Web.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="../../cinder.env.example" Link="cinder.env.example" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
