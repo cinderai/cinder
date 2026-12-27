@@ -49,10 +49,13 @@ Environment=TRAIN_PYTHON=/srv/cinder/venv-bot/bin/python
 ExecStart=/srv/cinder/cs/cinder
 Restart=on-failure
 RestartSec=10
+RestartPreventExitStatus=78
 
 [Install]
 WantedBy=multi-user.target
 ```
+
+Exit code 78 means a setting in the env file is wrong, so systemd shouldn't keep retrying. `cinder config check --env /srv/cinder/cs/cinder-cs.env` says which one. Settings in the unit win over a `cinder.env` in `CINDER_ROOT`, but anything only that second file sets counts too.
 
 The publish folder also needs `libdave.so` (DAVE voice encryption) and a `libopus.so` symlink to the system libopus. Restarting drops her from voice; check the dashboard's voice state before restarting.
 

@@ -83,7 +83,7 @@ Discord gateway / voice (Discord.Net + DAVE)          browser (dashboard, Activi
 | `src/Cinder.Core` | all bot logic, no Discord types; `Py/` holds exact ports of the Python helpers the logic depends on (random, regex, json, string formatting) |
 | `src/Cinder.Discord` | Discord client, voice link, rich presence |
 | `src/Cinder.Web` | dashboard API, Discord Activity, public site, bridge server |
-| `src/Cinder.Host` | `cinder` executable: runs the bot, plus subcommands `train`, `avatar`, `activity-dev`, `set-bio-link`, `rpc-serve` |
+| `src/Cinder.Host` | `cinder` executable: runs the bot, plus subcommands `config check`, `train`, `avatar`, `activity-dev`, `set-bio-link`, `rpc-serve` |
 | `tests/Cinder.Tests` | xUnit suite (ported pytest suite plus C# only tests) |
 | `tests/Cinder.Fakes` | virtual clock / loop and fakes shared by tests and the parity runner |
 | `parity/` | scripted scenarios, recorded Python goldens and helper vectors, see PARITY.md |
@@ -113,23 +113,18 @@ Parity against the Python bot: `scripts/parity.sh check` (C# only, against the c
 ```
 scripts/build.sh              # self-contained linux-x64 build in publish/, copies the UI and persona from ../cinder-ui
 cp cinder.env.example publish/cinder.env
-# fill in DISCORD_TOKEN and ALLOWED_GUILD_ID at least
-CINDER_ROOT=$PWD/publish publish/cinder
+# fill in the first block of publish/cinder.env
+publish/cinder config check
+publish/cinder
 ```
 
 The bot also needs `libdave.so` and `libopus.so` next to the binary for voice, and an Ollama server with the models named in the env file (or a hosted API, see `docs/providers.md`). See `docs/DEPLOY-NOTES.md` for the full picture (service user, GPU desktop, image service, training).
 
 ## Configuration
 
-Everything is set through environment variables, read from `cinder.env` in `CINDER_ROOT` and from the process environment. `cinder.env.example` lists every variable the code reads; empty means the built-in default. The ones that matter first:
+Everything is set in one file, `cinder.env`. Fill in the first block (bot token, server id, your own id, and Ollama if it isn't on the same machine), leave the rest alone, and run `cinder config check`. It lists every problem at once and shows which features are on and why.
 
-- `DISCORD_TOKEN`, `ALLOWED_GUILD_ID`, `OWNER_ID`: the bot account, the one guild she answers in, and the owner's Discord user id
-- `OLLAMA_URL`, `LOCAL_MODEL`, `VISION_MODEL`, `DEEPSEEK_API_KEY`: the models
-- `LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (and the same for `VISION_*`, `FILTER_*`, `HELPER_*`): run chat, vision, the filter or the hard questions helper on a hosted API instead of Ollama, see [docs/providers.md](docs/providers.md)
-- `IMAGE_URL`, `WHISPER_URL`, `TTS_URL`: the GPU side services
-- `WHISPER_PROVIDER`, `TTS_PROVIDER`, `IMAGE_PROVIDER` (with `*_BASE_URL`, `*_API_KEY`, `*_MODEL`): use a hosted API (OpenAI, Groq, Together, ElevenLabs or any OpenAI-compatible server) instead of the local service for speech to text, her voice or pictures. Empty keeps the local services. What each provider supports and what is lost is in [docs/providers.md](docs/providers.md)
-- `WEB_KEY`, `WEB_PORT`, `WEB_BIND`, `BASE_PATH`: the dashboard; it only starts when `WEB_KEY` is set and must sit behind an authenticating reverse proxy
-- `SITE_HOST`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`: public site and Discord Activity login
+[docs/CONFIG.md](docs/CONFIG.md) has the walkthrough, a table of the features and three example setups: a small box without a GPU, one GPU machine, and a bot that uses models on another server. `cinder.env.example` explains every setting, one line each. Hosted models and voices are in [docs/providers.md](docs/providers.md).
 
 Never commit `cinder.env` or anything under `data/`.
 
