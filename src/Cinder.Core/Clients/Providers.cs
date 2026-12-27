@@ -72,6 +72,22 @@ public static class Providers
         _ => throw new ValueError(Py.F("%s isn't a hosted provider", s.Name)),
     };
 
+    public static IChatModel Chat(Config config, string model, bool warm)
+    {
+        if (config.Llm.Remote)
+        {
+            var hosted = Remote(config.Llm);
+            hosted.Temperature = config.Temperature;
+            return hosted;
+        }
+        return new OllamaClient(config.Llm.BaseUrl, model, keepAlive: config.KeepAlive.Length > 0 ? config.KeepAlive : warm ? "24h" : "30m", numCtx: config.NumCtx)
+        {
+            Temperature = config.Temperature,
+            TopP = config.TopP,
+            RepeatPenalty = config.RepeatPenalty,
+        };
+    }
+
     public static IDeepSeek Helper(Config config)
     {
         if (!config.HelperSet) return new DeepSeekClient(config.DeepseekApiKey, config.Helper.BaseUrl, config.Helper.Model);

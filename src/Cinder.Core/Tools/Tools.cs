@@ -287,6 +287,7 @@ public partial class Tools : IToolbox
     {
         var extra = ctx.Extra?.FirstOrDefault(e => e.Name == name);
         ToolSpec? handler = null;
+        if (extra == null && !Allows(name)) return Py.F("error: %s is turned off here", name);
         if (extra == null && !Handlers.TryGetValue(name, out handler)) return Py.F("error: no tool called %s", name);
         if (ctx.Offered != null && !ctx.Offered.Contains(name))
         {

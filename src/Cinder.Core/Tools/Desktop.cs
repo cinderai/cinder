@@ -515,6 +515,8 @@ public partial class Desktop : IToolGroup
         if (!Apps.ContainsKey(name) && BrowserNames.Contains(name) && Apps.ContainsKey("browser")) name = "browser";
         if (!Apps.TryGetValue(name, out var cmd))
             return Refuse(ctx, "desktop_open", name, Py.F("error: I can only open %s", string.Join(", ", Py.Sorted(Apps.Keys))));
+        if (name == "terminal" && Tools is Tools box && !box.Allows("run_command"))
+            return Refuse(ctx, "desktop_open", name, "my terminal is turned off here");
         if (name == "terminal" && !WebTools.SwitchOn(Memory, "shell_on"))
             return Refuse(ctx, "desktop_open", name, "my terminal is off right now, ned has to turn it on");
         var refused = Gate(ctx, "desktop_open", name);

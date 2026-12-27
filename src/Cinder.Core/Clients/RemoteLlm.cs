@@ -38,6 +38,7 @@ public abstract class RemoteLlm : IChatModel
     public int Retries { get; set; } = 3;
     public double MaxWait { get; set; } = 30;
     public double? Limit { get; set; }
+    public double Temperature { get; set; } = 0.9;
     public int MaxTokens { get; set; } = (int)OllamaClient.EnvFloat("LLM_MAX_TOKENS", 1024);
     public int MinTokens { get; set; } = (int)OllamaClient.EnvFloat("LLM_MIN_TOKENS", 512);
 
@@ -98,7 +99,7 @@ public abstract class RemoteLlm : IChatModel
         var tries = 0;
         while (true)
         {
-            var payload = Payload(messages, tools is { Count: > 0 } ? tools : null, cap, temperature ?? 0.9);
+            var payload = Payload(messages, tools is { Count: > 0 } ? tools : null, cap, temperature ?? Temperature);
             if (noTemperature) payload.Remove("temperature");
             body = await Send(payload, ct);
             reply = Read(body);

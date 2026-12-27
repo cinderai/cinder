@@ -5,6 +5,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" />
     <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="Tomlyn" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
   </ItemGroup>
   <ItemGroup>
@@ -15,5 +16,6 @@
     <EmbeddedResource Include="../../data/filter/presets.json" LogicalName="filter-presets.json" />
     <EmbeddedResource Include="../../data/filter/slurs.txt" LogicalName="filter-slurs.txt" />
     <EmbeddedResource Include="../../cinder.env.example" LogicalName="cinder.env.example" />
+    <EmbeddedResource Include="../../settings.json" LogicalName="settings.json" />
   </ItemGroup>
 </Project>

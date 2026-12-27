@@ -26,3 +26,4 @@ __pycache__/
 .vs/
 .idea/
 *.user
+cinder.toml

@@ -84,7 +84,7 @@ public static class Program
         var persona = Agent.ReadPersona(config.PersonaPath, platform.Files);
         var trained = config.Llm.Remote ? config.Llm.Label : new TrainState(Path.Join(Path.GetDirectoryName(config.DbPath)!, "adapters")).Active(config.LocalModel);
         platform.Out.Print(Py.F("chat model: %s", trained));
-        IChatModel llm = config.Llm.Remote ? Providers.Remote(config.Llm) : new OllamaClient(config.Llm.BaseUrl, trained, keepAlive: platform.Env.Or("KEEP_WARM", "1") != "0" ? "24h" : "30m");
+        IChatModel llm = Providers.Chat(config, trained, platform.Env.Or("KEEP_WARM", "1") != "0");
         var deepseek = Providers.Helper(config);
         var image = MediaProviders.Image(media, config.ImageUrl, platform);
         var whisper = MediaProviders.Whisper(media, config.WhisperUrl, platform);
@@ -149,6 +149,7 @@ public static class Program
         if (!config.AvatarOn) tools.Hide(Tools.AvatarTools);
         Sharing.Live.Tools = tools;
         foreach (var spec in Sharing.Live.Handlers()) tools.Handlers[spec.Name] = spec;
+        tools.TurnOff(config.ToolsOff);
         var sources = EyeSources.Parse(platform.Env.Or("EYES_SOURCES", "desktop"), tools.Screen, platform);
         if (vision != null && sources.Count > 0)
         {
@@ -224,7 +225,7 @@ public static class Program
         });
         try
         {
-            reflector.Start();
+            if (config.MemoryOn) reflector.Start();
             warm.Start();
             Sharing.Live.StartLoop();
             Eyes.Current?.Start();

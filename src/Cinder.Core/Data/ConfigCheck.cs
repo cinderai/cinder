@@ -25,12 +25,14 @@ public sealed class ConfigCheck
         if (!dry) Required(env);
         if (root != null && new[] { "persona.md", "appearance.md" }.Where(f => !System.IO.File.Exists(Path.Join(root, f))).ToList() is { Count: > 0 } lost)
             Bad(Py.F("%s missing in %s. Copy it from cinder-ui, or point CINDER_ROOT at the folder that has it", string.Join(" and ", lost), root));
+        foreach (var wrong in settings.Wrong) Bad(wrong);
         foreach (var note in settings.Notes) Warn(note);
         foreach (var key in urls)
             if (env.TryGetValue(key, out var v) && !Url(v)) Bad(Py.F("%s has to be a full address like %s", key, Settings.All[key].Default));
         if (Config.WebKey.Length > 0 && Config.WebPort is < 1 or > 65535) Bad("WEB_PORT has to be between 1 and 65535");
         foreach (var problem in Config.Problems()) Bad(problem);
         Misspelled();
+        if (!Config.Llm.Remote && Config.ContextTokens > Config.NumCtx) Warn(Py.F("CONTEXT_TOKENS is %s but OLLAMA_NUM_CTX is %s, so Ollama cuts off the start. Raise OLLAMA_NUM_CTX or lower CONTEXT_TOKENS", Config.ContextTokens, Config.NumCtx));
         Look(env, displayUp ?? DisplayUp);
     }
 
@@ -66,10 +68,12 @@ public sealed class ConfigCheck
     {
         foreach (var key in settings.InFile.Keys.Where(k => !Settings.All.ContainsKey(k)))
         {
-            if (key.StartsWith("export ", StringComparison.Ordinal)) Warn(Py.F("take the word export off the %s line, it's ignored like this", key[7..]));
-            else if (Difflib.GetCloseMatches(key, Settings.All.Keys, 1, 0.85) is [var near, ..]) Warn(Py.F("%s isn't a setting, did you mean %s?", key, near));
+            if (key.StartsWith("export ", StringComparison.Ordinal)) Say(key[7..], Py.F("take the word export off the %s line, it's ignored like this", key[7..]));
+            else if (Settings.Near(key) is { } near) Say(near, Py.F("%s isn't a setting, did you mean %s?", key, near));
         }
     }
+
+    void Say(string meant, string text) => Problems.Add(new ConfigProblem(Settings.All.GetValueOrDefault(meant)?.Rule != null, text));
 
     static bool DisplayUp(string display)
     {
@@ -105,6 +109,10 @@ public sealed class ConfigCheck
         Media("pictures", "IMAGE", Config.ImageUrl, env);
         Add("desktop and games", Config.DesktopOn, Config.DesktopOn ? "display " + Config.DesktopDisplay : "CINDER_DESKTOP is off");
         if (Config.DesktopOn && !displayUp(Config.DesktopDisplay)) Warn(Py.F("nothing runs on display %s. Start her desktop, or set CINDER_DESKTOP=off if this machine has none", Config.DesktopDisplay));
+        Add("notes about people", Config.MemoryOn && !Config.ToolsOff.Contains("remember"), !Config.MemoryOn ? "CINDER_MEMORY is off" : Config.ToolsOff.Contains("remember") ? "turned off in TOOLS_OFF or TOOLS_ONLY" : "kept in data/cinder.db");
+        Add("shell", Config.ShellOn && !Config.ToolsOff.Contains("run_command"), !Config.ShellOn ? "CINDER_SHELL is off" : Config.ToolsOff.Contains("run_command") ? "turned off in TOOLS_OFF or TOOLS_ONLY" : "she can run commands as her own Linux user");
+        var gone = Tools.Groups.Where(g => g.Value.All(Config.ToolsOff.Contains)).Select(g => g.Key).ToList();
+        if (Config.ToolsOff.Count > 0) Add("turned off tools", false, string.Join(", ", gone.Concat(Config.ToolsOff.Except(gone.SelectMany(g => Tools.Groups[g])).Order(StringComparer.Ordinal))));
         Add("avatar", Config.AvatarOn && Config.WebKey.Length > 0, !Config.AvatarOn ? "CINDER_AVATAR is off" : Config.WebKey.Length > 0 ? "a page on the dashboard" : "it's part of the dashboard, set WEB_KEY");
         var bridge = BridgeOptions.From(env);
         var broken = bridge.Enabled ? bridge.Problem() : null;
@@ -169,15 +177,36 @@ public sealed class ConfigCheck
     public string Summary()
     {
         var lines = Problems.OrderByDescending(p => p.Fatal).Select(p => (p.Fatal ? "  fix   " : "  note  ") + p.Text).ToList();
-        lines.Insert(0, Ok ? "cinder.env works, but look at these:" : Py.F("Cinder can't start yet, %d thing%s to fix in %s:", Problems.Count(p => p.Fatal), Problems.Count(p => p.Fatal) == 1 ? "" : "s", settings.File));
+        lines.Insert(0, Ok ? "her settings work, but look at these:" : Py.F("Cinder can't start yet, %d thing%s to fix in %s:", Problems.Count(p => p.Fatal), Problems.Count(p => p.Fatal) == 1 ? "" : "s", settings.File));
         return Hide(string.Join('\n', lines));
     }
+
+    public string Show(bool changed = false)
+    {
+        var lines = new List<string>();
+        var section = "";
+        foreach (var (setting, value, from) in settings.Effective())
+        {
+            if (changed && from == "default") continue;
+            if (setting.Section != section)
+            {
+                if (lines.Count > 0) lines.Add("");
+                lines.Add(section = setting.Section);
+            }
+            var shown = Settings.Secret(setting.Name) ? value.Length > 0 ? "[hidden]" : "" : NoLogin(value.ReplaceLineEndings(" "));
+            lines.Add(Py.F("  %s = %s   (%s%s)", setting.Name, shown, from, Settings.Dashboard.Contains(setting.Name) ? ", the dashboard can change it" : ""));
+        }
+        return lines.Count > 0 ? Hide(string.Join('\n', lines)) : "nothing is set, she uses the defaults";
+    }
+
+    static string NoLogin(string value) => value.Contains("://") && Uri.TryCreate(value, UriKind.Absolute, out var u) && u.UserInfo.Length > 0 ? value.Replace(u.UserInfo + "@", "") : value;
 
     public string Report()
     {
         var lines = new List<string>
         {
             Py.F("settings file: %s (%s)", settings.File, settings.Unreadable != null ? "can't be read" : settings.Found ? Py.F("%d values set", settings.InFile.Count(kv => kv.Value.Length > 0)) : "not there, copy cinder.env.example to it"),
+            Py.F("config file: %s (%s)", settings.ConfigPath, settings.ConfigFound ? Py.F("%d values set", settings.InConfig.Count) : "not there, that's fine. Make one with: cinder config init"),
             "",
             Problems.Count > 0 ? Summary() : "no problems found",
             "",

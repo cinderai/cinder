@@ -165,6 +165,7 @@ public sealed partial class Agent : IAgent
             ? new JsonArray(Tools.SchemasFor(null, voice: ctx.ViaVoice).Where(s => only.Contains(PyJson.ToPlain(s!["function"]!["name"]) as string ?? "")).Select(s => s!.DeepClone()).ToArray())
             : Tools.SchemasFor(ctx.TriggerText, voice: ctx.ViaVoice);
         if (ctx.ContextPressure) offered = Cinder.Core.Tools.WithCurate(offered);
+        if (Tools is Tools box) offered = box.Kept(offered);
         if (ctx.Hide.Count > 0) offered = new JsonArray(offered.Where(s => !ctx.Hide.Contains(PyJson.ToPlain(s!["function"]!["name"]) as string ?? "")).Select(s => s!.DeepClone()).ToArray());
         foreach (var extra in ctx.Extra ?? []) offered.Add(extra.Spec.DeepClone());
         ctx.Offered = new HashSet<string>(offered.Select(s => (string)PyJson.ToPlain(s!["function"]!["name"])!));

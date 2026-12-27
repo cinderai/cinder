@@ -36,19 +36,57 @@ public static class Cli
         _ => null,
     };
 
+    const string ConfigUsage = """
+        usage: cinder config check   look for mistakes and show which features are on
+               cinder config show    every setting, its value and where it came from. Add --changed to skip the defaults
+               cinder config init    write a cinder.toml to fill in
+        add --env path/to/cinder.env to use another file, its cinder.toml is looked for next to it
+        """;
+
     static int ConfigCommand(string[] args)
     {
         var at = Array.IndexOf(args, "--env");
         var file = at >= 0 && at + 1 < args.Length ? args[at + 1] : null;
-        if (args.FirstOrDefault() is { } verb && verb != "check" && !verb.StartsWith("--", StringComparison.Ordinal) || at >= 0 && file == null)
+        var verb = args.FirstOrDefault() is { } first && !first.StartsWith("--", StringComparison.Ordinal) ? first : "check";
+        var rest = args.Where((a, i) => (at < 0 || i != at && i != at + 1) && !(i == 0 && a == verb)).ToList();
+        if (verb is not ("check" or "show" or "init") || at >= 0 && file == null || rest.Any(a => !(verb == "show" && a == "--changed")))
         {
-            Console.Error.WriteLine("usage: cinder config check [--env path/to/cinder.env]");
+            Console.Error.WriteLine(ConfigUsage);
             return 2;
         }
         var settings = file == null ? Settings.Current ?? Settings.Read() : Settings.Read(file);
+        if (verb == "init") return Init(settings);
         var check = new ConfigCheck(settings, root: settings.Values.GetValueOrDefault("CINDER_ROOT") ?? Config.Root);
+        if (verb == "show")
+        {
+            Console.WriteLine(check.Show(rest.Contains("--changed")));
+            if (check.Ok) return 0;
+            Console.Error.WriteLine(check.Summary());
+            return ConfigCheck.ExitCode;
+        }
         Console.WriteLine(check.Report());
         return check.Ok ? 0 : ConfigCheck.ExitCode;
+    }
+
+    static int Init(Settings settings)
+    {
+        try
+        {
+            using var file = new StreamWriter(new FileStream(settings.ConfigPath, FileMode.CreateNew));
+            file.Write(ConfigFile.Starter());
+        }
+        catch (IOException) when (File.Exists(settings.ConfigPath))
+        {
+            Console.Error.WriteLine(settings.ConfigPath + " is already there, I left it alone");
+            return 1;
+        }
+        catch (Exception err) when (err is IOException or UnauthorizedAccessException)
+        {
+            Console.Error.WriteLine(Py.F("couldn't write %s: %s", settings.ConfigPath, err.Message));
+            return 1;
+        }
+        Console.WriteLine(Py.F("wrote %s. Change what you like, then run: cinder config check", settings.ConfigPath));
+        return 0;
     }
 
     static int RpcServe(string[] args)

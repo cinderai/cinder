@@ -35,6 +35,9 @@ public sealed partial class OllamaClient : IOllama
     }
     public string KeepAlive { get; }
     public int NumCtx { get; }
+    public double Temperature { get; init; } = 0.9;
+    public double TopP { get; init; } = 0.9;
+    public double RepeatPenalty { get; init; } = 1.15;
     public HttpClient? Session { get; private set; }
     public JsonObject? LastStats { get; private set; }
     public string? Held { get; set; }
@@ -68,7 +71,7 @@ public sealed partial class OllamaClient : IOllama
     public async Task<JsonObject> Chat(IReadOnlyList<JsonObject> messages, JsonArray? tools = null, bool? think = null, int? maxTokens = null, double? temperature = null, CancellationToken ct = default)
     {
         if (Held != null) throw new RuntimeError(Held);
-        var options = new JsonObject { ["num_ctx"] = NumCtx, ["temperature"] = 0.9, ["top_p"] = 0.9, ["repeat_penalty"] = 1.15 };
+        var options = new JsonObject { ["num_ctx"] = NumCtx, ["temperature"] = Temperature, ["top_p"] = TopP, ["repeat_penalty"] = RepeatPenalty };
         var payload = new JsonObject
         {
             ["model"] = Model,

@@ -32,10 +32,18 @@ public sealed record Config
     public int ContextMessages { get; init; } = 100;
     public int ContextTokens { get; init; } = 8192;
     public int VramBudgetMb { get; init; } = 16000;
+    public int NumCtx { get; init; } = 8192;
+    public double Temperature { get; init; } = 0.9;
+    public double TopP { get; init; } = 0.9;
+    public double RepeatPenalty { get; init; } = 1.15;
+    public string KeepAlive { get; init; } = "";
     public double PingHours { get; init; } = 2.0;
     public string ScreenDisplay { get; init; } = ":2";
     public string DesktopDisplay { get; init; } = ":2";
     public bool DesktopOn { get; init; } = true;
+    public bool ShellOn { get; init; } = true;
+    public bool MemoryOn { get; init; } = true;
+    public IReadOnlySet<string> ToolsOff { get; init; } = new HashSet<string>();
     public bool AvatarOn { get; init; } = true;
     public string RpcFile { get; init; } = RpcState.DefaultPath;
     public string DesktopXauth { get; init; } = "";
@@ -121,6 +129,14 @@ public sealed record Config
         return From(merged);
     }
 
+    static HashSet<string> Off(IReadOnlyDictionary<string, string> env)
+    {
+        var off = Tools.Without(Rule.Items(env.GetValueOrDefault("TOOLS_OFF") ?? ""), Rule.Items(env.GetValueOrDefault("TOOLS_ONLY") ?? ""));
+        if (!Settings.On(env, "CINDER_SHELL")) off.UnionWith(Tools.Groups["shell"]);
+        if (!Settings.On(env, "CINDER_MEMORY")) off.UnionWith(Tools.Groups["memory"]);
+        return off;
+    }
+
     public static Config From(IReadOnlyDictionary<string, string> merged)
     {
         string Get(string key, string fallback) => merged.TryGetValue(key, out var v) ? v : fallback;
@@ -132,6 +148,7 @@ public sealed record Config
             return "";
         }
         string Full(string key, string fallback) => Or(key) is { Length: > 0 } v ? v : fallback;
+        double Num(string key, double fallback) => double.TryParse(Or(key), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var n) ? n : fallback;
         var ollama = Full("OLLAMA_URL", "http://127.0.0.1:11434").TrimEnd('/');
         var llm = Providers.Read(merged, "LLM", "ollama", ollama, "");
         llm = llm with { Model = llm.Remote ? Or("LLM_MODEL") : Or("LLM_MODEL") is { Length: > 0 } lm ? lm : Full("LOCAL_MODEL", "qwen3:8b") };
@@ -161,12 +178,24 @@ public sealed record Config
             ImageUrl = Full("IMAGE_URL", "http://127.0.0.1:7870").TrimEnd('/'),
             WhisperUrl = Full("WHISPER_URL", "http://127.0.0.1:7871").TrimEnd('/'),
             TtsUrl = Full("TTS_URL", "http://127.0.0.1:7872").TrimEnd('/'),
+            CooldownSeconds = Num("REPLY_COOLDOWN", 45),
+            MaxRounds = (int)Num("TOOL_ROUNDS", 6),
+            ContextMessages = (int)Num("CONTEXT_MESSAGES", 100),
+            VramBudgetMb = (int)Num("VRAM_BUDGET_MB", 16000),
+            NumCtx = (int)Num("OLLAMA_NUM_CTX", 8192),
+            Temperature = Num("CHAT_TEMPERATURE", 0.9),
+            TopP = Num("CHAT_TOP_P", 0.9),
+            RepeatPenalty = Num("CHAT_REPEAT_PENALTY", 1.15),
+            KeepAlive = Or("CHAT_KEEP_ALIVE") is var keep && keep == "-1" ? "-1m" : keep,
             PingHours = ToHours(Maybe("PING_HOURS")),
             ScreenDisplay = Or("SCREEN_DISPLAY", "DESKTOP_DISPLAY") is { Length: > 0 } sd ? sd : ":2",
             ScreenXauth = Or("SCREEN_XAUTH") is { Length: > 0 } sx ? sx : Get("DESKTOP_XAUTH", ""),
             DesktopDisplay = Or("DESKTOP_DISPLAY") is { Length: > 0 } dd ? dd : ":2",
             RpcFile = Or("RPC_STATE") is { Length: > 0 } rs ? rs : RpcState.DefaultPath,
             DesktopOn = Settings.On(merged, "CINDER_DESKTOP"),
+            ShellOn = Settings.On(merged, "CINDER_SHELL"),
+            MemoryOn = Settings.On(merged, "CINDER_MEMORY"),
+            ToolsOff = Off(merged),
             AvatarOn = Settings.On(merged, "CINDER_AVATAR"),
             DesktopXauth = Get("DESKTOP_XAUTH", ""),
             DesktopApps = Or("DESKTOP_APPS") is { Length: > 0 } da ? da : Path.Join(Root, "desktop_apps.json"),

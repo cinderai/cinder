@@ -259,7 +259,7 @@ public sealed partial class CinderCore : IMessageHandler
             var now = platform.Clock.Time();
             notes.Add("Older messages that might matter:\n" + string.Join("\n", older.Select(r => FormatLine(r, now))));
         }
-        var kept = Mind.Notes(Memory, msg.ChannelId, msg.AuthorId, msg.Text, recent);
+        var kept = !Config.MemoryOn ? "" : Mind.Notes(Memory, msg.ChannelId, msg.AuthorId, msg.Text, recent);
         if (kept.Length > 0) notes.Insert(0, kept);
         if (!Plain)
         {
@@ -306,6 +306,10 @@ public sealed partial class CinderCore : IMessageHandler
         return string.Join("\n\n", parts);
     }
 
+    public const string OffNote = "They asked for something that's turned off here, so it didn't happen. Tell them you can't do that here in a few words, don't claim you did it.";
+
+    bool Can(params string[] names) => Agent.Tools is not Tools box || names.All(box.Allows);
+
     public async Task<string> MemoryRequest(Incoming msg, RunContext ctx, string notes)
     {
         var text = Asked(msg.Text);
@@ -330,6 +334,7 @@ public sealed partial class CinderCore : IMessageHandler
             if (!wordsAz09.FindAllStrings(Py.Lower(query)).Any(w => !Vague.Contains(w))) return notes;
             args = new JsonObject { ["query"] = query };
         }
+        if (!Can(name)) return Join(notes, OffNote);
         var output = await Agent.Tools.Dispatch(name, args, ctx);
         return Join(notes, Py.F("You already ran %s for this message and it said: %s. Tell them what really happened in a few words, don't claim anything else.", name, output));
     }
@@ -384,9 +389,11 @@ public sealed partial class CinderCore : IMessageHandler
         var wish = VoiceWish(text);
         if (LeaveAsk.Search(text) != null || wish == "leave_voice") call = ("leave_voice", new JsonObject());
         else if (JoinAsk.Search(text) != null || wish == "join_voice") call = ("join_voice", new JsonObject());
+        else if (!Can("stage_screen") && ScreenShare.Ask.Search(text) != null) return Join(notes, OffNote);
         else if (ScreenShare.Ask.Search(text) != null && await ScreenShare.Request(ScreenShare.Stage, msg.AuthorName, Config.OwnerId != 0 && msg.AuthorId == Config.OwnerId, async () => msg.ViaVoice || await Surface.VoiceChannelOf(msg.AuthorId) != null) is { } shared)
             return Join(notes, shared);
         else if (ClipAsk.Search(text) != null) call = ("screen_clip", new JsonObject { ["seconds"] = 8 });
+        else if (!Can("screenshot", "desktop_window") && ShotOf.Search(text) != null) return Join(notes, OffNote);
         else if (ShotOf.Search(text) is { } of && DeskAsk.Who(of.Group(1)!, text) is { Ok: true, Window: { Length: > 0 } shotWindow } && !(Config.OwnerId != 0 && msg.AuthorId != Config.OwnerId))
         {
             var raised = await Agent.Tools.Dispatch("desktop_window", new JsonObject { ["action"] = "raise", ["window"] = shotWindow }, ctx);
@@ -396,6 +403,7 @@ public sealed partial class CinderCore : IMessageHandler
         }
         else if (ShotAsk.Search(text) != null) call = ("screenshot", new JsonObject());
         if (call == null) return notes;
+        if (!Can(call.Value.Name)) return Join(notes, OffNote);
         if (call.Value.Name == "leave_voice" && Config.OwnerId != 0 && msg.AuthorId != Config.OwnerId)
             return Join(notes, Py.F("%s told you to leave the call but only ned can send you away. You did not leave and you are staying. Answer them playfully in a few words, and don't mention rules or tools.", msg.AuthorName));
         var output = await Agent.Tools.Dispatch(call.Value.Name, call.Value.Args, ctx);
@@ -404,7 +412,7 @@ public sealed partial class CinderCore : IMessageHandler
 
     public async Task<string> RobloxRequest(Incoming msg, RunContext ctx, string notes)
     {
-        if (Launchers.Instance is not { } launchers) return notes;
+        if (Launchers.Instance is not { } launchers || !Can("roblox_play")) return notes;
         if (RobloxAsk.Parse(Asked(msg.Text)) is not { } wish)
         {
             if (launchers.KnownGame(Asked(msg.Text)) is { } known)
@@ -432,6 +440,7 @@ public sealed partial class CinderCore : IMessageHandler
     {
         if ((Agent.Tools as Tools)?.DesktopGroup is not Desktop desk || !WebTools.SwitchOn(Memory, "desktop_on")) return notes;
         if (DeskAsk.Browser(Asked(msg.Text)) is not { } wish) return notes;
+        if (!Can("desktop_open", "desktop_type")) return Join(notes, OffNote);
         if (wish.Refused || (wish.Url != null && desk.TargetBlocked(wish.Url + " " + wish.Query, Config.OwnerId != 0 && msg.AuthorId == Config.OwnerId)))
             return Join(notes, "They asked you to open a link or search you won't do (private, unsafe or not something you pull up). You did not open anything. Brush it off in a few words, don't claim you opened it.");
         ctx.Hide.UnionWith(Cinder.Core.Tools.Desktop);
@@ -469,6 +478,7 @@ public sealed partial class CinderCore : IMessageHandler
     {
         if (!WebTools.SwitchOn(Memory, "desktop_on") || (Agent.Tools as Tools)?.DesktopGroup is not Desktop) return notes;
         if (DeskAsk.Window(Asked(msg.Text)) is not { } wish) return notes;
+        if (!Can("desktop_window")) return Join(notes, OffNote);
         var args = new JsonObject { ["action"] = wish.Action };
         if (wish.Window != null) args["window"] = wish.Window;
         ctx.Hide.UnionWith(Cinder.Core.Tools.Desktop);
@@ -480,6 +490,7 @@ public sealed partial class CinderCore : IMessageHandler
     {
         if (!WebTools.SwitchOn(Memory, "desktop_on") || (Agent.Tools as Tools)?.DesktopGroup is not Desktop) return notes;
         if (DeskKeys.Parse(Asked(msg.Text)) is not { } step) return notes;
+        if (!Can(step.Tool)) return Join(notes, OffNote);
         var args = new JsonObject();
         foreach (var (key, value) in step.Args) args[key] = value is int n ? n : value?.ToString();
         ctx.Hide.UnionWith(Cinder.Core.Tools.Desktop);
@@ -490,7 +501,7 @@ public sealed partial class CinderCore : IMessageHandler
 
     public async Task<string> MessageRequest(Incoming msg, RunContext ctx, string notes)
     {
-        if ((Agent.Tools as Tools)?.MessagingGroup is not Messaging mess) return notes;
+        if ((Agent.Tools as Tools)?.MessagingGroup is not Messaging mess || !Can("dm_user")) return notes;
         var output = await mess.Request(Asked(msg.Text), ctx);
         if (output == null) return notes;
         return Join(notes, Py.F("You already handled that message request and the result was: %s. Say it in a few plain words, nothing about tools, and don't do it again.", output));
