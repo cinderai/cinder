@@ -33,6 +33,8 @@ The script uses Docker if it's there and Podman if it isn't. If you have both an
 
 After changing `cinder.env`, run `sh container/run.sh` again. Your file is never overwritten.
 
+Every rebuild leaves the old image behind, a few GB each time. `docker image prune` (or `podman image prune`) clears those.
+
 ## Where the models run
 
 She needs a chat model from somewhere:
