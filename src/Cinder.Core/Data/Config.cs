@@ -35,6 +35,8 @@ public sealed record Config
     public double PingHours { get; init; } = 2.0;
     public string ScreenDisplay { get; init; } = ":2";
     public string DesktopDisplay { get; init; } = ":2";
+    public bool DesktopOn { get; init; } = true;
+    public bool AvatarOn { get; init; } = true;
     public string RpcFile { get; init; } = RpcState.DefaultPath;
     public string DesktopXauth { get; init; } = "";
     public string DesktopApps { get; init; } = Path.Join(Root, "desktop_apps.json");
@@ -59,11 +61,15 @@ public sealed record Config
 
     public IEnumerable<string> Keys() => new[] { Llm.ApiKey.Value, VisionLlm.ApiKey.Value, FilterLlm.ApiKey.Value, Helper.ApiKey.Value }.Where(k => k.Length > 0).Distinct();
 
-    public string? Problem() =>
-        Providers.Problem(Llm, "LLM", "LLM_MODEL")
-        ?? (VisionModel.Length > 0 || VisionUnnamed ? Providers.Problem(VisionLlm, "VISION", "VISION_MODEL") : null)
-        ?? (FilterModel.Length > 0 ? Providers.Problem(FilterLlm, "FILTER", "FILTER_MODEL") : null)
-        ?? (HelperSet ? Providers.Problem(Helper, "HELPER", "HELPER_MODEL") : null);
+    public string? Problem() => Problems().FirstOrDefault();
+
+    public IEnumerable<string> Problems() =>
+    [
+        .. Providers.Problems(Llm, "LLM", "LLM_MODEL"),
+        .. VisionModel.Length > 0 || VisionUnnamed ? Providers.Problems(VisionLlm, "VISION", "VISION_MODEL") : [],
+        .. FilterModel.Length > 0 ? Providers.Problems(FilterLlm, "FILTER", "FILTER_MODEL") : [],
+        .. HelperSet ? Providers.Problems(Helper, "HELPER", "HELPER_MODEL") : [],
+    ];
 
     public static Dictionary<string, string> ReadEnvFile(string path)
     {
@@ -109,8 +115,14 @@ public sealed record Config
 
     public static Config Load(string? envPath = null, IReadOnlyDictionary<string, string>? environ = null)
     {
+        if (envPath == null && environ == null && Settings.Current is { } ready) return From(ready.Values);
         var merged = ReadEnvFile(envPath ?? Path.Join(Root, "cinder.env"));
         foreach (var kv in environ ?? Env.Process().Values) merged[kv.Key] = kv.Value;
+        return From(merged);
+    }
+
+    public static Config From(IReadOnlyDictionary<string, string> merged)
+    {
         string Get(string key, string fallback) => merged.TryGetValue(key, out var v) ? v : fallback;
         string? Maybe(string key) => merged.TryGetValue(key, out var v) ? v : null;
         string Or(params string[] keys)
@@ -119,9 +131,10 @@ public sealed record Config
                 if (merged.TryGetValue(k, out var v) && v.Length > 0) return v;
             return "";
         }
-        var ollama = Get("OLLAMA_URL", "http://127.0.0.1:11434").TrimEnd('/');
+        string Full(string key, string fallback) => Or(key) is { Length: > 0 } v ? v : fallback;
+        var ollama = Full("OLLAMA_URL", "http://127.0.0.1:11434").TrimEnd('/');
         var llm = Providers.Read(merged, "LLM", "ollama", ollama, "");
-        llm = llm with { Model = llm.Remote ? Or("LLM_MODEL") : Or("LLM_MODEL") is { Length: > 0 } lm ? lm : Get("LOCAL_MODEL", "qwen3:8b") };
+        llm = llm with { Model = llm.Remote ? Or("LLM_MODEL") : Or("LLM_MODEL") is { Length: > 0 } lm ? lm : Full("LOCAL_MODEL", "qwen3:8b") };
         var visionLlm = Providers.Read(merged, "VISION", "ollama", ollama, "", llm);
         var visionModel = Py.Strip(Get("VISION_MODEL", visionLlm.Remote ? visionLlm.Name == llm.Name ? llm.Model : "" : "qwen2.5vl:3b"));
         var filterModel = Py.Strip(Get("FILTER_MODEL", ""));
@@ -142,17 +155,19 @@ public sealed record Config
             DiscordToken = Get("DISCORD_TOKEN", ""),
             DeepseekApiKey = Get("DEEPSEEK_API_KEY", ""),
             OllamaUrl = ollama,
-            LocalModel = llm.Remote ? Get("LOCAL_MODEL", "qwen3:8b") : llm.Model,
+            LocalModel = llm.Remote ? Full("LOCAL_MODEL", "qwen3:8b") : llm.Model,
             AllowedGuildId = ToInt(Maybe("ALLOWED_GUILD_ID")),
             OwnerId = ToInt(Maybe("OWNER_ID")),
-            ImageUrl = Get("IMAGE_URL", "http://127.0.0.1:7870").TrimEnd('/'),
-            WhisperUrl = Get("WHISPER_URL", "http://127.0.0.1:7871").TrimEnd('/'),
-            TtsUrl = Get("TTS_URL", "http://127.0.0.1:7872").TrimEnd('/'),
+            ImageUrl = Full("IMAGE_URL", "http://127.0.0.1:7870").TrimEnd('/'),
+            WhisperUrl = Full("WHISPER_URL", "http://127.0.0.1:7871").TrimEnd('/'),
+            TtsUrl = Full("TTS_URL", "http://127.0.0.1:7872").TrimEnd('/'),
             PingHours = ToHours(Maybe("PING_HOURS")),
             ScreenDisplay = Or("SCREEN_DISPLAY", "DESKTOP_DISPLAY") is { Length: > 0 } sd ? sd : ":2",
             ScreenXauth = Or("SCREEN_XAUTH") is { Length: > 0 } sx ? sx : Get("DESKTOP_XAUTH", ""),
             DesktopDisplay = Or("DESKTOP_DISPLAY") is { Length: > 0 } dd ? dd : ":2",
             RpcFile = Or("RPC_STATE") is { Length: > 0 } rs ? rs : RpcState.DefaultPath,
+            DesktopOn = Settings.On(merged, "CINDER_DESKTOP"),
+            AvatarOn = Settings.On(merged, "CINDER_AVATAR"),
             DesktopXauth = Get("DESKTOP_XAUTH", ""),
             DesktopApps = Or("DESKTOP_APPS") is { Length: > 0 } da ? da : Path.Join(Root, "desktop_apps.json"),
             ContextTokens = (int)ToInt(Maybe("CONTEXT_TOKENS"), 8192) is var ct && ct >= 512 ? ct : 8192,

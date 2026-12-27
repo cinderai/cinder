@@ -45,6 +45,7 @@ public static class MediaProviders
 
     public static IReadOnlyDictionary<string, string> Env(Platform platform)
     {
+        if (Settings.Current != null) return platform.Env.Values;
         var env = Config.ReadEnvFile(Path.Join(Config.Root, "cinder.env"));
         foreach (var kv in platform.Env.Values) env[kv.Key] = kv.Value;
         return env;

@@ -103,7 +103,7 @@ END;
 """;
 
     public static readonly string[] Kinds = ["preference", "fact", "event", "relationship", "joke", "rule"];
-    public static int PerAbout { get; set; } = (int)Py.ParseInt(System.Environment.GetEnvironmentVariable("MEMORY_PER_PERSON") is { Length: > 0 } v ? v : "60");
+    public static int PerAbout { get; set; } = (int)Py.ParseFloat(System.Environment.GetEnvironmentVariable("MEMORY_PER_PERSON") is { Length: > 0 } v ? v : "60");
     public const double MergeAt = 0.75;
     public const int LogKeep = 5000;
     public const int FactMax = 500;

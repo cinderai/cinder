@@ -12,7 +12,7 @@ public static class Cli
         Files = RealFileSystem.Instance,
         Processes = ProcessRunner.Instance,
         Out = ConsoleOutput.Instance,
-        Env = Env.Process(),
+        Env = Settings.Current is { } ready ? new Env(ready.Values) : Env.Process(),
     };
 
     static int ActivityDev(string[] args)
@@ -32,8 +32,24 @@ public static class Cli
         "activity-dev" => ActivityDev(args[1..]),
         "set-bio-link" => BioLink(args[1..]),
         "rpc-serve" => RpcServe(args[1..]),
+        "config" => ConfigCommand(args[1..]),
         _ => null,
     };
+
+    static int ConfigCommand(string[] args)
+    {
+        var at = Array.IndexOf(args, "--env");
+        var file = at >= 0 && at + 1 < args.Length ? args[at + 1] : null;
+        if (args.FirstOrDefault() is { } verb && verb != "check" && !verb.StartsWith("--", StringComparison.Ordinal) || at >= 0 && file == null)
+        {
+            Console.Error.WriteLine("usage: cinder config check [--env path/to/cinder.env]");
+            return 2;
+        }
+        var settings = file == null ? Settings.Current ?? Settings.Read() : Settings.Read(file);
+        var check = new ConfigCheck(settings, root: settings.Values.GetValueOrDefault("CINDER_ROOT") ?? Config.Root);
+        Console.WriteLine(check.Report());
+        return check.Ok ? 0 : ConfigCheck.ExitCode;
+    }
 
     static int RpcServe(string[] args)
     {

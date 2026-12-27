@@ -14,5 +14,6 @@
     <EmbeddedResource Include="Train/toolcalls.json" LogicalName="toolcalls.json" />
     <EmbeddedResource Include="../../data/filter/presets.json" LogicalName="filter-presets.json" />
     <EmbeddedResource Include="../../data/filter/slurs.txt" LogicalName="filter-slurs.txt" />
+    <EmbeddedResource Include="../../cinder.env.example" LogicalName="cinder.env.example" />
   </ItemGroup>
 </Project>

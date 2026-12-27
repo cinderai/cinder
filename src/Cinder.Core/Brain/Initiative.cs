@@ -76,7 +76,7 @@ CREATE INDEX IF NOT EXISTS initiative_log_ts ON initiative_log(ts);
 
 """;
 
-    public static string MaintenanceFile { get; set; } = Environment.GetEnvironmentVariable("MAINTENANCE_FILE") ?? "/srv/cinder/maintenance";
+    public static string MaintenanceFile { get; set; } = Environment.GetEnvironmentVariable("MAINTENANCE_FILE") is { Length: > 0 } file ? file : "/srv/cinder/maintenance";
     public static readonly PyRegex SkipNames = Py.Re(@"start|verify|welcome|rules|announce|log|nsfw|mod|admin|staff|bot|feedback|suggest|ticket", PyReFlags.I);
     public static HashSet<long> SkipIds { get; set; } = Py.Re(@"\d+").FindAllStrings(Environment.GetEnvironmentVariable("INITIATIVE_SKIP") ?? "").Select(x => Py.ParseInt(x)).ToHashSet();
 

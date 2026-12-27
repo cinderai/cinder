@@ -48,16 +48,21 @@ public static class Providers
         return new LlmSettings(name, kind, url, new Hidden(key), model);
     }
 
-    public static string? Problem(LlmSettings s, string prefix, string modelKey)
+    public static string? Problem(LlmSettings s, string prefix, string modelKey) => Problems(s, prefix, modelKey).FirstOrDefault();
+
+    public static IEnumerable<string> Problems(LlmSettings s, string prefix, string modelKey)
     {
-        if (s.Kind.Length == 0) return Py.F("%s_PROVIDER %s isn't known, use ollama, openai, anthropic or one of %s", prefix, s.Name, string.Join(", ", Bases.Keys));
-        if (!s.Remote) return null;
-        if (s.BaseUrl.Length == 0) return Py.F("set %s_BASE_URL, %s_PROVIDER is %s", prefix, prefix, s.Name);
-        if (!s.BaseUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase) && !s.BaseUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
-            return Py.F("%s_BASE_URL has to start with http:// or https://", prefix);
-        if (s.Model.Length == 0) return Py.F("set %s, %s_PROVIDER is %s", modelKey, prefix, s.Name);
-        if (s.ApiKey.Value.Length == 0 && (s.Kind == "anthropic" || Bases.ContainsKey(s.Name))) return Py.F("set %s_API_KEY, %s_PROVIDER is %s", prefix, prefix, s.Name);
-        return null;
+        if (s.Kind.Length == 0)
+        {
+            yield return Py.F("%s_PROVIDER %s isn't known, use ollama, openai, anthropic or one of %s", prefix, s.Name, string.Join(", ", Bases.Keys));
+            yield break;
+        }
+        if (!s.Remote) yield break;
+        if (s.BaseUrl.Length == 0) yield return Py.F("set %s_BASE_URL, %s_PROVIDER is %s", prefix, prefix, s.Name);
+        else if (!s.BaseUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase) && !s.BaseUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+            yield return Py.F("%s_BASE_URL has to start with http:// or https://", prefix);
+        if (s.Model.Length == 0) yield return Py.F("set %s, %s_PROVIDER is %s", modelKey, prefix, s.Name);
+        if (s.ApiKey.Value.Length == 0 && (s.Kind == "anthropic" || Bases.ContainsKey(s.Name))) yield return Py.F("set %s_API_KEY, %s_PROVIDER is %s", prefix, prefix, s.Name);
     }
 
     public static RemoteLlm Remote(LlmSettings s, string name = "llm", HttpClient? http = null, IClock? clock = null) => s.Kind switch

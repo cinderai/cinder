@@ -29,7 +29,7 @@ public static partial class WebApp
         return app;
     }
 
-    public static void WireAware(IBot client, Platform platform, Activity act, Stage stage, ILive? live)
+    public static void WireAware(IBot client, Platform platform, Activity act, Stage stage, ILive? live, bool desktop = true)
     {
         Situation.Busy = () =>
         {
@@ -56,7 +56,7 @@ public static partial class WebApp
                 return new ShareProbe(Steam.Playing, blocked);
             },
             () => client.Voice is { Connected: true } voice && live != null && live.VoicePeople(voice.ChannelId ?? 0).Count > 0,
-            () => SteamGuard.ControlOn, enabled: AutoShare.Default(platform.Env.Values));
+            () => SteamGuard.ControlOn, enabled: desktop && AutoShare.Default(platform.Env.Values));
         AutoShare.Current = auto;
         act.Auto = auto;
         _ = Aio.Spawn(() => auto.Run((s, ct) => platform.Clock.Sleep(s, ct)));
@@ -72,11 +72,11 @@ public static partial class WebApp
         ScreenShare.Stage = act;
         if (Eyes.Current != null) Eyes.Current.Blocked = stage.Gate;
         _ = Aio.Spawn(() => act.Sweeper());
-        WireAware(client, platform, act, stage, live);
+        WireAware(client, platform, act, stage, live, config.DesktopOn);
         foreach (var hook in app.OnStartup) await hook();
         var proxy = ScreenStream.Instance is { } screen ? new ScreenProxy(dash, screen) : null;
         VideoSocket? video = null;
-        if (platform.Env.Values.GetValueOrDefault("ACTIVITY_STREAM") != "0")
+        if (config.DesktopOn && platform.Env.Values.GetValueOrDefault("ACTIVITY_STREAM") != "0")
         {
             var vopt = VideoOptions.From(platform.Env.Values);
             vopt.Display = config.ScreenDisplay;

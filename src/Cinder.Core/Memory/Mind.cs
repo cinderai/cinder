@@ -8,9 +8,9 @@ public static partial class Mind
 {
     static string? EnvOf(string key) => System.Environment.GetEnvironmentVariable(key) is { Length: > 0 } v ? v : null;
 
-    public static int NotesChars { get; set; } = (int)Py.ParseInt(EnvOf("MEMORY_NOTES_CHARS") ?? "1800");
+    public static int NotesChars { get; set; } = (int)Py.ParseFloat(EnvOf("MEMORY_NOTES_CHARS") ?? "1800");
     public static double Every { get; set; } = Py.ParseFloat(EnvOf("MEMORY_REFLECT_EVERY") ?? "20") * 60;
-    public static int Need { get; set; } = (int)Py.ParseInt(EnvOf("MEMORY_REFLECT_MIN") ?? "15");
+    public static int Need { get; set; } = (int)Py.ParseFloat(EnvOf("MEMORY_REFLECT_MIN") ?? "15");
     public static double Timeout { get; set; } = Py.ParseFloat(EnvOf("MEMORY_REFLECT_TIMEOUT") ?? "120");
     public static bool On { get; set; } = !new[] { "0", "off", "no", "false" }.Contains(Py.Lower(Py.Strip(EnvOf("MEMORY_REFLECT") ?? "1")));
     public const int Quiet = 120;

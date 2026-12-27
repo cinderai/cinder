@@ -38,7 +38,7 @@ public static class EyeSources
 {
     public const int MaxSources = 4;
 
-    public static List<IEyeSource> Parse(string spec, IScreen desktop, Platform platform)
+    public static List<IEyeSource> Parse(string spec, IScreen? desktop, Platform platform)
     {
         var found = new List<IEyeSource>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -46,7 +46,7 @@ public static class EyeSources
         {
             if (found.Count >= MaxSources) break;
             IEyeSource? one = null;
-            if (raw == "desktop") one = new EyeScreenSource(desktop);
+            if (raw == "desktop") one = desktop == null ? null : new EyeScreenSource(desktop);
             else if (raw.StartsWith("cam:", StringComparison.Ordinal) && raw.Length > 4)
             {
                 var path = raw[4..];
@@ -55,7 +55,7 @@ public static class EyeSources
             }
             if (one != null && seen.Add(one.Name)) found.Add(one);
         }
-        if (found.Count == 0) found.Add(new EyeScreenSource(desktop));
+        if (found.Count == 0 && desktop != null) found.Add(new EyeScreenSource(desktop));
         return found;
     }
 

@@ -75,7 +75,7 @@ public static partial class Voice
     public static Tape? MakeTape(Env env, Func<double>? clock = null, IOutput? output = null)
     {
         if (env.Get("VOICE_DEBUG") != "1") return null;
-        return new Tape(env.Get("VOICE_DEBUG_DIR", "/srv/cinder/tmp/voice-debug"), clock: clock, output: output);
+        return new Tape(env.Or("VOICE_DEBUG_DIR", "/srv/cinder/tmp/voice-debug"), clock: clock, output: output);
     }
 }
 
@@ -245,7 +245,7 @@ public sealed partial class VoiceManager : IVoice
         Voice.Status = StatusNote;
         Rng = rng ?? platform.Random.Random;
         this.clock = clock ?? platform.Clock.Monotonic;
-        Segmenter = segmenter ?? new Segmenter(silenceMs: (int)Py.Int(platform.Env.Get("VOICE_SILENCE_MS", "550")));
+        Segmenter = segmenter ?? new Segmenter(silenceMs: (int)Py.ParseFloat(platform.Env.Or("VOICE_SILENCE_MS", "550")));
         Tick = tick;
         Report = new Every(5, this.clock);
         BargeMs = bargeMs;

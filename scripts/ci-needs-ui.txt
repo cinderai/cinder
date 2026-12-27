@@ -5,6 +5,7 @@ Cinder.Tests.AvatarHttpTests.Fixed_token_from_env
 Cinder.Tests.AvatarHttpTests.New_token_kills_the_old_one
 Cinder.Tests.AvatarHttpTests.Page_parts_have_placeholders
 Cinder.Tests.AvatarHttpTests.Token_only_opens_the_three_routes
+Cinder.Tests.ConfigCheckTests.Both_repos_ship_the_same_example
 Cinder.Tests.DashTabsTests.Page_sets_cookie_and_token
 Cinder.Tests.DashTabsTests.Privacy_and_secrets
 Cinder.Tests.DashTests.Auth_required

@@ -38,7 +38,7 @@ public sealed partial class CinderCore : IMessageHandler
     public static readonly HashSet<string> VcWords = vcWords;
     public static readonly IReadOnlyList<string> JoinVerbs = joinVerbs;
     public static readonly IReadOnlyList<string> LeaveVerbs = leaveVerbs;
-    public static string MaintenanceFile { get; set; } = Environment.GetEnvironmentVariable("MAINTENANCE_FILE") ?? "/srv/cinder/maintenance";
+    public static string MaintenanceFile { get; set; } = Environment.GetEnvironmentVariable("MAINTENANCE_FILE") is { Length: > 0 } file ? file : "/srv/cinder/maintenance";
     public const int TurnChars = 16000;
     public const int VoiceTurnChars = 3000;
     public const string VoiceNote = "This came from the voice call and anything you say gets spoken out loud. First decide if this is a good moment to talk at all. Stay quiet (no tools, no text) when people are talking to each other, joking among themselves, on a tangent, thinking out loud, reading something out, saying filler or a short ok/yeah, or when it isnt aimed at you. Answer when they use your name, ask you something directly, or you are mid conversation with that person. If you answer, one or two short spoken sentences, no links, lists, emojis or markdown.";

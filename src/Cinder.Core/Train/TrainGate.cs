@@ -649,10 +649,10 @@ public static partial class TrainGate
         }
         var env = platform.Env;
         var python = env.Get("TRAIN_PYTHON") is { } p && Py.Strip(p).Length > 0 ? Py.Strip(p) : "python3";
-        var threshold = (int)Py.ParseInt(env.Get("TRAIN_MIN_MESSAGES", "10000"));
-        var keep = env.Get("TRAIN_KEEP_DIR", "/srv/cinder/train/adapters-kept");
+        var threshold = (int)Py.ParseFloat(env.Or("TRAIN_MIN_MESSAGES", "10000"));
+        var keep = env.Or("TRAIN_KEEP_DIR", "/srv/cinder/train/adapters-kept");
         var llama = env.Get("TRAIN_LLAMA_DIR", "/srv/cinder/train/llama.cpp");
-        var quant = env.Get("TRAIN_QUANT", "Q4_K_M");
+        var quant = env.Or("TRAIN_QUANT", "Q4_K_M");
         var scaleBox = new ScaleBox();
         using var memory = new Memory(config.DbPath, platform.Clock, platform.Random);
         using var cancel = new CancellationTokenSource();
@@ -667,7 +667,7 @@ public static partial class TrainGate
             return await Run(memory, state, adapters, config.LocalModel, File.ReadAllText(config.PersonaPath), PythonTrain(platform, python, Config.Root, cancel.Token, withTools: true, persona: Agent.ReadPersona(config.PersonaPath)),
                 OllamaGenerate(config.OllamaUrl), force: force, threshold: threshold, basePath: env.Get("TRAIN_BASE_PATH", ""),
                 idle: () => GpuIdle(Runner(platform)), runOllama: Ollama(platform), clock: platform.Clock.Time, say: s => platform.Out.Print(s),
-                merge: env.Get("TRAIN_PROMOTE", "merge") == "adapter" ? null : new MergeStep(PythonMerge(platform, python, Config.Root, env.Get("TRAIN_BASE_PATH", ""), llama, quant, cancel.Token, scaleBox), OllamaModelfile(config.OllamaUrl), llama.Length > 0 ? "" : quant, keep, llama.Length > 0 ? "cinder.gguf" : "",
+                merge: env.Or("TRAIN_PROMOTE", "merge") == "adapter" ? null : new MergeStep(PythonMerge(platform, python, Config.Root, env.Get("TRAIN_BASE_PATH", ""), llama, quant, cancel.Token, scaleBox), OllamaModelfile(config.OllamaUrl), llama.Length > 0 ? "" : quant, keep, llama.Length > 0 ? "cinder.gguf" : "",
                     env.Get("TRAIN_SCALES", "1") == "0" ? null : PythonScales(platform, python, Config.Root, env.Get("TRAIN_BASE_PATH", ""), scaleBox, Agent.ReadPersona(config.PersonaPath), cancel.Token)),
                 keepRoot: keep,
                 realTools: true,

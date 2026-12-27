@@ -10,19 +10,13 @@ public static class Program
 {
     public static int Main(string[] args)
     {
+        var settings = Settings.Boot();
         if (Cli.Tool(args) is { } code) return code;
         var dry = args.Contains("--dry-run");
+        var check = new ConfigCheck(settings, dry, Config.Root);
+        if (check.Problems.Count > 0) Console.Error.WriteLine(check.Summary());
+        if (!check.Ok) return ConfigCheck.ExitCode;
         var config = Config.Load();
-        if (!dry && (config.DiscordToken.Length == 0 || config.AllowedGuildId == 0))
-        {
-            Console.Error.WriteLine("put DISCORD_TOKEN and ALLOWED_GUILD_ID in cinder.env");
-            return 1;
-        }
-        if (config.Problem() is { } problem)
-        {
-            Console.Error.WriteLine(problem);
-            return 1;
-        }
         var loop = new EventLoop();
         var platform = new Platform
         {
@@ -32,7 +26,7 @@ public static class Program
             Files = RealFileSystem.Instance,
             Processes = ProcessRunner.Instance,
             Out = ConsoleOutput.Instance,
-            Env = Env.Process(),
+            Env = new Env(settings.Values),
         };
         loop.Run(() => Run(config, platform, loop, dry));
         return 0;
@@ -53,9 +47,7 @@ public static class Program
 
     public static BridgeBus? MakeBridge(Memory memory, Platform platform, Tools tools, GpuManager gpu)
     {
-        var env = Config.ReadEnvFile(Path.Join(Config.Root, "cinder.env"));
-        foreach (var kv in platform.Env.Values) env[kv.Key] = kv.Value;
-        var options = BridgeOptions.From(env);
+        var options = BridgeOptions.From(MediaProviders.Env(platform));
         if (!options.Enabled) return null;
         if (options.Problem() is { } bad)
         {
@@ -106,7 +98,7 @@ public static class Program
         var launchers = new Launchers(steam, platform, new DesktopUi(desktop));
         launchers.ExpiryTimer = true;
         var control = new RemoteControl(desktop, memory);
-        control.Screen = ScreenStream.Probing(platform, memory);
+        if (config.DesktopOn) control.Screen = ScreenStream.Probing(platform, memory);
         launchers.Packs = new PackStore(Environment.GetEnvironmentVariable("MC_PACKS_DIR") is { Length: > 0 } packs ? packs : "/srv/cinder/minecraft/packs");
         launchers.Fetcher = new ModrinthFetcher();
         steam.Describe = async (frame, before) =>
@@ -133,22 +125,25 @@ public static class Program
         steam.Decide = async messages => Py.Str(PyJson.ToPlain((await llm.Chat(messages, think: false, maxTokens: 220, temperature: 0.7))["content"]) ?? "");
         steam.Gpu = new GameLease(gpu, platform, CinderCore.MaintenanceFile);
         steam.Needs = () => gpu.Busy("image") || gpu.AnyLoading ? "an image job needs the gpu" : null;
-        var tools = new Tools(null, memory, platform, image: image, deepseek: deepseek, voice: voice, gpu: gpu, screen: new X11Grabber(platform, config.ScreenDisplay, config.ScreenXauth),
-            web: new WebTools(memory, platform, fetcher), profile: new Profile(memory, platform, fetcher), desktop: desktop, shell: shell, messaging: new Messaging(memory, platform, config.AllowedGuildId));
+        var tools = new Tools(null, memory, platform, image: image, deepseek: deepseek, voice: voice, gpu: gpu, screen: config.DesktopOn ? new X11Grabber(platform, config.ScreenDisplay, config.ScreenXauth) : null,
+            web: new WebTools(memory, platform, fetcher), profile: new Profile(memory, platform, fetcher), desktop: config.DesktopOn ? desktop : null, shell: shell, messaging: new Messaging(memory, platform, config.AllowedGuildId));
         steam.Tools = tools;
         foreach (var spec in steam.Handlers()) tools.Handlers[spec.Name] = spec;
         launchers.Tools = tools;
         foreach (var spec in launchers.Handlers()) tools.Handlers[spec.Name] = spec;
         Sharing.Live = new Watch(platform.Clock.Time, platform.Clock, platform.Secrets, platform.Out).Attach(memory, vision: vision, gpu: gpu);
+        if (!config.DesktopOn) tools.Hide(Tools.DesktopTools);
+        if (!config.AvatarOn) tools.Hide(Tools.AvatarTools);
         Sharing.Live.Tools = tools;
         foreach (var spec in Sharing.Live.Handlers()) tools.Handlers[spec.Name] = spec;
-        if (vision != null)
+        var sources = EyeSources.Parse(platform.Env.Or("EYES_SOURCES", "desktop"), tools.Screen, platform);
+        if (vision != null && sources.Count > 0)
         {
             var eyes = new Eyes(platform.Clock.Time, async (frame, ask, ct) =>
             {
                 await gpu.Ensure("vision", ct: ct);
                 return await vision.Ask(frame, ask, ct, 160);
-            }, EyeSources.Parse(platform.Env.Or("EYES_SOURCES", "desktop"), tools.Screen!, platform), EyesOptions.FromEnv(k => platform.Env.Get(k)), platform.Clock, platform.Out.Print);
+            }, sources, EyesOptions.FromEnv(k => platform.Env.Get(k)), platform.Clock, platform.Out.Print);
             eyes.Target = () => Steam.Playing ? "game" : ScreenShare.Stage is { HerOn: true, Viewers: > 0 } ? "screen share" : null;
             eyes.Blocked = () => Task.FromResult<string?>("no window check");
             eyes.Skip = () =>
@@ -221,13 +216,16 @@ public static class Program
             Sharing.Live.StartLoop();
             Eyes.Current?.Start();
             Avatar.Mood(memory.GetState("mood"));
-            Avatar.Bus.Director.Start();
             Scenes.Keeper.Memory = memory;
             Touches.Memory = memory;
-            Scenes.Keeper.Start();
             Outfits.Keeper.Memory = memory;
-            Outfits.Keeper.Start();
-            steam.Start();
+            if (config.AvatarOn)
+            {
+                Avatar.Bus.Director.Start();
+                Scenes.Keeper.Start();
+                Outfits.Keeper.Start();
+            }
+            if (config.DesktopOn) steam.Start();
             var rpcHttp = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
             var rpc = new RpcPresence(memory, () => ((Profile)tools.Profile!).Account, () => client.IsReady, config.RpcFile, platform.Clock, rpcHttp, log: platform.Out.Print);
             var selfStatus = new SelfStatus(memory, (Profile)tools.Profile!, () => client.IsReady, log: platform.Out.Print, hold: () => rpc.Active);

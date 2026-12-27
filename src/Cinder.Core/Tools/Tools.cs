@@ -217,7 +217,22 @@ public partial class Tools : IToolbox
 
     public static JsonArray Schemas() => (JsonArray)All.DeepClone();
 
-    public JsonArray SchemasFor(string? text, bool voice = false) => Offered(text, voice, DesktopGroup is Cinder.Core.Desktop { PaintSeen: true });
+    public static readonly string[] DesktopTools = [.. All.Select(NameOf).Where(n => n.StartsWith("desktop_") || n.StartsWith("paint_") || n.StartsWith("steam_") || n.StartsWith("launcher_") || n.StartsWith("minecraft_") || n.StartsWith("roblox_") || n is "game_session" or "game_profile" or "game_note" or "game_notes" or "screenshot" or "screen_clip" or "stage_screen")];
+    public static readonly string[] AvatarTools = ["set_expression", "set_background", "set_outfit"];
+
+    readonly HashSet<string> hidden = [];
+
+    public void Hide(IEnumerable<string> names)
+    {
+        hidden.UnionWith(names);
+        foreach (var name in hidden) Handlers.Remove(name);
+    }
+
+    public JsonArray SchemasFor(string? text, bool voice = false)
+    {
+        var offered = Offered(text, voice, DesktopGroup is Cinder.Core.Desktop { PaintSeen: true });
+        return hidden.Count == 0 ? offered : new JsonArray(offered.Where(s => !hidden.Contains(NameOf(s))).Select(s => s!.DeepClone()).ToArray());
+    }
 
     static readonly PyRegex BrowseWords = Py.Re(@"\b(brave|chrome|firefox|browse|browsing)\b", PyReFlags.I);
 
