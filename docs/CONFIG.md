@@ -13,7 +13,7 @@ LOCAL_MODEL=qwen3:8b
 ```
 
 1. Make an app at [discord.com/developers/applications](https://discord.com/developers/applications). Under Bot, press Reset Token and copy the result to `DISCORD_TOKEN`. Turn on the Message Content and Server Members intents on the same page.
-2. In Discord, turn on Developer Mode (Settings, Advanced). Right click your server and copy its id to `ALLOWED_GUILD_ID`, then right click your own name and copy that id to `OWNER_ID`.
+2. In Discord, turn on Developer Mode (Settings, Advanced). Right click your server and copy its id to `ALLOWED_GUILD_ID`, then right click your own name and copy that id to `OWNER_ID`. If you leave `OWNER_ID` empty, whoever made the Discord app is her owner.
 3. Install [Ollama](https://ollama.com) and run `ollama pull qwen3:8b`. The last two lines can stay as they are.
 
 Then test the file:
@@ -22,7 +22,7 @@ Then test the file:
 cinder config check
 ```
 
-It lists everything that's wrong in one go, says what to do about it, and shows which features are on or off and why. It never prints tokens or keys. If the file is somewhere else, use `cinder config check --env /path/to/cinder.env`. On the Python side the same check is `python config.py --check`, which also looks at the voice, picture and training setup.
+It lists everything that's wrong in one go, says what to do about it, and shows which features are on or off and why. It never prints tokens or keys. If the file is somewhere else, use `cinder config check --env /path/to/cinder.env`. On the Python side the same check is `python config.py --check`, which also looks at the voice, picture and training files. On a machine that only runs the services, add `--services`.
 
 She runs the same check when she starts. Lines marked `fix` stop her with exit code 78. Lines marked `note` don't: she uses the default for that setting and carries on.
 

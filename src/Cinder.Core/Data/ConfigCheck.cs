@@ -55,7 +55,8 @@ public sealed class ConfigCheck
     void Id(IReadOnlyDictionary<string, string> env, string key, string how)
     {
         var value = Py.Strip(env.GetValueOrDefault(key) ?? "");
-        if (value.Length == 0) Bad(Py.F("%s is empty. %s", key, how));
+        if (value.Length == 0 && key == "OWNER_ID") Warn("OWNER_ID is empty, so she takes whoever made the Discord app as her owner and parts of the dashboard don't know you. " + how);
+        else if (value.Length == 0) Bad(Py.F("%s is empty. %s", key, how));
         else if (!long.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var id) || id <= 0) Bad(Py.F("%s has to be a number, not a name. %s", key, how));
     }
 

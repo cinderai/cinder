@@ -38,7 +38,7 @@ public sealed partial class ConfigCheckTests : IDisposable
     {
         var check = Check("");
         Assert.False(check.Ok);
-        Assert.Equal(3, check.Problems.Count(p => p.Fatal));
+        Assert.Equal(2, check.Problems.Count(p => p.Fatal));
         var text = check.Summary();
         Assert.Contains("DISCORD_TOKEN is empty", text);
         Assert.Contains("discord.com/developers", text);
