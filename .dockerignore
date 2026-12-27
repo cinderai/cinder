@@ -1,0 +1,16 @@
+*
+!Directory.Build.props
+!Directory.Packages.props
+!src
+!libs
+!ui
+!data
+data/*
+!data/filter
+!container
+**/bin
+**/obj
+**/cinder.env*
+**/.env*
+**/*.db*
+!cinder.env.example
