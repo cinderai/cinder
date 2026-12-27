@@ -6,7 +6,7 @@ toml=${CINDER_CONFIG:-/cinder/cinder.toml}
 for pair in CINDER_BRIDGE CINDER_DESKTOP CINDER_AVATAR CINDER_SHELL; do
     eval "current=\${$pair:-}"
     [ -z "$current" ] || continue
-    if [ -f "$toml" ] && grep -qi "^[[:space:]]*$pair[[:space:]]*=" "$toml"; then continue; fi
+    if [ -f "$toml" ] && grep -qi "^[[:space:]]*${pair}[[:space:]]*=" "$toml"; then continue; fi
     export "$pair=off"
 done
 for f in /app/seed/*; do
