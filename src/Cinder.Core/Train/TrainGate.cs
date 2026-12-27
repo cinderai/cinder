@@ -664,7 +664,7 @@ public static partial class TrainGate
         try
         {
             var dry = env.Get("TRAIN_DRY", "") == "1";
-            return await Run(memory, state, adapters, config.LocalModel, File.ReadAllText(config.PersonaPath), PythonTrain(platform, python, Config.Root, cancel.Token, withTools: true, persona: Agent.Personality(config)),
+            return await Run(memory, state, adapters, config.LocalModel, Agent.Personality(config, File.ReadAllText(config.PersonaPath)), PythonTrain(platform, python, Config.Root, cancel.Token, withTools: true, persona: Agent.Personality(config)),
                 OllamaGenerate(config.OllamaUrl), force: force, threshold: threshold, basePath: env.Get("TRAIN_BASE_PATH", ""),
                 idle: () => GpuIdle(Runner(platform)), runOllama: Ollama(platform), clock: platform.Clock.Time, say: s => platform.Out.Print(s),
                 merge: env.Or("TRAIN_PROMOTE", "merge") == "adapter" ? null : new MergeStep(PythonMerge(platform, python, Config.Root, env.Get("TRAIN_BASE_PATH", ""), llama, quant, cancel.Token, scaleBox), OllamaModelfile(config.OllamaUrl), llama.Length > 0 ? "" : quant, keep, llama.Length > 0 ? "cinder.gguf" : "",

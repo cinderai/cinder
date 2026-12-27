@@ -77,13 +77,13 @@ public static partial class Vibe
         return rows.Select(r => r.Str("text")).ToList();
     }
 
-    public static string Note(Memory memory, double? now = null, IRandom? rng = null)
+    public static string Note(Memory memory, double? now = null, IRandom? rng = null, bool jokes = true)
     {
         var r = rng ?? Rng.Global;
         var at = now ?? memory.Clock.Time();
         var parts = new List<string> { Py.F("Your mood right now: %s.", CurrentMood(memory, at, r)), Pick(Lengths, r) };
         if (r.Random() < 0.35) parts.Add(Identity.Now.Fill(r.Choice(Bits)));
-        var found = Jokes(memory, r);
+        var found = jokes ? Jokes(memory, r) : [];
         if (found.Count > 0 && r.Random() < 0.4) parts.Add("A running joke you can call back to if it fits: " + string.Join(" / ", found));
         return "Personality for this reply: " + string.Join(" ", parts);
     }

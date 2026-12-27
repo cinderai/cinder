@@ -43,6 +43,7 @@ public sealed record Config
     public bool DesktopOn { get; init; } = true;
     public bool ShellOn { get; init; } = true;
     public bool MemoryOn { get; init; } = true;
+    public bool NotesOn => MemoryOn && !ToolsOff.Contains("remember");
     public IReadOnlySet<string> ToolsOff { get; init; } = new HashSet<string>();
     public ChannelRules Channels { get; init; } = new();
     public IReadOnlySet<long> UsersBlocked { get; init; } = new HashSet<long>();

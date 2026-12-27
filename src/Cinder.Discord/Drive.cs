@@ -307,7 +307,7 @@ public sealed class Drive(IDriveSide client, Func<double>? clock = null, IRandom
         var recent = memory.Recent(channelId, 12);
         if (recent.Count == 0 || Py.Truthy(recent[^1].Get("is_bot"))) return (null, recent);
         var lines = string.Join("\n", recent.Select(r => Py.F("%s: %s", Py.Truthy(r.Get("is_bot")) ? Identity.Now.Name + " (you)" : r.Str("author_name"), Py.Head(r.Str("text"), 300))));
-        var notes = new List<string> { core.Config.MemoryOn && Mind.Notes(memory, channelId, 0, "", recent) is { Length: > 0 } n ? n : "", core.Plain ? "" : Vibe.Note(memory, rng: core.Platform.Random) };
+        var notes = new List<string> { core.Config.NotesOn && Mind.Notes(memory, channelId, 0, "", recent) is { Length: > 0 } n ? n : "", core.Plain ? "" : Vibe.Note(memory, rng: core.Platform.Random, jokes: core.Config.NotesOn) };
         if (chime && !core.Plain) notes.Add(Life.Note(memory, recent[^1].Str("text"), core.Platform.Clock.Time(), core.Platform.Random, force: true));
         var persona = Py.Strip((core.Agent as Agent)?.Persona ?? "");
         var system = string.Join("\n\n", new[] { persona }.Concat(notes.Where(x => x.Length > 0)).Concat([ask]));

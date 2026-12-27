@@ -289,12 +289,12 @@ public sealed partial class CinderCore : IMessageHandler
             var now = platform.Clock.Time();
             notes.Add("Older messages that might matter:\n" + string.Join("\n", older.Select(r => FormatLine(r, now))));
         }
-        var kept = !Config.MemoryOn ? "" : Mind.Notes(Memory, msg.ChannelId, msg.AuthorId, msg.Text, recent);
+        var kept = !Config.NotesOn ? "" : Mind.Notes(Memory, msg.ChannelId, msg.AuthorId, msg.Text, recent);
         if (kept.Length > 0) notes.Insert(0, kept);
         if (!Plain)
         {
             Vibe.Drift(Memory, msg.Text, platform.Clock.Time(), platform.Random);
-            notes.Add(Vibe.Note(Memory, rng: platform.Random));
+            notes.Add(Vibe.Note(Memory, rng: platform.Random, jokes: Config.NotesOn));
             var lived = Life.Note(Memory, msg.Text, platform.Clock.Time(), platform.Random);
             if (lived.Length > 0) notes.Add(lived);
         }

@@ -14,7 +14,7 @@ public sealed partial class CinderCore
     {
         if ((Agent.Tools as Tools)?.Voice is { Connected: true, ChannelId: { } call } && call != 0) return (call, Config.AllowedGuildId, true);
         var chosen = Bridge?.Channel ?? 0;
-        return chosen != 0 ? (chosen, Config.AllowedGuildId, false) : (0, 0, false);
+        return chosen != 0 && Config.Channels.Mode(chosen) is not (ChannelMode.Off or ChannelMode.Silent) ? (chosen, Config.AllowedGuildId, false) : (0, 0, false);
     }
 
     public async Task<RunResult> GameTurn(BridgeTurn turn)

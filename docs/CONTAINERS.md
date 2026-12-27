@@ -154,6 +154,7 @@ Her name, channels and tools are in `cinder.toml`, which lives in her data volum
 docker exec cinder entrypoint.sh config init
 docker cp cinder:/cinder/cinder.toml .
 docker cp cinder.toml cinder:/cinder/cinder.toml
+docker exec cinder entrypoint.sh config check
 docker restart cinder
 ```
 

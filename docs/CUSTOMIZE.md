@@ -141,9 +141,9 @@ If you made `cinder.env` from the example, `CINDER_SHELL=off` and `CINDER_DESKTO
 | group | what's in it |
 |---|---|
 | web | searching, reading pages, posting pictures from the web |
-| pictures | drawing, and using a drawing as her profile picture |
+| pictures | drawing |
 | voice | joining and leaving calls, changing her voice |
-| memory | saving, looking up and forgetting notes |
+| memory | keeping notes about people and using them |
 | shell | running commands on her computer |
 | desktop | using her own desktop, painting, screenshots |
 | games | Steam, Roblox and Minecraft |

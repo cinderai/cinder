@@ -228,7 +228,7 @@ public static class Program
         });
         try
         {
-            if (config.MemoryOn) reflector.Start();
+            if (config.NotesOn) reflector.Start();
             warm.Start();
             Sharing.Live.StartLoop();
             Eyes.Current?.Start();

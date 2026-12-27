@@ -109,9 +109,14 @@ public sealed class WhereTests
     public void Notes_stay_out_with_memory_off()
     {
         r.Memory.AddFact("likes tuna sandwiches a lot", "7");
-        foreach (var (line, seen) in new[] { ("CINDER_MEMORY=1", true), ("CINDER_MEMORY=0", false) })
+        r.Memory.AddFact("the spoon incident", "server", "joke");
+        foreach (var (line, seen) in new[] { ("CINDER_MEMORY=1", true), ("CINDER_MEMORY=0", false), ("TOOLS_OFF=memory", false), ("TOOLS_ONLY=react", false) })
         {
-            var (core, _, _) = r.Build([], config: Make(line));
+            var config = Make(line);
+            Assert.Equal(seen, config.NotesOn);
+            var talk = Enumerable.Range(0, 40).Select(_ => r.Build([], config: config).Core.BuildNotes(Msg("hello there"), [])).ToList();
+            Assert.Equal(seen, talk.Any(t => t.Contains("spoon incident")));
+            var (core, _, _) = r.Build([], config: config);
             Assert.Equal(seen, core.BuildNotes(Msg("what do i like"), []).Contains("tuna"));
         }
     }

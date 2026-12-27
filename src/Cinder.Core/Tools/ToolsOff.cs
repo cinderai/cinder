@@ -12,7 +12,7 @@ public partial class Tools
     static readonly Lazy<IReadOnlyDictionary<string, string[]>> groups = new(() => new Dictionary<string, string[]>
     {
         ["web"] = ["web_search", "fetch_page", "image_search", "post_web_image", "send_image_to"],
-        ["pictures"] = ["generate_image", "set_avatar"],
+        ["pictures"] = ["generate_image"],
         ["voice"] = ["join_voice", "leave_voice", "set_voice"],
         ["memory"] = ["remember", "forget_fact", "recall"],
         ["shell"] = ["run_command"],

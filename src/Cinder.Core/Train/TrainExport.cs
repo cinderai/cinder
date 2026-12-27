@@ -101,9 +101,9 @@ public static partial class TrainExport
             return 2;
         }
         var config = Load();
-        var persona = File.ReadAllText(config.PersonaPath);
+        var persona = Agent.Personality(config, File.ReadAllText(config.PersonaPath));
         using var memory = new Memory(config.DbPath);
-        var examples = BuildExamples(memory, persona, window);
+        var examples = BuildExamples(memory, persona, window, config.BotName);
         var sb = new StringBuilder();
         foreach (var ex in examples) sb.Append(PyJson.Dumps(ex, JsonStyle.Default with { EnsureAscii = false })).Append('\n');
         File.WriteAllText(output, sb.ToString());

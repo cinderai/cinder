@@ -207,7 +207,7 @@ public sealed class ConfigFileTests : IDisposable
     {
         var gone = Tools.Without([], ["pictures", "react"]);
         var left = Tools.Schemas().Select(s => (string)s!["function"]!["name"]!).Except(gone).Order(StringComparer.Ordinal);
-        Assert.Equal(["generate_image", "react", "reply_to", "send_message", "set_avatar", "start_typing", "think"], left);
+        Assert.Equal(["generate_image", "react", "reply_to", "send_message", "start_typing", "think"], left);
         Assert.Empty(Tools.Without(["send_message", "reply_to"], []));
     }
 

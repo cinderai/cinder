@@ -116,7 +116,7 @@ public sealed class ConfigCheck
         Media("pictures", "IMAGE", Config.ImageUrl, env);
         Add("desktop and games", Config.DesktopOn, Config.DesktopOn ? "display " + Config.DesktopDisplay : "CINDER_DESKTOP is off");
         if (Config.DesktopOn && !displayUp(Config.DesktopDisplay)) Warn(Py.F("nothing runs on display %s. Start her desktop, or set CINDER_DESKTOP=off if this machine has none", Config.DesktopDisplay));
-        Add("notes about people", Config.MemoryOn && !Config.ToolsOff.Contains("remember"), !Config.MemoryOn ? "CINDER_MEMORY is off" : Config.ToolsOff.Contains("remember") ? "turned off in TOOLS_OFF or TOOLS_ONLY" : "kept in data/cinder.db");
+        Add("notes about people", Config.NotesOn, !Config.MemoryOn ? "CINDER_MEMORY is off" : !Config.NotesOn ? "turned off in TOOLS_OFF or TOOLS_ONLY" : "kept in data/cinder.db");
         Add("shell", Config.ShellOn && !Config.ToolsOff.Contains("run_command"), !Config.ShellOn ? "CINDER_SHELL is off" : Config.ToolsOff.Contains("run_command") ? "turned off in TOOLS_OFF or TOOLS_ONLY" : "she can run commands as her own Linux user");
         var gone = Tools.Groups.Where(g => g.Value.All(Config.ToolsOff.Contains)).Select(g => g.Key).ToList();
         if (Config.ToolsOff.Count > 0) Add("turned off tools", false, string.Join(", ", gone.Concat(Config.ToolsOff.Except(gone.SelectMany(g => Tools.Groups[g])).Order(StringComparer.Ordinal))));
