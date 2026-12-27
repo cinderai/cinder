@@ -1,0 +1,17 @@
+services:
+  ollama:
+    devices:
+      - nvidia.com/gpu=all
+    security_opt:
+      - label=disable
+
+  whisper:
+    build:
+      args:
+        GPU: "1"
+    environment:
+      WHISPER_DEVICE: cuda
+    devices:
+      - nvidia.com/gpu=all
+    security_opt:
+      - label=disable

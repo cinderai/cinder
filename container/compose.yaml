@@ -1,0 +1,69 @@
+name: cinder
+
+services:
+  cinder:
+    image: localhost/cinder:local
+    container_name: cinder
+    build:
+      context: ..
+      dockerfile: container/Dockerfile
+    env_file:
+      - cinder.env
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - 127.0.0.1:${CINDER_WEB_PORT:-8088}:8088
+    volumes:
+      - config:/cinder
+      - data:/cinder/data
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 30s
+      timeout: 6s
+      start_period: 60s
+      retries: 3
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+  ollama:
+    image: docker.io/ollama/ollama:latest
+    container_name: cinder-ollama
+    profiles:
+      - ollama
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+  whisper:
+    image: localhost/cinder-whisper:local
+    container_name: cinder-whisper
+    profiles:
+      - whisper
+    build:
+      context: ..
+      dockerfile: container/whisper.Dockerfile
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-cpu}
+    volumes:
+      - whisper:/models
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges
+    restart: unless-stopped
+
+volumes:
+  config:
+    name: cinder-config
+  data:
+    name: cinder-data
+  ollama:
+    name: cinder-ollama
+  whisper:
+    name: cinder-whisper
