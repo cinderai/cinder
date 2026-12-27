@@ -171,8 +171,11 @@ public sealed class Net
         var verify = new VerifyButton(client.Gate);
         var consent = new ConsentButtons(client.Gate);
         var synced = false;
+        var wasUp = false;
+        socket.Disconnected += err => GiveUp(err, wasUp, done, client.Platform.Out);
         socket.Ready += () => Hop(async () =>
         {
+            wasUp = true;
             if (!synced)
             {
                 synced = true;
@@ -218,6 +221,26 @@ public sealed class Net
         await socket.LoginAsync(TokenType.Bot, token);
         await socket.StartAsync();
         await done.Task;
+    }
+
+    public static string? Refused(Exception? err)
+    {
+        for (; err != null; err = err.InnerException)
+        {
+            if (err is global::Discord.Net.HttpException { HttpCode: System.Net.HttpStatusCode.Unauthorized } or global::Discord.Net.WebSocketClosedException { CloseCode: 4004 })
+                return "Discord doesn't accept DISCORD_TOKEN. Make a new one at https://discord.com/developers/applications (your app, Bot, Reset Token), put it in cinder.env and start her again. The steps are in docs/CONFIG.md";
+            if (err is global::Discord.Net.WebSocketClosedException { CloseCode: 4014 })
+                return "Discord won't let her in because two switches are off. Go to https://discord.com/developers/applications (your app, Bot), turn on Server Members Intent and Message Content Intent, save, and start her again. The steps are in docs/CONFIG.md";
+        }
+        return null;
+    }
+
+    public static Task GiveUp(Exception? err, bool wasUp, TaskCompletionSource done, IOutput output)
+    {
+        if (Refused(err) is not { } why) return Task.CompletedTask;
+        if (wasUp) output.Print("still trying to reconnect. " + why);
+        else done.TrySetException(new LoginRefused(why));
+        return Task.CompletedTask;
     }
 
     public static Task Detach(EventLoop? loop, Func<Task> work, TextWriter errors)
@@ -588,3 +611,5 @@ sealed class NetInter(SocketInteraction inter, Net net) : IInter
         p.Components = new ComponentBuilder().Build();
     }));
 }
+
+public sealed class LoginRefused(string why) : Exception(why);

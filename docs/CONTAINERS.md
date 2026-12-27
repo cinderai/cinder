@@ -150,7 +150,7 @@ Set `WEB_KEY` in `cinder.env` to a long random string. The dashboard is then on 
 
 **It stops and lists things to fix.** Those come from `cinder.env`. Fix them and run it again.
 
-**She's running but offline in Discord.** The token is wrong, or Message Content and Server Members aren't on at discord.com/developers/applications, your app, Bot.
+**She stops right after starting.** The last line in the log says why. Usually the token is wrong, or Message Content and Server Members aren't on at discord.com/developers/applications, your app, Bot.
 
 **"ollama unreachable" in the log.** `OLLAMA_URL` can't be 127.0.0.1, inside the container that's the container. See [Where the models run](#where-the-models-run).
 

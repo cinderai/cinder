@@ -28,8 +28,21 @@ public static class Program
             Out = ConsoleOutput.Instance,
             Env = new Env(settings.Values),
         };
-        loop.Run(() => Run(config, platform, loop, dry));
-        return 0;
+        return Live(() => loop.Run(() => Run(config, platform, loop, dry)), Console.Error);
+    }
+
+    public static int Live(Action run, TextWriter errors)
+    {
+        try
+        {
+            run();
+            return 0;
+        }
+        catch (LoginRefused err)
+        {
+            errors.WriteLine(err.Message);
+            return ConfigCheck.ExitCode;
+        }
     }
 
     public static void Stop(CinderClient client, PosixSignal sig, Platform platform, EventLoop loop)

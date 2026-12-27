@@ -26,6 +26,8 @@ It lists everything that's wrong in one go, says what to do about it, and shows 
 
 She runs the same check when she starts. Lines marked `fix` stop her with exit code 78. Lines marked `note` don't: she uses the default for that setting and carries on.
 
+The check can't tell if Discord really accepts the token. If Discord turns her away when she logs in, she prints why and stops, also with exit code 78. Either the token is wrong (press Reset Token and copy the new one), or Server Members Intent and Message Content Intent are off on the Bot page.
+
 ## How the file works
 
 - A line that starts with `#` is off and shows the default. Remove the `#` to change it.
