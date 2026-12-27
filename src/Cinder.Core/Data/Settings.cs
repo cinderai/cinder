@@ -26,7 +26,7 @@ public sealed partial class Settings
     static readonly Dictionary<string, string> unset = new() { ["CINDER_DESKTOP"] = "on", ["CINDER_SHELL"] = "on" };
     static readonly string[] emptyCounts = ["VISION_MODEL", "BASE_PATH", "TRAIN_LLAMA_DIR"];
 
-    public static readonly HashSet<string> Dashboard = ["TALK_REPLIES", "TALK_REACT", "INITIATIVE_GAP", "INITIATIVE_PER_HOUR", "AWARE_JOIN_GREET", "AUTO_SHARE", "CINDER_BRIDGE_SAY", "CINDER_BRIDGE_CHANNEL", "FILTER_MODEL", "TRAIN_MIN_MESSAGES", "TRAIN_MIN_HOURS", "TRAIN_WINDOW_HOURS"];
+    public static readonly HashSet<string> Dashboard = ["TALK_FIRST", "TALK_PRESET", "TALK_REPLIES", "TALK_REACT", "INITIATIVE_GAP", "INITIATIVE_PER_HOUR", "AWARE_JOIN_GREET", "AUTO_SHARE", "CINDER_BRIDGE_SAY", "CINDER_BRIDGE_CHANNEL", "FILTER_MODEL", "TRAIN_AUTO", "TRAIN_MIN_MESSAGES", "TRAIN_MIN_HOURS", "TRAIN_WINDOW_HOURS"];
 
     public static IReadOnlyDictionary<string, Setting> All => all.Value;
     public static Settings? Current { get; private set; }
@@ -154,6 +154,7 @@ public sealed partial class Settings
         var read = Read(null, process);
         read.Apply(process, Environment.SetEnvironmentVariable);
         if (!process.ContainsKey("CINDER_ROOT") && read.Values.TryGetValue("CINDER_ROOT", out var root)) Config.Root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(root));
+        Identity.Now = Identity.From(read.Values);
         return Current = read;
     }
 

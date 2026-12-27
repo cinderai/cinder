@@ -369,7 +369,7 @@ public static class Life
     {
         var at = now ?? memory.Clock.Time();
         var r = rng ?? Rng.Global;
-        var asked = Asked.Search(text ?? "") != null;
+        var asked = Asked.Search(Identity.Now.Hear(text)) != null;
         if (!(asked || force) && r.Random() >= IdleLineChance) return "";
         var state = Refresh(Load(memory, at, r), at, r);
         var lines = Facts(state, at, runner);

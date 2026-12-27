@@ -11,7 +11,7 @@ public static partial class TrainGate
         var cmd = argv[0];
         var rest = argv.Skip(1).ToList();
         var config = Config.Load();
-        var persona = Agent.ReadPersona(config.PersonaPath);
+        var persona = Agent.Personality(config);
         if (cmd == "toolschemas")
         {
             var text = rest.Count > 0 ? string.Join(" ", rest) : null;

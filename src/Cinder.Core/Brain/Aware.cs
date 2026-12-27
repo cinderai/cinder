@@ -219,7 +219,7 @@ public static class Aware
         if (Words(text).Split(' ').Length > 14) return false;
         if (Urgent.Search(text) != null) return false;
         {
-            if (CinderCore.NameOnly.Match(Py.Strip(trigger)) != null) return false;
+            if (CinderCore.NameOnly.Match(Identity.Now.Hear(Py.Strip(trigger))) != null) return false;
             if (CinderCore.Heavy.Search(trigger) != null || CinderCore.Aimed.Search(trigger) != null || Tools.Venting.Search(trigger) != null) return false;
             if (Fillers.Search(trigger) != null) return false;
             if (word.FindAllStrings(Py.Lower(trigger)).Any(greet.Contains)) return false;

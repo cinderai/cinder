@@ -50,6 +50,7 @@ public sealed class Drive(IDriveSide client, Func<double>? clock = null, IRandom
     public (bool Ok, string Why) TextOk(long channelId)
     {
         if (Initiative.SkipIds.Contains(channelId)) return (false, "skip list");
+        if (client.Config.Channels.Mode(channelId) is not (ChannelMode.Normal or ChannelMode.Chat)) return (false, "channel rules");
         var guild = Guild();
         var channel = client.GetChannel(channelId);
         if (guild == null || channel == null || channel.Guild?.Id != guild.Id) return (false, "no channel");
@@ -70,7 +71,7 @@ public sealed class Drive(IDriveSide client, Func<double>? clock = null, IRandom
         var afk = guild.AfkChannel;
         foreach (var channel in guild.VoiceChannels)
         {
-            if (Initiative.SkipIds.Contains(channel.Id) || channel.AgeRestricted || (afk != null && afk.Id == channel.Id)) continue;
+            if (Initiative.SkipIds.Contains(channel.Id) || channel.AgeRestricted || (afk != null && afk.Id == channel.Id) || client.Config.NoCall(channel.Id) != null) continue;
             var perms = channel.PermissionsFor(guild.Me);
             if (!(perms.Connect && perms.Speak && perms.ViewChannel)) continue;
             output.Add((channel.Id, channel.Members.Count(m => !m.Bot)));
@@ -156,6 +157,7 @@ public sealed class Drive(IDriveSide client, Func<double>? clock = null, IRandom
             await SpeakFirst(voice.ChannelId ?? 0, now);
             return true;
         }
+        if (client.Config.VoiceJoin != "anyone" || client.Config.ToolsOff.Contains("join_voice")) return false;
         foreach (var (channelId, since) in Py.Sorted(Crowd.ToList(), kv => kv.Value))
         {
             if (now - since < Initiative.K(k, "crowd_secs") || !init.Allowed("join", channelId, now).Ok) continue;
@@ -304,9 +306,9 @@ public sealed class Drive(IDriveSide client, Func<double>? clock = null, IRandom
         var memory = core.Memory;
         var recent = memory.Recent(channelId, 12);
         if (recent.Count == 0 || Py.Truthy(recent[^1].Get("is_bot"))) return (null, recent);
-        var lines = string.Join("\n", recent.Select(r => Py.F("%s: %s", Py.Truthy(r.Get("is_bot")) ? "Cinder (you)" : r.Str("author_name"), Py.Head(r.Str("text"), 300))));
-        var notes = new List<string> { core.Config.MemoryOn && Mind.Notes(memory, channelId, 0, "", recent) is { Length: > 0 } n ? n : "", Vibe.Note(memory, rng: core.Platform.Random) };
-        if (chime) notes.Add(Life.Note(memory, recent[^1].Str("text"), core.Platform.Clock.Time(), core.Platform.Random, force: true));
+        var lines = string.Join("\n", recent.Select(r => Py.F("%s: %s", Py.Truthy(r.Get("is_bot")) ? Identity.Now.Name + " (you)" : r.Str("author_name"), Py.Head(r.Str("text"), 300))));
+        var notes = new List<string> { core.Config.MemoryOn && Mind.Notes(memory, channelId, 0, "", recent) is { Length: > 0 } n ? n : "", core.Plain ? "" : Vibe.Note(memory, rng: core.Platform.Random) };
+        if (chime && !core.Plain) notes.Add(Life.Note(memory, recent[^1].Str("text"), core.Platform.Clock.Time(), core.Platform.Random, force: true));
         var persona = Py.Strip((core.Agent as Agent)?.Persona ?? "");
         var system = string.Join("\n\n", new[] { persona }.Concat(notes.Where(x => x.Length > 0)).Concat([ask]));
         var messages = new List<JsonObject>
@@ -370,7 +372,7 @@ public sealed class Drive(IDriveSide client, Func<double>? clock = null, IRandom
                 ViaVoice = voice,
             };
             var own = core.Memory.Sql.Rows("SELECT text FROM messages WHERE is_bot=1 ORDER BY ts DESC, id DESC LIMIT 10");
-            ctx.Avoid = own.Select(r => r.Str("text")).Concat(CinderCore.Shots.Select(p => p.You)).Concat(humans.Skip(Math.Max(0, humans.Count - 4)).Select(r => r.Str("text"))).ToList();
+            ctx.Avoid = own.Select(r => r.Str("text")).Concat(core.Examples.Select(p => p.You)).Concat(humans.Skip(Math.Max(0, humans.Count - 4)).Select(r => r.Str("text"))).ToList();
             string output;
             try
             {

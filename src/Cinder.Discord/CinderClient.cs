@@ -29,6 +29,7 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
         Surface = new DiscordSurface(this);
         Core = makeCore(Surface);
         OwnerCache = config.OwnerId;
+        config.Channels.Above = Above;
         Gate = new Gate(memory, config, platform);
         Drive = new Drive(this);
         voice.Connector = VoiceConnect.DiscordConnector(this);
@@ -108,6 +109,17 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
     public long NextVoiceId() => voiceIds++;
 
     public IChan? GetChannel(long id) => Net.Channel(id);
+
+    IEnumerable<long> Above(long id)
+    {
+        IChannel? channel = Socket.GetChannel((ulong)id);
+        if (channel is SocketThreadChannel { ParentChannel: { } parent })
+        {
+            yield return (long)parent.Id;
+            channel = parent;
+        }
+        if (channel is INestedChannel { CategoryId: { } category }) yield return (long)category;
+    }
 
     public Task<IChan> FetchChannel(long id) => Net.FetchChannel(id);
 
@@ -215,7 +227,8 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
         {
             try
             {
-                await profile.Restore();
+                if (Config.StatusText.Length > 0 && profile.Account != null) await profile.Account.Presence(Config.StatusKind, Config.StatusText);
+                else await profile.Restore();
             }
             catch (Exception err) when (err is not OperationCanceledException)
             {
@@ -230,8 +243,20 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
         while (!IsClosed)
         {
             await PingTick();
+            Trim();
             await Platform.Clock.Sleep(300);
         }
+    }
+
+    double trimmed = double.NegativeInfinity;
+
+    void Trim()
+    {
+        var now = Platform.Clock.Time();
+        if (Config.ChatKeepDays == 0 || now - trimmed < 3600) return;
+        trimmed = now;
+        var count = Memory.DropOld(now - Config.ChatKeepDays * 86400.0);
+        if (count > 0) Platform.Out.Print(Py.F("deleted %d messages older than %d days", count, Config.ChatKeepDays));
     }
 
     async Task TalkLoop()
@@ -318,6 +343,7 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
 
     public static async Task OnDmMessage(IDmSide self, Said message, Func<string, Task> reply)
     {
+        if (self.Config.DmMode == "off" || self.Config.UsersBlocked.Contains(message.AuthorId)) return;
         var mess = self.Messaging;
         if (mess != null)
         {
@@ -359,6 +385,7 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
     public static async Task<string> Verdict(IDmSide self, long userId)
     {
         if (await self.IsOwner(userId)) return "chat";
+        if (self.Config.DmMode == "owner") return "";
         var guild = self.GetGuild(self.Config.AllowedGuildId);
         if (guild == null || guild.GetMember(userId) == null) return "";
         if (!self.Memory!.HasAnswered(userId)) return "pointer";
@@ -372,7 +399,7 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
         var last = self.Memory!.GetState(key);
         if (!string.IsNullOrEmpty(last) && now - Py.ParseFloat(last) < Bot.Day) return;
         self.Memory.SetState(key, now);
-        await reply(Bot.DmPointer);
+        await reply(Identity.Now.Fill(Bot.DmPointer));
     }
 
     public Task OnRawReactionAdd(Reaction payload) => Rated(this, payload, true);
@@ -381,7 +408,7 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
 
     public static async Task Rated(IClientSide self, Reaction payload, bool added)
     {
-        if (payload.GuildId != self.Config.AllowedGuildId || self.SelfId == null || payload.UserId == self.SelfId) return;
+        if (payload.GuildId != self.Config.AllowedGuildId || self.SelfId == null || payload.UserId == self.SelfId || self.Config.UsersBlocked.Contains(payload.UserId)) return;
         if (payload.EmojiId is { } e && e != 0) return;
         try
         {
@@ -421,6 +448,8 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
         return false;
     }
 
+    async Task<bool> Helper(IInter inter) => Config.AdminIds.Contains(inter.UserId) || await OwnerOnly(inter);
+
     static string Mode(IReadOnlyDictionary<string, object?> args) => (string)args["mode"]!;
 
     static string? Who(IReadOnlyDictionary<string, object?> args) => args.GetValueOrDefault("member") switch
@@ -436,16 +465,16 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
         {
             case "say":
             {
-                if (!await OwnerOnly(inter)) return;
+                if (!await Helper(inter)) return;
                 var text = (string)args["text"]!;
                 await inter.SendMessage("sent", ephemeral: true);
                 var sentId = await Surface.Send(inter.ChannelId, text);
-                Memory.LogMessage(inter.ChannelId, SelfId ?? 0, "Cinder", text, messageId: sentId, isBot: true);
+                Memory.LogMessage(inter.ChannelId, SelfId ?? 0, Config.BotName, text, messageId: sentId, isBot: true);
                 return;
             }
             case "image":
             {
-                if (!await OwnerOnly(inter)) return;
+                if (!await Helper(inter)) return;
                 var prompt = (string)args["prompt"]!;
                 await inter.Defer();
                 byte[] data;
@@ -466,7 +495,7 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
             }
             case "join":
             {
-                if (!await OwnerOnly(inter)) return;
+                if (!await Helper(inter)) return;
                 var target = await Surface.VoiceChannelOf(inter.UserId);
                 if (target == null)
                 {
@@ -487,7 +516,7 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
             }
             case "leave":
             {
-                if (!await OwnerOnly(inter)) return;
+                if (!await Helper(inter)) return;
                 try
                 {
                     await Voice.LeaveVc("/cinder leave");
@@ -558,7 +587,7 @@ public sealed partial class CinderClient : ILiveSide, IBot, IDriveSide, IDmSide
             }
             case "pings":
             {
-                if (!await OwnerOnly(inter)) return;
+                if (!await Helper(inter)) return;
                 var mode = Mode(args);
                 Gate.SetPings(mode == "on");
                 await inter.SendMessage(Py.F("reminder pings %s", mode), ephemeral: true);

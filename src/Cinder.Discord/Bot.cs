@@ -145,13 +145,13 @@ public static partial class Bot
                 j["type"] = o.Type;
                 opts.Add(j);
             }
-            subs.Add(new JsonObject { ["description"] = c.Description, ["name"] = c.Name, ["options"] = opts, ["type"] = 1 });
+            subs.Add(new JsonObject { ["description"] = Py.Head(Identity.Now.Fill(c.Description), 100), ["name"] = c.Name, ["options"] = opts, ["type"] = 1 });
         }
         return new JsonArray(new JsonObject
         {
             ["contexts"] = null,
             ["default_member_permissions"] = null,
-            ["description"] = groupDescription,
+            ["description"] = Py.Head(Identity.Now.Fill(groupDescription), 100),
             ["dm_permission"] = false,
             ["integration_types"] = null,
             ["name"] = groupName,

@@ -25,7 +25,7 @@ public static class Program
             Secrets = SystemSecrets.Instance,
             Files = RealFileSystem.Instance,
             Processes = ProcessRunner.Instance,
-            Out = ConsoleOutput.Instance,
+            Out = settings.Values.GetValueOrDefault("LOG_FILE") is { Length: > 0 } log ? new CopiedOutput(ConsoleOutput.Instance, Path.GetFullPath(log, Config.Root), SystemClock.Instance) : ConsoleOutput.Instance,
             Env = new Env(settings.Values),
         };
         return Live(() => loop.Run(() => Run(config, platform, loop, dry)), Console.Error);
@@ -81,7 +81,7 @@ public static class Program
         if (config.WebKey.Length > 0) WebMod.Capture([config.DiscordToken, config.DeepseekApiKey, config.WebKey, config.DiscordClientSecret.Value, .. config.Keys(), .. MediaProviders.Keys(media)]);
         var memory = new Memory(config.DbPath, platform.Clock, platform.Random);
         platform.Out.Print(Py.F("purged %d bad old lines", memory.PurgeBadOwn()));
-        var persona = Agent.ReadPersona(config.PersonaPath, platform.Files);
+        var persona = Agent.Personality(config, platform.Files);
         var trained = config.Llm.Remote ? config.Llm.Label : new TrainState(Path.Join(Path.GetDirectoryName(config.DbPath)!, "adapters")).Active(config.LocalModel);
         platform.Out.Print(Py.F("chat model: %s", trained));
         IChatModel llm = Providers.Chat(config, trained, platform.Env.Or("KEEP_WARM", "1") != "0");
@@ -102,7 +102,7 @@ public static class Program
         if (config.VisionLlm.Remote) sizes["vision"] = 0;
         var gpu = new GpuManager(clients, budgetMb: config.VramBudgetMb, sizes: sizes);
         var fetcher = new Fetcher();
-        var voice = new VoiceManager(platform, tts: tts, whisper: whisper, gpu: gpu, bargeMs: config.BargeMs);
+        var voice = new VoiceManager(platform, tts: tts, whisper: whisper, gpu: gpu, bargeMs: config.BargeMs, stubborn: config.VoiceStubborn, maxReplies: config.VoiceMaxReplies) { Refuse = config.NoCall };
         string[] keys = [config.DiscordToken, config.DeepseekApiKey, config.WebKey, config.DiscordClientSecret.Value, .. config.Keys(), .. MediaProviders.Keys(media)];
         var shell = new Shell(memory, platform, secrets: keys);
         var desktop = new Desktop(memory, platform, new DesktopRunner(config.DesktopDisplay, config.DesktopXauth), config.DesktopApps, secrets: keys, launch: shell.OpenApp) { Human = true };
@@ -138,7 +138,7 @@ public static class Program
         steam.Decide = async messages => Py.Str(PyJson.ToPlain((await llm.Chat(messages, think: false, maxTokens: 220, temperature: 0.7))["content"]) ?? "");
         steam.Gpu = new GameLease(gpu, platform, CinderCore.MaintenanceFile);
         steam.Needs = () => gpu.Busy("image") || gpu.AnyLoading ? "an image job needs the gpu" : null;
-        var tools = new Tools(null, memory, platform, image: image, deepseek: deepseek, voice: voice, gpu: gpu, screen: config.DesktopOn ? new X11Grabber(platform, config.ScreenDisplay, config.ScreenXauth) : null,
+        var tools = new Tools(null, memory, platform, name: config.BotName, image: image, deepseek: deepseek, voice: voice, gpu: gpu, screen: config.DesktopOn ? new X11Grabber(platform, config.ScreenDisplay, config.ScreenXauth) : null,
             web: new WebTools(memory, platform, fetcher), profile: new Profile(memory, platform, fetcher), desktop: config.DesktopOn ? desktop : null, shell: shell, messaging: new Messaging(memory, platform, config.AllowedGuildId));
         steam.Tools = tools;
         foreach (var spec in steam.Handlers()) tools.Handlers[spec.Name] = spec;
@@ -149,6 +149,7 @@ public static class Program
         if (!config.AvatarOn) tools.Hide(Tools.AvatarTools);
         Sharing.Live.Tools = tools;
         foreach (var spec in Sharing.Live.Handlers()) tools.Handlers[spec.Name] = spec;
+        tools.Rules = config;
         tools.TurnOff(config.ToolsOff);
         var sources = EyeSources.Parse(platform.Env.Or("EYES_SOURCES", "desktop"), tools.Screen, platform);
         if (vision != null && sources.Count > 0)
@@ -191,6 +192,8 @@ public static class Program
             tools.Surface = surface;
             var core = new CinderCore(config, memory, agent, decider, surface, platform);
             core.Sight = sight;
+            core.Plain = !config.Moods;
+            if (config.Examples.Length > 0) core.Examples = CinderCore.ReadShots(platform.Files.ReadText(config.Examples)) ?? [];
             core.Bridge = bridge;
             if (bridge != null)
             {
@@ -243,8 +246,11 @@ public static class Program
             var rpcHttp = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
             var rpc = new RpcPresence(memory, () => ((Profile)tools.Profile!).Account, () => client.IsReady, config.RpcFile, platform.Clock, rpcHttp, log: platform.Out.Print);
             var selfStatus = new SelfStatus(memory, (Profile)tools.Profile!, () => client.IsReady, log: platform.Out.Print, hold: () => rpc.Active);
-            selfStatus.Start();
-            rpc.Start();
+            if (config.StatusText.Length == 0)
+            {
+                selfStatus.Start();
+                rpc.Start();
+            }
             var pfp = new PfpSync(memory, config.DiscordToken, platform.Processes, platform.Files, () => client.IsReady, PfpSync.DefaultPath(), log: platform.Out.Print);
             pfp.Start();
             var live = new DiscordLive(client, config);

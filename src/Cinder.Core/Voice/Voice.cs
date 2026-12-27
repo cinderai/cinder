@@ -275,6 +275,7 @@ public sealed partial class VoiceManager : IVoice
     public VoiceConnector? Connector { get; set; }
 
     public Func<long, long?>? Finder { get; set; }
+    public Func<long, string?>? Refuse { get; set; }
     public double Stubborn { get; set; }
     public Func<double> Rng { get; set; }
     public Segmenter Segmenter { get; set; }
@@ -345,6 +346,7 @@ public sealed partial class VoiceManager : IVoice
     {
         if (Connector == null) throw new VoiceUnavailable("voice isn't wired up");
         if (Finder != null) channelId = Finder(channelId) ?? throw new NoVoiceChannel(channelId);
+        if (Refuse?.Invoke(channelId) is { } why) throw new VoiceUnavailable(why);
         if (Connected) await LeaveVc(Py.F("switching to %s", channelId));
         counts.Clear();
         Report.Last = null;

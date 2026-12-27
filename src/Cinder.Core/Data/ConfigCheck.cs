@@ -23,14 +23,20 @@ public sealed class ConfigCheck
         Config = Config.From(env);
         if (settings.Unreadable != null) Bad(Py.F("can't read %s: %s", settings.File, settings.Unreadable));
         if (!dry) Required(env);
-        if (root != null && new[] { "persona.md", "appearance.md" }.Where(f => !System.IO.File.Exists(Path.Join(root, f))).ToList() is { Count: > 0 } lost)
+        if (root != null && new[] { "persona.md", "appearance.md" }.Where(f => f != "persona.md" || !env.ContainsKey("PERSONA_FILE")).Where(f => !System.IO.File.Exists(Path.Join(root, f))).ToList() is { Count: > 0 } lost)
             Bad(Py.F("%s missing in %s. Copy it from cinder-ui, or point CINDER_ROOT at the folder that has it", string.Join(" and ", lost), root));
+        foreach (var key in new[] { "PERSONA_FILE", "EXAMPLES_FILE" })
+            if (env.TryGetValue(key, out var path) && !System.IO.File.Exists(Path.GetFullPath(path, root ?? Config.Root))) Bad(Py.F("%s is %s, but that file isn't there", key, path));
+        if (Config.Examples.Length > 0 && System.IO.File.Exists(Config.Examples) && CinderCore.ReadShots(System.IO.File.ReadAllText(Config.Examples)) == null)
+            Bad("EXAMPLES_FILE needs pairs of lines, first one that starts with them: and then one that starts with you:");
         foreach (var wrong in settings.Wrong) Bad(wrong);
         foreach (var note in settings.Notes) Warn(note);
         foreach (var key in urls)
             if (env.TryGetValue(key, out var v) && !Url(v)) Bad(Py.F("%s has to be a full address like %s", key, Settings.All[key].Default));
         if (Config.WebKey.Length > 0 && Config.WebPort is < 1 or > 65535) Bad("WEB_PORT has to be between 1 and 65535");
         foreach (var problem in Config.Problems()) Bad(problem);
+        foreach (var problem in ChannelRules.Problems(env)) Bad(problem);
+        if (Rule.Items(env.GetValueOrDefault("FILTER_ENABLE") ?? "").Except(FilterPreset.Ids()).ToList() is { Count: > 0 } odd) Bad(Py.F("FILTER_ENABLE has %s in it, the presets are %s", odd[0], string.Join(", ", FilterPreset.Ids())));
         Misspelled();
         if (!Config.Llm.Remote && Config.ContextTokens > Config.NumCtx) Warn(Py.F("CONTEXT_TOKENS is %s but OLLAMA_NUM_CTX is %s, so Ollama cuts off the start. Raise OLLAMA_NUM_CTX or lower CONTEXT_TOKENS", Config.ContextTokens, Config.NumCtx));
         Look(env, displayUp ?? DisplayUp);
@@ -104,6 +110,7 @@ public sealed class ConfigCheck
         else Add("vision", false, "VISION_MODEL is empty");
         if (Config.HelperSet || Config.DeepseekApiKey.Length > 0) Brain("hard questions", Config.Helper, "HELPER");
         else Add("hard questions", false, "no HELPER_API_KEY");
+        Add("channels", Config.Channels.Default is not (ChannelMode.Off or ChannelMode.Silent) || Config.Channels.Only.Count > 0, Config.Channels.Told());
         Media("hearing", "WHISPER", Config.WhisperUrl, env);
         Media("speaking", "TTS", Config.TtsUrl, env);
         Media("pictures", "IMAGE", Config.ImageUrl, env);

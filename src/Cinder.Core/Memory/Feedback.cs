@@ -85,7 +85,7 @@ CREATE INDEX IF NOT EXISTS feedback_ts ON feedback(ts);
         {
             var r = before[i];
             if (r.Bool("is_bot"))
-                turns.Add(Turn(0, "Cinder", hide(r.Get("text")), 1));
+                turns.Add(Turn(0, Identity.Now.Name, hide(r.Get("text")), 1));
             else if (allow.Contains(r.Long("author_id")))
                 turns.Add(Turn(r.Long("author_id"), r.Str("author_name"), hide(r.Get("text")), 0));
             else

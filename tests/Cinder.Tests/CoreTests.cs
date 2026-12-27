@@ -23,14 +23,14 @@ public sealed class CoreRig
 
     public static Config Config() => new() { AllowedGuildId = 1, ContextMessages = 15 };
 
-    public (CinderCore Core, Decider Decider, FakeLLM Llm) Build(IEnumerable<object> brain, IEnumerable<object>? decide = null, Memory? memory = null, Tools? tools = null)
+    public (CinderCore Core, Decider Decider, FakeLLM Llm) Build(IEnumerable<object> brain, IEnumerable<object>? decide = null, Memory? memory = null, Tools? tools = null, Config? config = null)
     {
         memory ??= Memory;
         tools ??= new Tools(Surface, memory, Platform, selfId: 99);
         var llm = new FakeLLM(brain);
         var agent = new Agent(llm, tools, "persona", Platform);
         var decider = new Decider(new FakeLLM(decide ?? []), Platform, cooldown: 30);
-        return (new CinderCore(Config(), memory, agent, decider, Surface, Platform), decider, llm);
+        return (new CinderCore(config ?? Config(), memory, agent, decider, Surface, Platform), decider, llm);
     }
 
     public string Run(CinderCore core, Incoming msg) => V.Run(() => core.OnMessage(msg));

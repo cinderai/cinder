@@ -42,7 +42,7 @@ public sealed class BackfillSource(CinderClient client) : IBackfillSource
             {
             }
         }
-        return found;
+        return found.Where(c => client.Config.Channels.Mode(c.Id) != ChannelMode.Off).ToList();
     }
 
     public async Task<IReadOnlyList<BackMsg>> Page(long channelId, long? before, int limit)
@@ -71,6 +71,7 @@ public sealed class BackfillSource(CinderClient client) : IBackfillSource
                 var roles = um.MentionedRoleIds.Select(id => guild.GetRole(id)).Where(r => r != null).Select(r => (IRank)new NetRank(r, client.Net)).ToList();
                 text = Bot.CleanContent(um.Content, new SocketServer(guild, client.Net), mentioned, roles);
             }
+            if (client.Config.UsersBlocked.Contains((long)m.Author.Id) || client.Config.ChatKeepDays > 0 && m.CreatedAt < DateTimeOffset.UtcNow.AddDays(-client.Config.ChatKeepDays)) text = "";
             if (!names.TryGetValue(m.Author.Id, out var name))
                 names[m.Author.Id] = name = Net.DisplayName(guild.GetUser(m.Author.Id) as IUser ?? m.Author);
             rows.Add(new BackMsg((long)m.Id, (long)m.Author.Id, name, text, m.CreatedAt.ToUnixTimeMilliseconds() / 1000.0, m.Author.IsBot || m.Author.IsWebhook));

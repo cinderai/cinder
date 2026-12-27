@@ -108,6 +108,31 @@ public sealed class ConsoleOutput : IOutput
     }
 }
 
+public sealed class CopiedOutput(IOutput screen, string path, IClock clock) : IOutput
+{
+    readonly object gate = new();
+    bool broken;
+
+    public void Print(string line)
+    {
+        screen.Print(line);
+        lock (gate)
+        {
+            if (broken) return;
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+                File.AppendAllText(path, DateTimeOffset.FromUnixTimeSeconds((long)clock.Time()).ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss ", System.Globalization.CultureInfo.InvariantCulture) + line + "\n");
+            }
+            catch (Exception err) when (err is IOException or UnauthorizedAccessException)
+            {
+                broken = true;
+                screen.Print("can't write LOG_FILE, going on without it: " + err.Message);
+            }
+        }
+    }
+}
+
 public sealed class RealFileSystem : IFileSystem
 {
     public static readonly RealFileSystem Instance = new();

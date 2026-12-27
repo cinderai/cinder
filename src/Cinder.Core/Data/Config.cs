@@ -44,6 +44,29 @@ public sealed record Config
     public bool ShellOn { get; init; } = true;
     public bool MemoryOn { get; init; } = true;
     public IReadOnlySet<string> ToolsOff { get; init; } = new HashSet<string>();
+    public ChannelRules Channels { get; init; } = new();
+    public IReadOnlySet<long> UsersBlocked { get; init; } = new HashSet<long>();
+    public IReadOnlySet<long> AdminIds { get; init; } = new HashSet<long>();
+    public string DmMode { get; init; } = "members";
+    public bool TalkFirst { get; init; } = true;
+    public string TalkPreset { get; init; } = "normal";
+    public double? AboutChance { get; init; }
+    public int UserRepliesPerHour { get; init; }
+    public int ReplyMaxChars { get; init; }
+    public int ChatKeepDays { get; init; }
+    public string VoiceJoin { get; init; } = "anyone";
+    public IReadOnlySet<long> VoiceChannels { get; init; } = new HashSet<long>();
+    public double VoiceStubborn { get; init; } = 0.65;
+    public int VoiceMaxReplies { get; init; } = 7;
+    public string BotName { get; init; } = Identity.Stock;
+    public string PromptExtra { get; init; } = "";
+    public string Examples { get; init; } = "";
+    public string ReplyLength { get; init; } = "normal";
+    public string Language { get; init; } = "";
+    public bool Moods { get; init; } = true;
+    public bool Swearing { get; init; } = true;
+    public string StatusText { get; init; } = "";
+    public string StatusKind { get; init; } = "custom";
     public bool AvatarOn { get; init; } = true;
     public string RpcFile { get; init; } = RpcState.DefaultPath;
     public string DesktopXauth { get; init; } = "";
@@ -78,6 +101,11 @@ public sealed record Config
         .. FilterModel.Length > 0 ? Providers.Problems(FilterLlm, "FILTER", "FILTER_MODEL") : [],
         .. HelperSet ? Providers.Problems(Helper, "HELPER", "HELPER_MODEL") : [],
     ];
+
+    public bool Trusted(long userId) => userId != 0 && (userId == OwnerId || AdminIds.Contains(userId));
+
+    public string? NoCall(long channelId) => VoiceJoin == "off" ? "voice calls are turned off here"
+        : VoiceChannels.Count > 0 && !VoiceChannels.Contains(channelId) || Channels.Mode(channelId) == ChannelMode.Off ? "I'm not allowed in that voice channel" : null;
 
     public static Dictionary<string, string> ReadEnvFile(string path)
     {
@@ -134,6 +162,8 @@ public sealed record Config
         var off = Tools.Without(Rule.Items(env.GetValueOrDefault("TOOLS_OFF") ?? ""), Rule.Items(env.GetValueOrDefault("TOOLS_ONLY") ?? ""));
         if (!Settings.On(env, "CINDER_SHELL")) off.UnionWith(Tools.Groups["shell"]);
         if (!Settings.On(env, "CINDER_MEMORY")) off.UnionWith(Tools.Groups["memory"]);
+        if (!Settings.On(env, "MOODS")) off.UnionWith(Tools.Groups["moods"]);
+        if ((env.GetValueOrDefault("STATUS_TEXT") ?? "").Length > 0) off.Add("set_status");
         return off;
     }
 
@@ -196,6 +226,30 @@ public sealed record Config
             ShellOn = Settings.On(merged, "CINDER_SHELL"),
             MemoryOn = Settings.On(merged, "CINDER_MEMORY"),
             ToolsOff = Off(merged),
+            Channels = ChannelRules.From(merged),
+            UsersBlocked = ChannelRules.Ids(merged, "USERS_BLOCKED"),
+            AdminIds = ChannelRules.Ids(merged, "ADMIN_IDS"),
+            DmMode = Full("DM_MODE", "members"),
+            TalkFirst = Settings.On(merged, "TALK_FIRST"),
+            TalkPreset = Full("TALK_PRESET", "normal"),
+            AboutChance = Or("TALK_ABOUT_HER").Length > 0 ? Num("TALK_ABOUT_HER", 0.08) : null,
+            UserRepliesPerHour = (int)Num("USER_REPLIES_PER_HOUR", 0),
+            ReplyMaxChars = (int)Num("REPLY_MAX_CHARS", 0),
+            ChatKeepDays = (int)Num("CHAT_KEEP_DAYS", 0),
+            VoiceJoin = Full("VOICE_JOIN", "anyone"),
+            VoiceChannels = ChannelRules.Ids(merged, "VOICE_CHANNELS"),
+            VoiceStubborn = Num("VOICE_STUBBORN", 0.65),
+            VoiceMaxReplies = (int)Num("VOICE_MAX_REPLIES", 7),
+            BotName = Full("BOT_NAME", Identity.Stock),
+            PersonaPath = Or("PERSONA_FILE") is { Length: > 0 } pf ? Path.GetFullPath(pf, Root) : Path.Join(Root, "persona.md"),
+            PromptExtra = Py.Strip(Or("PROMPT_EXTRA")),
+            Examples = Or("EXAMPLES_FILE") is { Length: > 0 } ef ? Path.GetFullPath(ef, Root) : "",
+            ReplyLength = Full("REPLY_LENGTH", "normal"),
+            Language = Or("BOT_LANGUAGE"),
+            Moods = Settings.On(merged, "MOODS"),
+            Swearing = Settings.On(merged, "SWEARING"),
+            StatusText = Or("STATUS_TEXT"),
+            StatusKind = Full("STATUS_KIND", "custom"),
             AvatarOn = Settings.On(merged, "CINDER_AVATAR"),
             DesktopXauth = Get("DESKTOP_XAUTH", ""),
             DesktopApps = Or("DESKTOP_APPS") is { Length: > 0 } da ? da : Path.Join(Root, "desktop_apps.json"),

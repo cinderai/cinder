@@ -101,6 +101,7 @@ public partial class Dash
         Smi = smi ?? DefaultSmi ?? (() => NvidiaSmi(platform));
         Apps = apps ?? DefaultApps ?? (() => GpuApps(platform));
         Root = root ?? System.IO.Path.GetDirectoryName(config.PersonaPath.Length > 0 ? config.PersonaPath : System.IO.Path.Join(Config.Root, "persona.md")) ?? Config.Root;
+        personaPath = root == null && config.PersonaPath.Length > 0 ? config.PersonaPath : System.IO.Path.Join(Root, Files["persona"]);
         Data = data ?? System.IO.Path.GetDirectoryName(config.DbPath.Length > 0 ? config.DbPath : System.IO.Path.Join(Config.Root, "data", "x.db")) ?? System.IO.Path.Join(Config.Root, "data");
         Gallery = new Gallery(System.IO.Path.Join(Data, "gallery"), clock: Clock, secrets: platform.Secrets);
         favs = FavSetup();
@@ -139,6 +140,15 @@ public partial class Dash
     public Func<Task<string>> Smi { get; set; }
     public Func<Task<string>> Apps { get; set; }
     public ILive? Live { get; }
+    readonly string personaPath;
+
+    string PathOf(string name)
+    {
+        if (name == "persona") return personaPath;
+        var beside = System.IO.Path.Join(Root, Files[name]);
+        return !File.Exists(beside) && System.IO.Path.Join(Config.Root, Files[name]) is var home && Root != Config.Root && File.Exists(home) ? home : beside;
+    }
+
     public string Root { get; }
     public string Data { get; }
     public Gallery Gallery { get; }

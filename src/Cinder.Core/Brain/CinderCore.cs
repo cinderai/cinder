@@ -74,7 +74,7 @@ public sealed partial class CinderCore : IMessageHandler
         if (decider.Gpu == null) decider.Gpu = agent.Gpu;
         VoiceDecider = new Decider(decider.Llm, platform, cooldown: 20, clock: decider.Clock, gpu: decider.Gpu, prompt: VoicePrompt, shots: VoiceShots);
         Convo = new Convo(decider.Llm, platform, gpu: decider.Gpu);
-        Initiative = new Initiative(memory, clock: platform.Clock.Time);
+        Initiative = new Initiative(memory, clock: platform.Clock.Time) { StartsOn = config.TalkFirst, StartsAs = config.TalkPreset };
         Budget = new ContextBudget(config.ContextTokens);
     }
 
@@ -139,12 +139,42 @@ public sealed partial class CinderCore : IMessageHandler
     public string SteerNote(long channelId)
     {
         if (!Steers.Remove(channelId, out var hint) || string.IsNullOrEmpty(hint)) return "";
-        return Py.F("ned (who runs this server) asked you for your next message here: %s\nDo it in your own words and style, don't mention that ned asked.", hint);
+        return Py.F(Identity.Now.Fill("ned (who runs this server) asked you for your next message here: %s\nDo it in your own words and style, don't mention that ned asked."), hint);
     }
 
     public Sight? Sight { get; set; }
 
-    public bool Allowed(Incoming msg) => msg.Dm || (Config.AllowedGuildId != 0 && msg.GuildId == Config.AllowedGuildId);
+    public IReadOnlyList<(string Them, string You)> Examples { get; set; } = Shots;
+
+    public static List<(string Them, string You)>? ReadShots(string text)
+    {
+        var lines = Py.SplitLines(text).Select(l => Py.Strip(l)).Where(l => l.Length > 0 && !l.StartsWith('#')).ToList();
+        var pairs = new List<(string, string)>();
+        for (var i = 0; i < lines.Count; i += 2)
+        {
+            if (i + 1 >= lines.Count || !lines[i].StartsWith("them:", StringComparison.OrdinalIgnoreCase) || !lines[i + 1].StartsWith("you:", StringComparison.OrdinalIgnoreCase)) return null;
+            pairs.Add((Py.Strip(lines[i][5..]), Py.Strip(lines[i + 1][4..])));
+        }
+        return pairs;
+    }
+
+    public bool Allowed(Incoming msg) => !Config.UsersBlocked.Contains(msg.AuthorId) && (msg.Dm || (Config.AllowedGuildId != 0 && msg.GuildId == Config.AllowedGuildId && Mode(msg) != ChannelMode.Off));
+
+    ChannelMode Mode(Incoming msg)
+    {
+        if (msg.Dm) return ChannelMode.Normal;
+        var mode = Config.Channels.Mode(msg.ChannelId);
+        return msg.ViaVoice && mode != ChannelMode.Off ? ChannelMode.Normal : mode;
+    }
+
+    readonly Dictionary<long, List<double>> replied = [];
+
+    bool Enough(Incoming msg)
+    {
+        if (Config.UserRepliesPerHour == 0 || msg.AuthorId == Config.OwnerId || !replied.TryGetValue(msg.AuthorId, out var times)) return false;
+        times.RemoveAll(t => platform.Clock.Time() - t >= 3600);
+        return times.Count >= Config.UserRepliesPerHour;
+    }
 
     public List<Row> Unmarked(List<Row> rows, Incoming msg)
     {
@@ -275,10 +305,10 @@ public sealed partial class CinderCore : IMessageHandler
         var shown = allow.Count > 0 ? Memory.StyleSamples(allow, limit: msg.ViaVoice ? 8 : 24) : new List<string>();
         Shown = shown;
         if (shown.Count >= 6) notes.Add(StyleNote + "\n" + string.Join("\n", shown.Select(s => "- " + s)));
-        var picked = platform.Random.Sample(Shots, msg.ViaVoice ? 3 : 5);
-        notes.Add(ShotsNote + "\n" + string.Join("\n", picked.Select(p => Py.F("them: %s\nyou: %s", p.Them, p.You))));
+        var picked = platform.Random.Sample(Examples, Math.Min(Examples.Count, msg.ViaVoice ? 3 : 5));
+        if (picked.Count > 0) notes.Add(ShotsNote + "\n" + string.Join("\n", picked.Select(p => Identity.Now.Fill(Py.F("them: %s\nyou: %s", p.Them, p.You)))));
         if (Sharing.Note() is { Length: > 0 } sight) notes.Add(sight);
-        if (RemoteControl.Note() is { Length: > 0 } control) notes.Add(control);
+        if (RemoteControl.Note() is { Length: > 0 } control) notes.Add(Identity.Now.Fill(control));
         if (Eyes.Note() is { Length: > 0 } eyes) notes.Add(eyes);
         if (Aware.AppAsk.Search(msg.Text) != null) notes.Add(BrowseNote);
         if (msg.ViaVoice && Tools.VoiceAsk(msg.Text)) notes.Add(VoiceChangeNote);
@@ -391,7 +421,7 @@ public sealed partial class CinderCore : IMessageHandler
         else if (JoinAsk.Search(text) != null || wish == "join_voice") call = ("join_voice", new JsonObject());
         else if (!Can("stage_screen") && ScreenShare.Ask.Search(text) != null) return Join(notes, OffNote);
         else if (ScreenShare.Ask.Search(text) != null && await ScreenShare.Request(ScreenShare.Stage, msg.AuthorName, Config.OwnerId != 0 && msg.AuthorId == Config.OwnerId, async () => msg.ViaVoice || await Surface.VoiceChannelOf(msg.AuthorId) != null) is { } shared)
-            return Join(notes, shared);
+            return Join(notes, Identity.Now.Fill(shared));
         else if (ClipAsk.Search(text) != null) call = ("screen_clip", new JsonObject { ["seconds"] = 8 });
         else if (!Can("screenshot", "desktop_window") && ShotOf.Search(text) != null) return Join(notes, OffNote);
         else if (ShotOf.Search(text) is { } of && DeskAsk.Who(of.Group(1)!, text) is { Ok: true, Window: { Length: > 0 } shotWindow } && !(Config.OwnerId != 0 && msg.AuthorId != Config.OwnerId))
@@ -405,7 +435,7 @@ public sealed partial class CinderCore : IMessageHandler
         if (call == null) return notes;
         if (!Can(call.Value.Name)) return Join(notes, OffNote);
         if (call.Value.Name == "leave_voice" && Config.OwnerId != 0 && msg.AuthorId != Config.OwnerId)
-            return Join(notes, Py.F("%s told you to leave the call but only ned can send you away. You did not leave and you are staying. Answer them playfully in a few words, and don't mention rules or tools.", msg.AuthorName));
+            return Join(notes, Py.F(Identity.Now.Fill("%s told you to leave the call but only ned can send you away. You did not leave and you are staying. Answer them playfully in a few words, and don't mention rules or tools."), msg.AuthorName));
         var output = await Agent.Tools.Dispatch(call.Value.Name, call.Value.Args, ctx);
         return Join(notes, Py.F("You already ran %s and it said: %s. Tell them what really happened, don't claim anything else.", call.Value.Name, output));
     }
@@ -420,7 +450,7 @@ public sealed partial class CinderCore : IMessageHandler
                 var said = await launchers.Hop(ctx, known);
                 if (said != null) return Join(notes, Py.F("You already handled that game request and the result was: %s. Say it in a few plain words. You are NOT in the game unless that result says it is open, and never claim you are in a game or doing something you have not done.", said));
             }
-            return RobloxAsk.Mentions(Asked(msg.Text)) ? Join(notes, "They want you on a Roblox game. Call roblox_play with the game's name exactly as they said it, even if it sounds misheard, and never look for the game by clicking around the app. ned approves the game, so just say you're asking him.") : notes;
+            return RobloxAsk.Mentions(Asked(msg.Text)) ? Join(notes, Identity.Now.Fill("They want you on a Roblox game. Call roblox_play with the game's name exactly as they said it, even if it sounds misheard, and never look for the game by clicking around the app. ned approves the game, so just say you're asking him.")) : notes;
         }
         var output = await launchers.Hop(ctx, wish.Game);
         if (output == null) return notes;
@@ -522,6 +552,8 @@ public sealed partial class CinderCore : IMessageHandler
         var (recent, transcript) = BuildTranscript(msg);
         var (aim, how) = NameUse.Read(msg.Text, owner: Config.OwnerId != 0 && msg.AuthorId == Config.OwnerId, others: recent.Where(r => !Py.Truthy(r.Get("is_bot"))).Select(r => Py.Str(r.Get("author_name"))).Distinct().ToList());
         var direct = msg.Mentioned || msg.RepliedToMe || aim == Aim.Called;
+        var mode = Mode(msg);
+        if (mode == ChannelMode.Silent || mode == ChannelMode.Mention && !direct || Enough(msg)) return "skipped";
         if (platform.Files.Exists(MaintenanceFile))
         {
             if (direct && !msg.ViaVoice)
@@ -551,7 +583,7 @@ public sealed partial class CinderCore : IMessageHandler
             info["follow"] = false;
             info.Remove("talk");
         }
-        if (about && platform.Random.Random() >= NameUse.AboutChance)
+        if (about && platform.Random.Random() >= (Config.AboutChance ?? NameUse.AboutChance))
         {
             platform.Out.Print("staying out of it, they're talking about me");
             return "skipped";
@@ -620,12 +652,13 @@ public sealed partial class CinderCore : IMessageHandler
                 ViaVoice = msg.ViaVoice,
                 Owner = Config.OwnerId != 0 && msg.AuthorId == Config.OwnerId,
                 Force = force,
+                BaseOnly = mode == ChannelMode.Chat ? [.. Tools.ChatOnly] : null,
             };
             var tagged = Tools.CurateAsk(msg.Text);
             var turns = BuildTurns(recent, msg, tagged);
             var notes = BuildNotes(msg, recent);
             if (mates.Count > 0) notes = Join(notes, Aware.TogetherNote(mates.Prepend(mine).Select(a => (a.Name, a.Text)).ToList()));
-            if (Bridge?.Join(ctx) is { Length: > 0 } played) notes = Join(notes, played);
+            if (mode != ChannelMode.Chat && Bridge?.Join(ctx) is { Length: > 0 } played) notes = Join(notes, played);
             try
             {
                 if (Sight != null && !msg.ViaVoice && (msg.Files is { Count: > 0 } || msg.Reply != null))
@@ -650,10 +683,10 @@ public sealed partial class CinderCore : IMessageHandler
                 if (typing) await Surface.StopTyping(msg.ChannelId);
                 throw;
             }
-            ctx.Avoid = Shown.Concat(Shots.Select(p => p.You)).ToList();
+            ctx.Avoid = Shown.Concat(Examples.Select(p => Identity.Now.Fill(p.You))).ToList();
             var again = EchoNote(msg, recent);
             if (again.Length > 0) notes = Join(notes, again);
-            if (NameOnly.Match(Py.Strip(msg.Text)) != null) notes = Join(notes, NameNote);
+            if (NameOnly.Match(Identity.Now.Hear(Py.Strip(msg.Text))) != null) notes = Join(notes, NameNote);
             if (Horny.Search(msg.Text) != null) notes = Join(notes, HornyNote);
             if (force) notes = Join(notes, "The last message pinged you or replied to you, so you really should answer. Staying quiet is allowed if you truly dont want to, but keep that rare.");
             if (info["talk"] is { } talk && Py.Truthy(PyJson.ToPlain(talk))) notes = Join(notes, Py.Str(PyJson.ToPlain(talk)));
@@ -666,7 +699,7 @@ public sealed partial class CinderCore : IMessageHandler
             RunResult result;
             try
             {
-                if (direct)
+                if (direct && mode != ChannelMode.Chat)
                 {
                     if (AutoShare.ShowAsk.Search(msg.Text) != null) AutoShare.Current?.Want();
                     notes = await MoodRequest(msg, ctx, notes);
@@ -726,6 +759,11 @@ public sealed partial class CinderCore : IMessageHandler
             if (result.Sent.Count > 0)
             {
                 Decider.MarkSpoke(msg.ChannelId);
+                if (Config.UserRepliesPerHour > 0)
+                {
+                    if (!replied.TryGetValue(msg.AuthorId, out var times)) replied[msg.AuthorId] = times = [];
+                    times.Add(platform.Clock.Time());
+                }
                 if (msg.ViaVoice) VoiceDecider.MarkSpoke(msg.ChannelId);
             }
             Convo.Sent(this, msg, info, result);
@@ -805,7 +843,7 @@ public sealed partial class CinderCore : IMessageHandler
             if (turns.Count == 0 || (string?)turns[^1]["role"] != "user") turns.Add(Turn("user", "(nobody said anything new)"));
             Steers.Remove(channelId);
             var notes = BuildNotes(new Incoming(0, channelId, 0, 0, "", ""), recent);
-            notes = Join(notes, Py.F("ned (who runs this server) wants you to say something now: %s\nDo it in your own words and style, don't mention that ned asked.", hint));
+            notes = Join(notes, Py.F(Identity.Now.Fill("ned (who runs this server) wants you to say something now: %s\nDo it in your own words and style, don't mention that ned asked."), hint));
             await Surface.StartTyping(channelId);
             RunResult result;
             try

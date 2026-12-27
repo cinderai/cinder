@@ -164,6 +164,8 @@ CREATE INDEX IF NOT EXISTS initiative_log_ts ON initiative_log(ts);
     public OrderedDictionary<long, List<Seen>> Chans { get; } = new();
     public HashSet<string> Topics { get; set; } = new();
     public double? TopicsAt { get; set; }
+    public bool StartsOn { get; init; } = true;
+    public string StartsAs { get; init; } = "normal";
     public Snapshot? Frozen { get; set; }
     public MarkBook Marks { get; set; }
 
@@ -222,14 +224,14 @@ CREATE INDEX IF NOT EXISTS initiative_log_ts ON initiative_log(ts);
     public bool On()
     {
         if (Frozen != null) return Frozen.On;
-        return Memory.GetState("talk") != "off";
+        return Memory.GetState("talk") is { } talk ? talk != "off" : StartsOn;
     }
 
     public void SetOn(bool value) => Memory.SetState("talk", value ? "on" : "off");
 
     public string Preset()
     {
-        var name = Memory.GetState("talk_preset") is { Length: > 0 } p ? p : "normal";
+        var name = Memory.GetState("talk_preset") is { Length: > 0 } p ? p : StartsAs;
         return Presets.ContainsKey(name) ? name : "normal";
     }
 

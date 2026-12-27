@@ -82,7 +82,7 @@ public static partial class Vibe
         var r = rng ?? Rng.Global;
         var at = now ?? memory.Clock.Time();
         var parts = new List<string> { Py.F("Your mood right now: %s.", CurrentMood(memory, at, r)), Pick(Lengths, r) };
-        if (r.Random() < 0.35) parts.Add(r.Choice(Bits));
+        if (r.Random() < 0.35) parts.Add(Identity.Now.Fill(r.Choice(Bits)));
         var found = Jokes(memory, r);
         if (found.Count > 0 && r.Random() < 0.4) parts.Add("A running joke you can call back to if it fits: " + string.Join(" / ", found));
         return "Personality for this reply: " + string.Join(" ", parts);
@@ -158,7 +158,7 @@ public static partial class Vibe
     public const double DriftChance = 0.5;
 
     public static int LocalHour(double now) =>
-        TimeZoneInfo.ConvertTime(DateTimeOffset.FromUnixTimeSeconds((long)Math.Floor(now)), TimeZoneInfo.Local).Hour;
+        TimeZoneInfo.ConvertTime(DateTimeOffset.FromUnixTimeSeconds((long)Math.Floor(now)), Identity.Now.Zone ?? TimeZoneInfo.Local).Hour;
 
     public static string? Drift(Memory memory, string? text, double? now = null, IRandom? rng = null)
     {

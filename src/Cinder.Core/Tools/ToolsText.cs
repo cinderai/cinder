@@ -41,6 +41,7 @@ public partial class Tools
     {
         var found = new HashSet<string>(wordRun.FindAllStrings(Py.Lower(Py.Str(text)).Replace("\u2019", "'")), StringComparer.Ordinal);
         found.Remove("cinder");
+        if (Identity.Now.Renamed) found.Remove(Py.Lower(Identity.Now.Name));
         return found;
     }
 
@@ -108,7 +109,7 @@ public partial class Tools
 
     public static string CleanText(object? text, Func<double>? rng = null)
     {
-        var s = leadName.Sub("", Py.Str(text));
+        var s = leadName.Sub("", Identity.Now.Unlead(Py.Str(text)));
         s = LeadTool.Sub("", s);
         s = Leaks.Sub("", s);
         var bare = LeadAight.Sub("", s);

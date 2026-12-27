@@ -595,12 +595,13 @@ sealed class NetInter(SocketInteraction inter, Net net) : IInter
     public long? GuildId => inter.GuildId is { } g ? (long)g : null;
     public IServer? Guild => inter.GuildId is { } g ? net.Guild((long)g) : null;
 
-    public Task SendMessage(string text, bool ephemeral = false) => Net.Call(() => inter.RespondAsync(text, ephemeral: ephemeral));
+    public Task SendMessage(string text, bool ephemeral = false) => Net.Call(() => inter.RespondAsync(Identity.Now.Fill(text), ephemeral: ephemeral));
 
     public Task Defer(bool ephemeral = false) => Net.Call(() => inter.DeferAsync(ephemeral));
 
     public async Task Followup(string? text, bool ephemeral = false, Upload? file = null)
     {
+        text = text == null ? null : Identity.Now.Fill(text);
         if (file != null) await Net.Call(() => inter.FollowupWithFileAsync(new FileAttachment(new MemoryStream(file.Data), file.Filename, isSpoiler: file.Spoiler), text, ephemeral: ephemeral));
         else await Net.Call(() => inter.FollowupAsync(text, ephemeral: ephemeral));
     }

@@ -10,8 +10,15 @@ public static class ConfigFile
 
     static readonly (string Title, string Note, string[] Keys)[] sections =
     [
-        ("talking", "", ["REPLY_COOLDOWN"]),
+        ("her", "", ["BOT_NAME", "BOT_ALIASES", "OWNER_NAME", "BOT_TIMEZONE", "BOT_LANGUAGE", "PERSONA_FILE", "PROMPT_EXTRA", "EXAMPLES_FILE", "REPLY_LENGTH", "MOODS", "SWEARING", "STATUS_TEXT", "STATUS_KIND"]),
+        ("where", "Turn on Developer Mode in Discord, then right click a channel or person and copy the id. Write lists like [100000000000000001, 100000000000000002]",
+            ["CHANNELS_ONLY", "CHANNELS_OFF", "CHANNELS_SILENT", "CHANNELS_MENTION", "CHANNELS_CHAT", "CHANNELS_DEFAULT", "USERS_BLOCKED", "ADMIN_IDS", "DM_MODE"]),
+        ("talking", "", ["TALK_FIRST", "TALK_PRESET", "TALK_ABOUT_HER", "REPLY_COOLDOWN", "USER_REPLIES_PER_HOUR", "REPLY_MAX_CHARS"]),
         ("tools", "", ["TOOLS_OFF", "TOOLS_ONLY", "CINDER_MEMORY"]),
+        ("filter", "The filter against slurs and worse is on without this. These two only make it stricter", ["FILTER_WORDS", "FILTER_ENABLE"]),
+        ("memory", "", ["CHAT_KEEP_DAYS", "MEMORY_PER_PERSON"]),
+        ("voice", "", ["VOICE_JOIN", "VOICE_CHANNELS", "VOICE_STUBBORN", "VOICE_MAX_REPLIES", "VOICE_SILENCE_MS"]),
+        ("log", "", ["LOG_FILE"]),
         ("model", "These are for the chat model. Which model she uses is LOCAL_MODEL in cinder.env", ["CHAT_TEMPERATURE", "CONTEXT_MESSAGES", "TOOL_ROUNDS", "VRAM_BUDGET_MB", "OLLAMA_NUM_CTX"]),
     ];
 

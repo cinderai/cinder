@@ -43,6 +43,7 @@ public sealed class DiscordDirectory(IClientSide client, long? guildId = null) :
         foreach (var c in guild.Channels.Concat(guild.Threads))
         {
             if (c.Type is not { } t || !Kinds.TryGetValue(t, out var kind)) continue;
+            if (client.Config.Channels.Mode(c.Id) == ChannelMode.Off) continue;
             output.Add(new Place(c.Id, c.Name, kind));
         }
         return output;
@@ -63,6 +64,8 @@ public sealed class DiscordDirectory(IClientSide client, long? guildId = null) :
         if (who == null) return false;
         var perms = channel.PermissionsFor(who);
         if (!perms.ViewChannel) return false;
+        var mode = client.Config.Channels.Mode(channelId);
+        if (mode == ChannelMode.Off || mode == ChannelMode.Silent && what != "read") return false;
         if (what == "read") return perms.ReadMessageHistory;
         var thread = channel.Type is ChannelType.PublicThread or ChannelType.PrivateThread or ChannelType.NewsThread;
         return thread ? perms.SendMessagesInThreads : perms.SendMessages;

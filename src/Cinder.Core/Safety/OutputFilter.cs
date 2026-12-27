@@ -44,6 +44,9 @@ public sealed class OutputFilter
     readonly Action<string> log;
     readonly List<FilterEvent> events = new();
     readonly Dictionary<long, double> lastWord = new();
+    readonly HashSet<string> forced;
+    readonly Regex[] never;
+    readonly bool clean;
     readonly SemaphoreSlim one = new(1, 1);
     readonly FilterCache cache = new();
     List<FilterPreset> presets;
@@ -67,6 +70,9 @@ public sealed class OutputFilter
         this.env = env ?? (k => Environment.GetEnvironmentVariable(k));
         this.log = log ?? (_ => { });
         Model = model;
+        forced = Rule.Items(this.env("FILTER_ENABLE") ?? "").ToHashSet();
+        never = Rule.Items(this.env("FILTER_WORDS") ?? "").Select(w => FilterPreset.Word(w, true)).OfType<Regex>().ToArray();
+        clean = Settings.Switch(this.env("SWEARING")) == false;
         presets = [];
         presets = FilterPreset.Load(Resource("filter-presets.json"), Resource("filter-slurs.txt"), ReadFile("filter_presets.json"), ReadFile("filter_slurs.txt"), this.log);
         LoadSettings();
@@ -139,6 +145,7 @@ public sealed class OutputFilter
     public bool IsOn(FilterPreset p)
     {
         if (p.Locked) return true;
+        if (forced.Contains(p.Id)) return true;
         if (EnvOff().Contains(p.Id)) return false;
         return toggles.TryGetValue(p.Id, out var on) ? on : p.Default;
     }
@@ -252,8 +259,12 @@ public sealed class OutputFilter
             };
             if (hit) return new FilterVerdict(p.Id, p.Soft);
         }
+        if (never.Length > 0 && never.Any(r => Safe(r, text) || SafetyTerms.Variants(text).Any(v => Safe(r, v)))) return new FilterVerdict("custom", true);
+        if (clean && Safe(swears, text)) return new FilterVerdict("swearing", true);
         return null;
     }
+
+    static readonly Regex swears = new(@"\b(?:(?:mother|cluster)?f+u+c+k+\w*|f+u+k+|fck\w*|(?:bull|dip|horse)?sh+i+t+\w*|bitch\w*|(?:dumb|jack|smart|bad)?ass(?:es|hole\w*)?|bastards?|god\s?damn\w*|damn\w*|crap\w*|piss(?:ed|es|ing|y)?|dick(?:s|head\w*)?|cunts?|wtf|stfu)\b", RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(100));
 
     static bool Safe(Regex r, string s)
     {

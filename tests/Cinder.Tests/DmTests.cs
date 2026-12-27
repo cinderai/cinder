@@ -24,7 +24,7 @@ public sealed class DmClient : IDmSide
         Crew = new HashSet<long>(crew ?? []);
     }
 
-    public Config Config { get; } = new() { AllowedGuildId = 1 };
+    public Config Config { get; init; } = new() { AllowedGuildId = 1 };
     public Memory? Memory { get; }
     public Platform Platform { get; }
     public Messaging? Messaging { get; set; }

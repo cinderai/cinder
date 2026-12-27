@@ -53,10 +53,10 @@ public sealed partial class Decider : IDecider
     {
         var all = Py.SplitLines(Py.Strip(transcript));
         var lines = all.Skip(Math.Max(0, all.Count - 12)).ToList();
-        var convo = new List<JsonObject> { new() { ["role"] = "system", ["content"] = PromptText + (hint.Length > 0 ? " " + hint : "") } };
+        var convo = new List<JsonObject> { new() { ["role"] = "system", ["content"] = Identity.Now.Fill(PromptText) + (hint.Length > 0 ? " " + hint : "") } };
         foreach (var (chat, answer) in ShotList)
         {
-            convo.Add(new JsonObject { ["role"] = "user", ["content"] = chat });
+            convo.Add(new JsonObject { ["role"] = "user", ["content"] = Identity.Now.Fill(chat) });
             convo.Add(new JsonObject { ["role"] = "assistant", ["content"] = answer });
         }
         var body = string.Join("\n", lines.Take(lines.Count - 1));

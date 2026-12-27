@@ -267,7 +267,7 @@ public partial class Dash
 
     public string? BackUp(string name)
     {
-        var path = System.IO.Path.Join(Root, Files[name]);
+        var path = PathOf(name);
         if (!File.Exists(path) && !Directory.Exists(path)) return null;
         Directory.CreateDirectory(Backups);
         var now = Clock();
@@ -284,7 +284,7 @@ public partial class Dash
 
     public void WriteFile(string name, string text)
     {
-        var path = System.IO.Path.Join(Root, Files[name]);
+        var path = PathOf(name);
         var tmp = path + ".tmp";
         File.WriteAllText(tmp, text, new System.Text.UTF8Encoding(false));
         File.Move(tmp, path, true);
@@ -301,7 +301,7 @@ public partial class Dash
         var files = new Row();
         foreach (var (name, file) in Files)
         {
-            var path = System.IO.Path.Join(Root, file);
+            var path = PathOf(name);
             try
             {
                 var info = new FileInfo(path);
@@ -345,8 +345,8 @@ public partial class Dash
     {
         Body(req);
         if (!HasAgent()) throw new Fail(503, "her brain isn't wired up");
-        var persona = Agent.ReadPersona(System.IO.Path.Join(Root, Files["persona"]));
-        SetPersona(persona);
+        var persona = Agent.ReadPersona(personaPath);
+        SetPersona(Agent.Personality(Config, persona));
         Platform.Out.Print("web: persona reloaded");
         return Task.FromResult(Answer(new Row { ["ok"] = true, ["chars"] = (long)Py.Len(persona) }));
     }

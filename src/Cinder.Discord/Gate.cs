@@ -203,7 +203,7 @@ public sealed partial class Gate
     {
         var current = Memory.GetState("verify_channel");
         if (current == Py.Str(channel.Id)) return Py.F("verify button already in %s", channel.Name);
-        var message = await channel.Send(StartPost, new Out(View: "VerifyView"));
+        var message = await channel.Send(Identity.Now.Fill(StartPost), new Out(View: "VerifyView"));
         Memory.SetState("verify_channel", channel.Id);
         Memory.SetState("verify_message", message.Id);
         try
@@ -416,7 +416,7 @@ public sealed partial class Gate
             return await Grant(member, role, "you're all set, your choice is saved. change it with /cinder optin or /cinder optout.");
         try
         {
-            await member.Send(ConsentText, "ConsentView");
+            await member.Send(Identity.Now.Fill(ConsentText), "ConsentView");
         }
         catch (Forbidden)
         {

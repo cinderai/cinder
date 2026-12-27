@@ -20,7 +20,7 @@ public sealed class ApiWhisperClient : IWhisperClient
         Settings = settings;
         api = new ApiCall("whisper", settings, platform, http);
         Language = settings.Get("WHISPER_LANGUAGE", "en");
-        Prompt = settings.Get("WHISPER_HOTWORDS", "Cinder");
+        Prompt = settings.Get("WHISPER_HOTWORDS", Identity.Names(settings.Env));
         Timeout = settings.Number("WHISPER_TIMEOUT", 30, 3, 300);
         Format = settings.Get("WHISPER_FORMAT", Py.Lower(settings.Model).Contains("whisper") ? "verbose_json" : "json");
     }

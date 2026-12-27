@@ -59,7 +59,7 @@ public static class NameUse
 
     public static bool Named(string text) => Toks(text).Any(t => IsName(t) || senderWord.Search(Base(t)) != null);
 
-    static List<string> Toks(string text) => token.FindAllStrings(Py.Lower(text ?? "").Replace("’", "'").Replace("‘", "'"));
+    static List<string> Toks(string text) => token.FindAllStrings(Py.Lower(Identity.Now.Hear(text)).Replace("’", "'").Replace("‘", "'"));
 
     public static (Aim Aim, string Why) Read(string text, bool owner = false, IReadOnlyCollection<string>? others = null)
     {
@@ -99,7 +99,7 @@ public static class NameUse
     {
         if (toks.Count >= 2 && toks[0] == "@" && !IsName(toks[1])) return true;
         if (others == null || toks.Count < 2) return false;
-        var lows = others.Select(Py.Lower).Where(n => n.Length >= 3 && !IsName(n)).ToHashSet();
+        var lows = others.Select(Py.Lower).Where(n => n.Length >= 3 && !IsName(Identity.Now.Hear(n))).ToHashSet();
         var head = Greets.Contains(toks[0]) && toks.Count >= 3 ? 1 : 0;
         return lows.Contains(toks[head]) && toks[head + 1] is "," or ":" or "?" or "!";
     }

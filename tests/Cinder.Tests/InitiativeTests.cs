@@ -81,10 +81,10 @@ public sealed class TalkRig
 
     public Platform Platform => V.Platform;
 
-    public (CinderCore Core, ManualClock Clock, ManualClock Wall) Build(IEnumerable<object>? brain = null, IEnumerable<object>? decide = null, IVoiceControl? voice = null, Memory? memory = null)
+    public (CinderCore Core, ManualClock Clock, ManualClock Wall) Build(IEnumerable<object>? brain = null, IEnumerable<object>? decide = null, IVoiceControl? voice = null, Memory? memory = null, Config? config = null)
     {
         memory ??= Memory;
-        var config = new Config { AllowedGuildId = 1, ContextMessages = 15 };
+        config ??= new Config { AllowedGuildId = 1, ContextMessages = 15 };
         var tools = new Tools(Surface, memory, Platform, selfId: 99, voice: voice);
         var agent = new Agent(new FakeLLM(brain ?? []), tools, "persona", Platform);
         var decider = new Decider(new FakeLLM(decide ?? []), Platform, cooldown: 30);
@@ -117,11 +117,11 @@ public sealed class TalkRig
         return c;
     }
 
-    public (Drive Drive, CinderCore Core, ManualClock Wall, TalkVoice Voice, Dictionary<long, FakeChan> Channels) World(IEnumerable<object>? brain = null, IRandom? rolls = null, (long Id, int Humans)[]? voiceRooms = null, Memory? memory = null)
+    public (Drive Drive, CinderCore Core, ManualClock Wall, TalkVoice Voice, Dictionary<long, FakeChan> Channels) World(IEnumerable<object>? brain = null, IRandom? rolls = null, (long Id, int Humans)[]? voiceRooms = null, Memory? memory = null, Config? config = null)
     {
         memory ??= Memory;
         var voice = new TalkVoice();
-        var (core, _, wall) = Build(brain, voice: voice, memory: memory);
+        var (core, _, wall) = Build(brain, voice: voice, memory: memory, config: config);
         var guild = new FakeGuild([], []);
         var channels = new Dictionary<long, FakeChan>();
         foreach (var c in new[] { Chan(10), Chan(20, "start-here"), Chan(30, "late-night", ageRestricted: true), Chan(40, "bot-logs"), Chan(50, "quiet", send: false) })

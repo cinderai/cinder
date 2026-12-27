@@ -284,7 +284,7 @@ public sealed partial class SiteRoutes
         choices.Append(dms ? Button(csrf, "dm_off", "Don't DM me") : Button(csrf, "dm_on", "She may DM me"));
         var watch = st.Get("watch") is true
             ? "<p>You can share your screen or camera with her.</p><p><a class=\"btn\" href=\"/watch\">Share your screen or camera</a></p>"
-            : Py.F("<p>Sharing isn't available for you right now. If ned says yes, send him this line to get on the list:</p><p><code>%s</code></p>", WebUi.Escape(Site.ListName(c.Uid)));
+            : Py.F(Identity.Now.Fill("<p>Sharing isn't available for you right now. If ned says yes, send him this line to get on the list:</p><p><code>%s</code></p>"), WebUi.Escape(Site.ListName(c.Uid)));
         var main = Read("me.html")
             .Replace("__NAME__", WebUi.Escape(c.Name))
             .Replace("__HER__", her.ToString())

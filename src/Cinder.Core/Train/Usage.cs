@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS activity_hours (
 
     public static TimeZoneInfo DefaultZone()
     {
-        var name = Environment.GetEnvironmentVariable("ACTIVITY_TZ") is { Length: > 0 } n ? n : "America/Chicago";
+        var name = Environment.GetEnvironmentVariable("ACTIVITY_TZ") is { Length: > 0 } n ? n : Identity.Now.Zone?.Id ?? "America/Chicago";
         try
         {
             return TimeZoneInfo.FindSystemTimeZoneById(name);

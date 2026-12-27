@@ -51,6 +51,12 @@ public sealed class FilterPreset
         return false;
     }
 
+    public static List<string> Ids()
+    {
+        using var stream = typeof(FilterPreset).Assembly.GetManifestResourceStream("filter-presets.json")!;
+        return JsonNode.Parse(stream)!["presets"]!.AsArray().Select(p => (string)p!["id"]!).ToList();
+    }
+
     public static List<FilterPreset> Load(string defaultsJson, string defaultSlurs, string? overrideJson, string? extraSlurs, Action<string> note)
     {
         var all = new List<FilterPreset>();

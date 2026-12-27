@@ -214,6 +214,7 @@ public partial class Tools : IToolbox
     public byte[]? LastImage { get; set; }
     public string RefsDir { get; set; } = Refs.Dir;
     public Platform Platform => platform;
+    public Config Rules { get; set; } = new();
 
     public static JsonArray Schemas() => (JsonArray)All.DeepClone();
 
@@ -239,6 +240,7 @@ public partial class Tools : IToolbox
     public static JsonArray Offered(string? text, bool voice = false, bool paintOpen = false)
     {
         IEnumerable<JsonNode?> found;
+        text = Identity.Now.Hear(text);
         if (string.IsNullOrEmpty(text))
         {
             found = All;
@@ -260,7 +262,9 @@ public partial class Tools : IToolbox
             found = All.Where(s => wanted.Contains(NameOf(s)));
         }
         if (voice) found = found.Where(s => !NotInVoice.Contains(NameOf(s)));
-        return new JsonArray(found.Select(s => s!.DeepClone()).ToArray());
+        var specs = new JsonArray(found.Select(s => s!.DeepClone()).ToArray());
+        foreach (var fn in specs.Select(s => (JsonObject)s!["function"]!)) fn["description"] = Identity.Now.Fill((string)fn["description"]!);
+        return specs;
     }
 
     static JsonArray Names(IEnumerable<string> names) => new(names.Order(StringComparer.Ordinal).Select(n => (JsonNode)n).ToArray());
@@ -324,12 +328,13 @@ public partial class Tools : IToolbox
         }
         catch (Exception err) when (err is not OperationCanceledException and not PyCancelled)
         {
-            var text = Str(err);
+            var text = Identity.Now.Fill(Str(err));
             platform.Out.Print(Py.F("tool %s failed: %s", name, Py.Head(text, 200)));
             return Py.F("error: %s failed: %s", name, text);
         }
         var output = result ?? "ok";
-        if (UntrustedOut.Contains(name) || extra != null) output = output.Replace(Py.Strip(FenceEnd), "") + FenceEnd;
+        if (UntrustedOut.Contains(name) || extra != null) output = output.Replace(Py.Strip(FenceEnd), "") + Identity.Now.Fill(FenceEnd);
+        else if (name != "recall") output = Identity.Now.Fill(output);
         return output;
     }
 
@@ -454,7 +459,7 @@ public partial class Tools : IToolbox
         {
             if (Stage.Search(text) != null)
                 throw new ValueError("never type a reaction as text. use the react tool, or just say something real, or stay quiet");
-            if (OwnName.Match(text) != null)
+            if (OwnName.Match(Identity.Now.Hear(text)) != null)
                 throw new ValueError("don't start with your own name, just answer them");
             if (Acting.Search(text) != null)
                 throw new ValueError("that's a stage direction or empty, not a message. say real words to them");
@@ -528,7 +533,7 @@ public partial class Tools : IToolbox
 
     public async Task<string?> SendMessage(RunContext ctx, object? text)
     {
-        var clean = CleanText(text, platform.Random.Random);
+        var clean = Shorter(CleanText(text, platform.Random.Random));
         clean = CheckFresh(ctx, clean);
         if (Py.Strip(clean).Length == 0) throw new ValueError("empty message");
         if (await FilterGate(ctx, clean) is { } filtered) return filtered;
@@ -547,7 +552,7 @@ public partial class Tools : IToolbox
 
     public async Task<string?> ReplyTo(RunContext ctx, object? messageId, object? text)
     {
-        var clean = CleanText(text, platform.Random.Random);
+        var clean = Shorter(CleanText(text, platform.Random.Random));
         clean = CheckFresh(ctx, clean);
         if (Py.Strip(clean).Length == 0) throw new ValueError("empty message");
         if (await FilterGate(ctx, clean) is { } filtered) return filtered;
@@ -601,6 +606,7 @@ public partial class Tools : IToolbox
 
     public async Task JoinVoice(RunContext ctx, object? channelId = null)
     {
+        if (Rules.VoiceJoin == "owner" && !ctx.Owner && !Rules.Trusted(ctx.AuthorId)) throw new ValueError("only the person who runs you can bring you into a call");
         var target = channelId;
         if (target == null) target = await Surface!.VoiceChannelOf(ctx.AuthorId);
         if (target == null) throw new ValueError("nobody is in a voice channel and you didn't give one");
@@ -645,7 +651,7 @@ public partial class Tools : IToolbox
             await Tell(ctx, platform.Random.Choice(RefuseLines));
             throw new ValueError("they were already told no, say nothing more about it");
         }
-        if (!asked && (Venting.Search(said) != null || Bare.Search(said) != null))
+        if (!asked && (Venting.Search(said) != null || Bare.Search(Identity.Now.Hear(said)) != null))
             throw new ValueError("nobody asked for a picture and it doesn't fit right now, just talk");
         var now = Clock();
         var gap = asked ? AskedImageGap : SelfImageGap;

@@ -71,7 +71,7 @@ public static class Situation
     {
         if (!owner) return "";
         var local = TimeZoneInfo.ConvertTime(DateTimeOffset.FromUnixTimeSeconds((long)now), CinderCore.Zone);
-        return local.Hour is >= 1 and <= 5 ? Py.F("it's %s for ned, really late", Py.LStrip(local.ToString("h:mm tt", System.Globalization.CultureInfo.InvariantCulture), "0")) : "";
+        return local.Hour is >= 1 and <= 5 ? Py.F("it's %s for %s, really late", Py.LStrip(local.ToString("h:mm tt", System.Globalization.CultureInfo.InvariantCulture), "0"), Identity.Now.Owner) : "";
     }
 
     public static string Line(Incoming msg, IReadOnlyList<Row> recent, double now, bool owner, Room? place, IReadOnlyList<string> busy, string? share)

@@ -50,6 +50,15 @@ public partial class Tools
         Hide(off);
     }
 
+    public string Shorter(string text)
+    {
+        if (Rules.ReplyMaxChars == 0 || Py.Len(text) <= Rules.ReplyMaxChars) return text;
+        var head = Py.Head(text, Rules.ReplyMaxChars);
+        var stop = Math.Max(head.LastIndexOf(". ", StringComparison.Ordinal), Math.Max(head.LastIndexOfAny(['!', '?']), head.LastIndexOf('\n'))) + 1;
+        if (stop < head.Length / 2) stop = head.LastIndexOf(' ');
+        return Py.RStrip(stop < head.Length / 2 ? head : head[..stop]);
+    }
+
     public bool Allows(string name) => !off.Contains(name);
 
     public JsonArray Kept(JsonArray offered) => off.Count == 0 ? offered : new JsonArray(offered.Where(s => Allows(NameOf(s))).Select(s => s!.DeepClone()).ToArray());

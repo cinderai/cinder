@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using Cinder.Core;
+using Cinder.Fakes;
 using Cinder.Host;
 using static Cinder.Tests.ToolKit;
 
@@ -128,7 +129,7 @@ public sealed class ConfigFileTests : IDisposable
         Assert.True(check.Ok, check.Summary());
         Assert.Equal(ConfigFile.Listed.Count, check.Config == null ? 0 : Read(on).InConfig.Count);
         var plain = Config.From(Read("").Values);
-        foreach (var p in typeof(Config).GetProperties().Where(p => p.GetMethod is { IsStatic: false } && p.PropertyType.IsValueType || p.PropertyType == typeof(string)))
+        foreach (var p in typeof(Config).GetProperties().Where(p => p.GetMethod is { IsStatic: false } && p.PropertyType.IsValueType && p.Name != nameof(Config.AboutChance) || p.PropertyType == typeof(string)))
             Assert.Equal(p.GetValue(plain), p.GetValue(check.Config));
         Assert.Equal(plain.ToolsOff, check.Config!.ToolsOff);
     }
@@ -173,6 +174,22 @@ public sealed class ConfigFileTests : IDisposable
         var left = Tools.Schemas().Select(s => (string)s!["function"]!["name"]!).Except(gone).Order(StringComparer.Ordinal);
         Assert.Equal(["generate_image", "react", "reply_to", "send_message", "set_avatar", "start_typing", "think"], left);
         Assert.Empty(Tools.Without(["send_message", "reply_to"], []));
+    }
+
+    [Fact]
+    public void The_log_can_go_to_a_file_too()
+    {
+        var path = Path.Join(folder, "logs", "her.log");
+        var screen = new CaptureOutput();
+        var output = new CopiedOutput(screen, path, ToolKit.Platform().Clock);
+        output.Print("one");
+        output.Print("two");
+        Assert.Equal(["one", "two"], screen.Lines);
+        Assert.Matches("^\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d:\\d\\d one\n.* two\n$", File.ReadAllText(path));
+        var broken = new CopiedOutput(screen, "/proc/nope/her.log", ToolKit.Platform().Clock);
+        broken.Print("three");
+        broken.Print("four");
+        Assert.Single(screen.Lines, l => l.StartsWith("can't write LOG_FILE"));
     }
 
     [Fact]

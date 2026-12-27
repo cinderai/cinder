@@ -10,7 +10,7 @@ public partial class Dash
     public Func<string, Task<ToolScore>>? ToolQuickRun { get; set; }
     public Task? ToolQuickJob { get; set; }
 
-    Func<string, Task<ToolScore>> QuickRunner() => ToolQuickRun ?? (model => ToolCheck.Run(model, ToolCheck.OllamaChat(Config.OllamaUrl), Agent.ReadPersona(Config.PersonaPath), quick: true, say: s => Platform.Out.Print(s)));
+    Func<string, Task<ToolScore>> QuickRunner() => ToolQuickRun ?? (model => ToolCheck.Run(model, ToolCheck.OllamaChat(Config.OllamaUrl), Agent.Personality(Config), quick: true, say: s => Platform.Out.Print(s)));
 
     public string ActiveModelName() => TrainState().Get("active") is List<object?> list && list.Count > 0 ? Py.Str(list[^1]) : Config.LocalModel;
 

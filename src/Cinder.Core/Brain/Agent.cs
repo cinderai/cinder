@@ -47,7 +47,22 @@ public sealed partial class Agent : IAgent
         var folder = Path.GetDirectoryName(path);
         if (string.IsNullOrEmpty(folder)) folder = ".";
         var persona = Newlines(files.ReadText(path));
-        return persona + "\n\n" + Newlines(files.ReadText(Path.Combine(folder, "appearance.md")));
+        var looks = Path.Combine(folder, "appearance.md");
+        if (!files.Exists(looks)) looks = Path.Join(Config.Root, "appearance.md") is var home && files.Exists(home) ? home : looks;
+        return persona + "\n\n" + Newlines(files.ReadText(looks));
+    }
+
+    public static string Personality(Config config, IFileSystem? files = null) => Personality(config, ReadPersona(config.PersonaPath, files));
+
+    public static string Personality(Config config, string text)
+    {
+        var parts = new List<string> { Identity.Now.Fill(text) };
+        if (config.PromptExtra.Length > 0) parts.Add(config.PromptExtra);
+        if (config.ReplyLength == "short") parts.Add("Keep every message under about ten words here.");
+        if (config.ReplyLength == "long") parts.Add("Longer messages are fine here. When a question deserves it, take a few full sentences and explain.");
+        if (!config.Swearing) parts.Add("Never swear here, not even mildly, no matter how your friends talk.");
+        if (config.Language.Length > 0) parts.Add(Py.F("Always write in %s, also when someone talks to you in another language.", config.Language));
+        return string.Join("\n\n", parts);
     }
 
     static string Newlines(string text) => text.Replace("\r\n", "\n").Replace('\r', '\n');
@@ -164,7 +179,7 @@ public sealed partial class Agent : IAgent
         var offered = ctx.BaseOnly is { } only
             ? new JsonArray(Tools.SchemasFor(null, voice: ctx.ViaVoice).Where(s => only.Contains(PyJson.ToPlain(s!["function"]!["name"]) as string ?? "")).Select(s => s!.DeepClone()).ToArray())
             : Tools.SchemasFor(ctx.TriggerText, voice: ctx.ViaVoice);
-        if (ctx.ContextPressure) offered = Cinder.Core.Tools.WithCurate(offered);
+        if (ctx.ContextPressure && ctx.BaseOnly == null) offered = Cinder.Core.Tools.WithCurate(offered);
         if (Tools is Tools box) offered = box.Kept(offered);
         if (ctx.Hide.Count > 0) offered = new JsonArray(offered.Where(s => !ctx.Hide.Contains(PyJson.ToPlain(s!["function"]!["name"]) as string ?? "")).Select(s => s!.DeepClone()).ToArray());
         foreach (var extra in ctx.Extra ?? []) offered.Add(extra.Spec.DeepClone());

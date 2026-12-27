@@ -10,7 +10,7 @@ public static class TrainPlan
     public const long DefaultHours = 48;
     public const long DefaultMessages = 10000;
 
-    public static bool AutoOn(Memory memory) => memory.GetState("train_auto") is not { } v || v == "1";
+    public static bool AutoOn(Memory memory) => memory.GetState("train_auto") is { } v ? v == "1" : Settings.Switch(Environment.GetEnvironmentVariable("TRAIN_AUTO")) ?? true;
 
     public static int WindowHours(Memory memory)
     {

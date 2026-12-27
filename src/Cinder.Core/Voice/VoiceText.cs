@@ -91,7 +91,7 @@ public static partial class Voice
 
     public static bool Urgent(string text, string name = "cinder")
     {
-        var low = Py.Lower(text);
+        var low = Py.Lower(Identity.Now.Hear(text));
         return Name.Search(low) != null || urgentRes.Any(r => r.Search(low) != null);
     }
 
@@ -101,7 +101,7 @@ public static partial class Voice
         return urgentRes.Any(r => r.Search(low) != null);
     }
 
-    public static bool Addressed(string text, double sinceSpoke, double recent = 12) => Name.Search(text) != null || sinceSpoke < recent;
+    public static bool Addressed(string text, double sinceSpoke, double recent = 12) => Name.Search(Identity.Now.Hear(text)) != null || sinceSpoke < recent;
 
     static readonly PyRegex aboutHer = Py.Re(@"\b(?:you|your|you're|youre|ur|u|she|her|she's)\b", PyReFlags.I);
     static readonly PyRegex junkTag = Py.Re(@"^\W*[\[(*♪].*[\])*♪]\W*$");

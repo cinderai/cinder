@@ -163,6 +163,7 @@ public sealed partial class Launchers
     {
         var surface = Tools?.Surface;
         if (surface == null || r.ChannelId == 0) return;
+        line = Identity.Now.Fill(line);
         try
         {
             if (r.ViaVoice) await surface.Say(r.ChannelId, line);

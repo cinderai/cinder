@@ -14,7 +14,8 @@ public sealed partial class CinderCore
     static readonly PyRegex meI = Py.Re(@"\bmyself\b|\bme\b|\bi\b", PyReFlags.I);
     static readonly PyRegex tail = Py.Re(@"[\s,.!]*(?:\b(?:pls|plz|please|cinder|ok)\b[\s,.!]*)*$");
 
-    public static readonly TimeZoneInfo Zone = TimeZoneInfo.FindSystemTimeZoneById("America/Chicago");
+    static readonly TimeZoneInfo chicago = TimeZoneInfo.FindSystemTimeZoneById("America/Chicago");
+    public static TimeZoneInfo Zone => Identity.Now.Zone ?? chicago;
     static readonly System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
 
     static DateTimeOffset At(double t, TimeZoneInfo zone) =>
@@ -24,8 +25,8 @@ public sealed partial class CinderCore
     {
         var local = At(now, Zone);
         var utc = At(now, TimeZoneInfo.Utc);
-        return Py.F("Right now it is %s, %s (ned's time, US Central). In UTC it is %s. The year is %d. Use this for any time, date, age or how-long-ago question, never guess and never say it is an older year.",
-            local.ToString("dddd, MMMM dd, yyyy", inv), Py.LStrip(local.ToString("hh:mm tt", inv), "0"), utc.ToString("HH:mm", inv), local.Year);
+        return Py.F("Right now it is %s, %s (%s's time, %s). In UTC it is %s. The year is %d. Use this for any time, date, age or how-long-ago question, never guess and never say it is an older year.",
+            local.ToString("dddd, MMMM dd, yyyy", inv), Py.LStrip(local.ToString("hh:mm tt", inv), "0"), Identity.Now.Owner, Identity.Now.Zone?.Id ?? "US Central", utc.ToString("HH:mm", inv), local.Year);
     }
 
     public static string Ago(object? ts, double now)
@@ -78,7 +79,7 @@ public sealed partial class CinderCore
 
     public static string SquashText(object? text) => notAlnum.Sub("", Py.Lower(Py.Str(text)));
 
-    public static string Asked(object? text) => Py.Strip(Address.Sub("", Py.Strip(Py.Str(text)), 1));
+    public static string Asked(object? text) => Py.Strip(Address.Sub("", Identity.Now.Unaddress(Py.Strip(Py.Str(text))), 1));
 
     public static string AsTheirs(string text, string? name)
     {

@@ -499,6 +499,8 @@ public sealed class Memory : IDisposable
 
     public bool HasAnswered(long userId) => Sql.Row("SELECT 1 FROM consent WHERE user_id=?", userId) != null;
 
+    public int DropOld(double before) => Sql.Exec("DELETE FROM messages WHERE ts < ?", before).RowCount;
+
     public int ForgetUser(long userId)
     {
         var names = Sql.Rows("SELECT DISTINCT author_name FROM messages WHERE author_id=? AND is_bot=0", userId).Select(r => r.Str("author_name")).Distinct().ToList();

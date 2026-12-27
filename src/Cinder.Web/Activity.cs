@@ -674,7 +674,7 @@ public sealed class Activity : IShareStage
 
     public async Task<string> Answer(Claims c, string id, string decision)
     {
-        if (!IsOwner(c) || Launchers.Instance is not { } l) throw new ActivityError(403, "only ned can answer that");
+        if (!IsOwner(c) || Launchers.Instance is not { } l) throw new ActivityError(403, Identity.Now.Fill("only ned can answer that"));
         Hit("ask:" + c.Uid, 20, 60);
         return await l.Answer(true, id, decision);
     }
@@ -704,7 +704,7 @@ public sealed class Activity : IShareStage
         }
         else
         {
-            if (!Auth.Ready) throw new ActivityError(503, "the activity isn't set up yet, ned has to add the client secret");
+            if (!Auth.Ready) throw new ActivityError(503, Identity.Now.Fill("the activity isn't set up yet, ned has to add the client secret"));
             (id, name) = await Auth.Me(await Auth.Exchange(code));
         }
         return await Issue(id, name);
@@ -831,7 +831,7 @@ public sealed class Activity : IShareStage
 
     public string SetLive(bool on)
     {
-        if (on && !Stage.OwnerOn) return "ned has the activity screen locked off right now";
+        if (on && !Stage.OwnerOn) return Identity.Now.Fill("ned has the activity screen locked off right now");
         Memory.SetState(Stage.LiveKey, on ? "1" : "0");
         if (on) Stage.Started();
         else Stage.Drop();

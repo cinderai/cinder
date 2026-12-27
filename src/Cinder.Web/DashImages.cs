@@ -266,7 +266,7 @@ public partial class Dash
     {
         try
         {
-            return File.ReadAllText(System.IO.Path.Join(Root, Files[name]));
+            return File.ReadAllText(PathOf(name));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {

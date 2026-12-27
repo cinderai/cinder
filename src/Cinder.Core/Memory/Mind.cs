@@ -59,7 +59,7 @@ public static partial class Mind
         return Phone.FindIter(text).Any(m => Py.Len(NonDigit.Sub("", m.Group(0)!)) >= 9);
     }
 
-    public static bool Injected(string text) => Inject.Search(text) != null;
+    public static bool Injected(string text) => Inject.Search(Identity.Now.Hear(text)) != null;
 
     public static bool HasSlur(object? text) => Tools.HasSlur(text);
 
@@ -87,7 +87,7 @@ public static partial class Mind
     public static string? Resolve(Memory memory, object? about, string text = "", long? asker = null, string askerName = "")
     {
         var raw = Py.LStrip(Py.Strip(Plain(about)), "@");
-        var low = Py.Lower(raw);
+        var low = Py.Lower(Identity.Now.Hear(raw));
         if (low is "self" or "me" or "myself" or "cinder" or "yourself" or "you" or "her") return "self";
         if (low is "server" or "everyone" or "us" or "group" or "chat") return "server";
         if (Py.IsDigitStr(raw)) return raw;

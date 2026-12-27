@@ -181,7 +181,7 @@ public sealed class ActivityRoutes
     public async Task<Reply> Asks(Req req)
     {
         var claims = Who(req);
-        if (!Act.IsOwner(claims)) return Problem(403, "only ned can see that");
+        if (!Act.IsOwner(claims)) return Problem(403, Identity.Now.Fill("only ned can see that"));
         return Reply.Json(new Row { ["asks"] = await Act.Asks(claims) });
     }
 
@@ -189,7 +189,7 @@ public sealed class ActivityRoutes
     {
         var data = Body(req);
         var claims = Who(req);
-        if (!Act.IsOwner(claims)) return Problem(403, "only ned can answer that");
+        if (!Act.IsOwner(claims)) return Problem(403, Identity.Now.Fill("only ned can answer that"));
         string Text(string k) => data[k] is JsonValue v && v.TryGetValue<string>(out var s) ? s : "";
         var said = await Act.Answer(claims, Text("id"), Text("decision"));
         return Reply.Json(new Row { ["ok"] = true, ["text"] = said, ["asks"] = await Act.Asks(claims) });
