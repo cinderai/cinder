@@ -1,4 +1,5 @@
 #!/bin/sh
+. /usr/local/bin/unquote.sh
 if [ -z "$WEB_KEY" ]; then
     pgrep -x cinder >/dev/null
     exit

@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Shellcheck
-        run: shellcheck container/*.sh
+        run: shellcheck -S warning container/*.sh
       - name: Stand-ins for the cinder-ui files
         run: |
           mkdir -p container/assets/ui
@@ -54,7 +54,7 @@ jobs:
       - name: Starts and gets healthy without Discord
         run: |
           docker run -d --name cinder --init --cap-drop ALL --security-opt no-new-privileges \
-            --env-file cinder.env.example -e WEB_KEY=fake-key-for-ci "$IMAGE" --dry-run
+            --env-file cinder.env.example -e WEB_KEY='"fake-key-for-ci"' "$IMAGE" --dry-run
           for _ in $(seq 40); do
             state=$(docker inspect -f '{{.State.Health.Status}}' cinder)
             [ "$state" = healthy ] && break

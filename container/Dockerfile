@@ -28,7 +28,7 @@ RUN apt-get update \
  && chown -R "$APP_UID:$APP_UID" /cinder
 COPY --from=build /out /app
 COPY --from=dave /dave/libdave.so /app/libdave.so
-COPY container/entrypoint.sh container/healthcheck.sh /usr/local/bin/
+COPY container/entrypoint.sh container/healthcheck.sh container/unquote.sh /usr/local/bin/
 RUN ln -s /usr/lib/x86_64-linux-gnu/libopus.so.0 /app/libopus.so
 ENV HOME=/cinder
 WORKDIR /cinder
