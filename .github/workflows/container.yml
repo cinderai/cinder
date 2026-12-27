@@ -29,7 +29,7 @@ jobs:
     env:
       IMAGE: localhost/cinder:local
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Shellcheck
         run: shellcheck -S warning container/*.sh
       - name: Stand-ins for the cinder-ui files

@@ -26,13 +26,13 @@ jobs:
       run:
         working-directory: cinder
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: cinder
       - name: Check out cinder-ui next to it
         id: ui
         continue-on-error: true
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cinderai/cinder-ui
           ref: ${{ contains(fromJSON('["dev", "beta", "main"]'), github.base_ref || github.ref_name) && (github.base_ref || github.ref_name) || 'main' }}
@@ -41,10 +41,10 @@ jobs:
       - name: Say whether cinder-ui came along
         run: |
           if [ "${{ steps.ui.outcome }}" = success ]; then echo "cinder-ui checked out"; else echo "::warning::could not check out cinder-ui, skipping the tests that need it"; fi
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
           key: nuget-${{ runner.os }}-${{ hashFiles('cinder/**/*.csproj', 'cinder/Directory.Packages.props', 'cinder/Directory.Build.props') }}
@@ -61,7 +61,7 @@ jobs:
           bash scripts/ci-test.sh
       - name: Keep test results
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results
           path: cinder/TestResults
@@ -71,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Scan the diff for secrets and LAN addresses
@@ -87,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: No files over 10 MB
