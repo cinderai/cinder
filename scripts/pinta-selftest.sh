@@ -1,5 +1,4 @@
 #!/bin/bash
-# draws a house on cinder's live Pinta (:2), checks every step by sampling screenshot colours
 HOST=${HOST:-user@cinder-host}
 OUT=${OUT:-/tmp/pinta-selftest.png}
 SHOT=/tmp/pinta-selftest-step.png

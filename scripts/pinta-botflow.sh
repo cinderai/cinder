@@ -1,5 +1,4 @@
 #!/bin/bash
-# replays what paint_open + paint_do emit for: red filled circle, blue line, green rectangle, black text; verifies by pixels
 HOST=${HOST:-user@cinder-host}
 OUT=${OUT:-/tmp/pinta-botflow.png}
 SHOT=/tmp/pinta-botflow-step.png
