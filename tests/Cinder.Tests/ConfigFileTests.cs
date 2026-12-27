@@ -139,6 +139,11 @@ public sealed class ConfigFileTests : IDisposable
     {
         foreach (var name in new[] { "settings.json", "cinder.toml.example" })
             Assert.Equal(File.ReadAllText(Path.Join(Repo, "../cinder-ui", name)), File.ReadAllText(Path.Join(Repo, name)));
+    }
+
+    [Fact]
+    public void The_shipped_starter_and_rules_are_current()
+    {
         Assert.Equal(ConfigFile.Starter(), File.ReadAllText(Path.Join(Repo, "cinder.toml.example")));
         Assert.All(Rule.All.Value.Keys, k => Assert.Contains(k, Settings.All.Keys));
     }
