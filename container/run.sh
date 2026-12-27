@@ -152,8 +152,8 @@ build() {
 
 check() {
     rc=0
-    report=$(run_bot --rm -i --env-file "$env_file" --entrypoint sh "$image" -c 'cat >/cinder/cinder.env && exec entrypoint.sh config check' <"$env_file" 2>&1) || rc=$?
-    printf '%s\n' "$report" | sed "s|/cinder/cinder.env|$env_file|g"
+    report=$(run_bot --rm -i --env-file "$env_file" -v cinder-config:/cinder --entrypoint sh "$image" -c 'cat >/tmp/cinder.env && echo CINDER_ROOT=/cinder >>/tmp/cinder.env && exec entrypoint.sh config check --env /tmp/cinder.env' <"$env_file" 2>&1) || rc=$?
+    printf '%s\n' "$report" | sed "s|/tmp/cinder.env|$env_file|g"
     check_addresses
     return "$rc"
 }

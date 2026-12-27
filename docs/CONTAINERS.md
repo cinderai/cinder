@@ -129,7 +129,7 @@ From then on she's `systemctl --user status cinder` and `journalctl --user -u ci
 | volume | what's in it |
 |---|---|
 | `cinder-data` | her memory, pictures and dashboard settings |
-| `cinder-config` | `persona.md`, `appearance.md`, `look.txt`, `desktop_apps.json` |
+| `cinder-config` | `persona.md`, `appearance.md`, `look.txt`, `desktop_apps.json`, `cinder.toml` |
 | `cinder-ollama` | downloaded chat models |
 | `cinder-whisper` | the speech model |
 
@@ -148,7 +148,7 @@ Set `WEB_KEY` in `cinder.env` to a long random string. The dashboard is then on 
 
 ## Change how she behaves
 
-Her name, channels and tools are in `cinder.toml`, which lives in her data volume. Make it, edit a copy and put it back:
+Her name, channels and tools are in `cinder.toml`, which lives in her config volume. Make it, edit a copy and put it back:
 
 ```
 docker exec cinder entrypoint.sh config init
@@ -158,7 +158,9 @@ docker exec cinder entrypoint.sh config check
 docker restart cinder
 ```
 
-With podman it's the same, just write `podman`. [CUSTOMIZE.md](CUSTOMIZE.md) has examples. Settings in `container/cinder.env` win over that file.
+With podman it's the same, just write `podman`. [CUSTOMIZE.md](CUSTOMIZE.md) has examples. Settings in `container/cinder.env` win over that file. `sh container/run.sh config-check` reads the `cinder.toml` in that volume too.
+
+The desktop, avatar, bridge and shell switches are off in a container unless you set them. Putting one in `cinder.toml` works, only a line in `cinder.env` beats it.
 
 ## When something's off
 

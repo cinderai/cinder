@@ -8,6 +8,7 @@
 data/*
 !data/filter
 !container
+!settings.json
 **/bin
 **/obj
 **/cinder.env*
