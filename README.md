@@ -120,6 +120,16 @@ publish/cinder
 
 The bot also needs `libdave.so` and `libopus.so` next to the binary for voice, and an Ollama server with the models named in the env file (or a hosted API, see `docs/providers.md`). See `docs/DEPLOY-NOTES.md` for the full picture (service user, GPU desktop, image service, training).
 
+### In a container
+
+With Docker or rootless Podman, no .NET needed:
+
+```
+sh container/run.sh
+```
+
+The first run makes `container/cinder.env`. Fill in the token and ids, then run it again. Compose files, GPU setup and a systemd unit for Podman are in [docs/CONTAINERS.md](docs/CONTAINERS.md).
+
 ## Configuration
 
 Everything is set in one file, `cinder.env`. Fill in the first block (bot token, server id, your own id, and Ollama if it isn't on the same machine), leave the rest alone, and run `cinder config check`. It lists every problem at once and shows which features are on and why.
